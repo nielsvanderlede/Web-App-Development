@@ -1,0 +1,27 @@
+body {
+    display: flex;
+    margin: 0px;
+
+}
+
+a {
+    text-decoration: none;
+}
+
+.nav-container {
+    width: 15%;
+}
+
+.body-container {
+    padding: 25px;
+    width: 85%;
+    background-color: var(--bg-color);
+}
+
+/* Color palette */
+:root {
+    --primary-color: #1B5E20;
+    --secondary-color: #66BB6A;
+    --tertiary-color: #A5D6A7;
+    --bg-color: #E8F5E9;
+}
