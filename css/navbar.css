@@ -1,0 +1,52 @@
+body {
+    margin: 0;
+}
+
+nav {
+    background-color: rgb(39, 22, 5);
+    width: 250px;
+    min-height: 100vh;
+}
+
+header{
+    margin-bottom: 15px;
+    padding: 15px;
+}
+
+footer {
+    padding: 15px;
+}
+
+ul {
+    border-top: 1px;
+    border-bottom: 1px;
+    border-color: rgb(112, 110, 110);
+    border-bottom-style: solid;
+    border-top-style: solid;
+    padding-top: 50px;
+}
+
+h2, p, li, a {
+    color: rgb(112, 110, 110)
+}
+
+li {
+    margin-bottom: 40px;
+    list-style-type: none;
+
+}
+
+a {
+    text-decoration: none;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile p {
+    margin: 0;
+}
+
