@@ -1,23 +1,19 @@
-body {
-    margin: 0;
-}
-
-nav {
-    background-color: rgb(39, 22, 5);
+.nav-container {
+    background-color: var(--primary-color);
     width: 250px;
     min-height: 100vh;
 }
 
-header{
+.nav-header{
     margin-bottom: 15px;
     padding: 15px;
 }
 
-footer {
+.nav-footer {
     padding: 15px;
 }
 
-ul {
+.nav-ul {
     border-top: 1px;
     border-bottom: 1px;
     border-color: rgb(112, 110, 110);
@@ -26,27 +22,23 @@ ul {
     padding-top: 50px;
 }
 
-h2, p, li, a {
-    color: rgb(112, 110, 110)
+.nav-title, .nav-subtitle, .nav-li, .nav-link, .nav-p, .nav-profile-icon {
+    color: rgb(246, 246, 246)
 }
 
-li {
+.nav-li {
     margin-bottom: 40px;
     list-style-type: none;
 
 }
 
-a {
-    text-decoration: none;
-}
 
-.profile {
+.nav-profile {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.profile p {
+.nav-profile p {
     margin: 0;
 }
-
