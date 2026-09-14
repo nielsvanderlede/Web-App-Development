@@ -9,7 +9,7 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: #66BB6A url("../images/login%20background.png") center / cover no-repeat fixed;
+    background: #66BB6A url("../images/login-background.png") center / cover no-repeat fixed;
 }
 
 .wrapper{
@@ -20,7 +20,6 @@ body {
     padding: 30px 40px;
     backdrop-filter: blur(20px);
     border: 2px solid #a5d6a744; 
-    
 }
 
 .wrapper h1{
@@ -60,12 +59,12 @@ body {
     border-radius: 40px;
 }
 
-.wrapper .register-link a{
+.wrapper .auth-link a{
     color: white; 
     font-weight: bold;
 }
 
-.wrapper .register-link {
+.wrapper .auth-link {
     text-align: center;
     margin-top: 20px;
 }
