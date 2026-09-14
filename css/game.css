@@ -1,0 +1,38 @@
+.game-information {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+h1 {
+    margin: 25px;
+}
+
+img {
+    width: 50%;
+    margin: 25px;
+}
+
+table {
+    width: 50%;
+    margin: 25px;
+    padding: 25px;
+    border-collapse: collapse;
+}
+
+.dark-row {
+    background-color: var(--secondary-color);
+    border-collapse: collapse;
+    padding: 25px;
+    font-size: 17px;
+}
+
+.light-row {
+    background-color: var(--tertiary-color);
+    border-collapse: collapse;
+    padding: 25px;
+    font-size: 17px;
+}
+
+.body-container ul {
+    background-color: var(--tertiary-color);
+}
