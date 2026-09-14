@@ -9,15 +9,17 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: #66BB6A;
+    background: #66BB6A url("../images/login%20background.png") center / cover no-repeat fixed;
 }
 
 .wrapper{
     width: 420px;
-    background: #1B5E20;
+    background: transparent;
     color: white;
     border-radius: 40px;
     padding: 30px 40px;
+    backdrop-filter: blur(20px);
+    border: 2px solid #A5D6A7; 
 }
 
 .wrapper h1{
@@ -38,7 +40,7 @@ body {
     background: transparent;
     border: none;
     outline: none;
-    border: 2px solid grey;
+    border: 2px solid #A5D6A7;
     border-radius: 40px;
     color: white;
     padding: 20px 20px;
