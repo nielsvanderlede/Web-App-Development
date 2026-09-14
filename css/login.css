@@ -9,12 +9,12 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: lightgreen;
+    background: #66BB6A;
 }
 
 .wrapper{
     width: 420px;
-    background: darkgreen;
+    background: #1B5E20;
     color: white;
     border-radius: 40px;
     padding: 30px 40px;
