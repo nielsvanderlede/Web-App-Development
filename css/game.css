@@ -1,10 +1,10 @@
+h1 {
+    margin: 25px;
+}
+
 .game-information {
     display: flex;
     flex-wrap: wrap;
-}
-
-h1 {
-    margin: 25px;
 }
 
 img {
@@ -13,7 +13,7 @@ img {
     box-sizing: border-box;
 }
 
-table {
+.game-information table{
     width: 50%;
     border-collapse: collapse;
     padding: 25px;
@@ -35,6 +35,14 @@ td {
     background-color: var(--tertiary-color);
 }
 
-.body-container ul {
-    background-color: var(--tertiary-color);
+.owners {
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+    margin-top: 25px;
+    box-sizing: border-box;
+}
+
+.owners th {
+    background-color: var(--primary-color);
 }
