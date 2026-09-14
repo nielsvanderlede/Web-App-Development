@@ -9,28 +9,30 @@ h1 {
 
 img {
     width: 50%;
-    margin: 25px;
+    padding: 25px;
+    box-sizing: border-box;
 }
 
 table {
     width: 50%;
-    margin: 25px;
-    padding: 25px;
     border-collapse: collapse;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+td {
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 17px;
+    box-sizing: border-box;
 }
 
 .dark-row {
     background-color: var(--secondary-color);
-    border-collapse: collapse;
-    padding: 25px;
-    font-size: 17px;
 }
 
 .light-row {
     background-color: var(--tertiary-color);
-    border-collapse: collapse;
-    padding: 25px;
-    font-size: 17px;
 }
 
 .body-container ul {
