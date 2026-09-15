@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/navbar.css">
+        <link rel="stylesheet" href="../css/sessions.css">
+        <link rel="stylesheet" href="../css/modal.css">
+    </head>
+
+    <body>
+        <div class="nav-container">
+            <nav>
+                <header class="nav-header">
+                    <h2 class="nav-title">GameShelf</h2>
+                    <p class="nav-p">Spelclub Eindhoven</p>
+                </header>
+                <ul class="nav-ul">
+                    <li class="nav-li"><i class="fa-solid fa-border-all"></i><a class="nav-link" href="index.html">  Dashboard</a></li>
+                    <li class="nav-li"><i class="fa-solid fa-book"></i><a class="nav-link" href="/">  Catalogus</a></li>
+                    <li class="nav-li"><i class="fa-solid fa-folder-open"></i><a class="nav-link" href="/">  Collectie</a></li>
+                    <li class="nav-li"><i class="fa-solid fa-handshake"></i><a class="nav-link" href="/">  Uitlenen</a></li>
+                    <li class="nav-li"><i class="fa-solid fa-dice"></i><a class="nav-link" href="./sessions.html">  Sessies</a></li>
+                    <li class="nav-li"><i class="fa-solid fa-star"></i><a class="nav-link" href="/">  Verlanglijst</a></li>
+                    <li class="nav-li"><i class="fa-solid fa-user"></i><a class="nav-link" href="/">  Profiel</a></li>
+                </ul>
+                <footer class="nav-footer">
+                    <div class="nav-profile">
+                        <i class="fa-solid fa-circle-user fa-xl nav-profile-icon"></i>
+                        <p class="nav-p">Naam achternaam <br>Lid #001</p>
+                    </div>
+                </footer>
+            </nav>
+        </div>
+        <div class="body-container">
+            <header class="body-header">
+                <h1>Spelsessies</h1>
+                <input type="checkbox" id="modal-toggle">
+
+                <label for="modal-toggle" class="button">
+                    Sessie organiseren
+                </label>
+                <div class="modal">
+                    <div class="modal-content">
+                        <h2>Sessie organiseren</h2>
+                        <label for="modal-toggle" class="close"><i class="fa-solid fa-xmark"></i></label>
+                            <form action="/" class="session-form">
+                                <div class="form-group">
+                                    <label for="title">Titel</label>
+                                    <input type="text" id="title" name="title" placeholder="Naam van de sessie">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="date">Datum</label>
+                                        <input type="date" id="date" name="date">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="time">Tijd</label>
+                                        <input type="time" id="time" name="time">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="location">Plaats</label>
+                                        <input type="text" id="location" name="location" placeholder="Naam club + zaal">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="capacity">Capaciteit</label>
+                                        <input type="number" id="capacity" name="capacity" min="1" placeholder="Max aantal spelers">
+                                    </div>
+                                </div>
+
+                                <input type="submit" value="Sessie maken" class="submit-button">
+
+                            </form>
+                    </div>
+                </div>
+            </header>
+
+            <p class="subtitle">[x] sessies gepland</p>
+
+            <div class="sessions">
+                <a href="/">
+                    <div class="session-container">
+                        <div class="session-row">
+                            <img class="session-img" src="../images/placeholder.png">
+                            <div class="session-content">
+                                <div class="session-date">
+                                    <p><i class="fa-solid fa-calendar-days"></i>Dag 00 maand</p>
+                                    <p><i class="fa-regular fa-clock"></i>hh:mm</p>
+                                </div>
+                                <div class="session-location">
+                                    <p><i class="fa-solid fa-map-pin"></i>Clubhuis De Dobbelaar, Zaal [x]</p>
+                                </div>
+                                <div class="session-player-size">
+                                    <p>[x]/[x] spelers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <a href="/">
+                    <div class="session-container">
+                        <div class="session-row">
+                            <img class="session-img" src="../images/placeholder.png">
+                            <div class="session-content">
+                                <div class="session-date">
+                                    <p><i class="fa-solid fa-calendar-days"></i>Dag 00 maand</p>
+                                    <p><i class="fa-regular fa-clock"></i>hh:mm</p>
+                                </div>
+                                <div class="session-location">
+                                    <p><i class="fa-solid fa-map-pin"></i>Clubhuis De Dobbelaar, Zaal [x]</p>
+                                </div>
+                                <div class="session-player-size">
+                                    <p>[x]/[x] spelers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </body>
+</html>
