@@ -1,4 +1,22 @@
-h1 {
+.game-information {
+    display: flex;
+    width: 100%;
+}
+
+img {
+    width: 50%;
+    padding: 25px;
+}
+
+.game-information table {
+    padding: 25px;
+}
+
+.owners {
+    width: 100%;
+}
+
+/*h1 {
     margin: 25px;
 }
 
@@ -11,20 +29,31 @@ img {
     width: 50%;
     padding: 25px;
     box-sizing: border-box;
+    border-radius: 50px;
+}
+
+table {
+    border-width: 1px;
+    border-color: black;
+    border-style: solid;
+    border-collapse: collapse;
 }
 
 .game-information table{
     width: 50%;
-    border-collapse: collapse;
     padding: 25px;
     box-sizing: border-box;
 }
 
+.game-information table tr: first-child {
+    border-radius: 25px 0px 0px 0px;
+}
+
 td {
-    border-collapse: collapse;
     text-align: center;
     font-size: 17px;
     box-sizing: border-box;
+    border: none;
 }
 
 .dark-row {
@@ -45,4 +74,4 @@ td {
 
 .owners th {
     background-color: var(--primary-color);
-}
+}*/
