@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/wishlist.css">
+</head>
+
+<body>
+    <div class="nav-container">
+        <nav>
+            <header class="nav-header">
+                <h2 class="nav-title">GameShelf</h2>
+                <p class="nav-p">Spelclub Eindhoven</p>
+            </header>
+            <ul class="nav-ul">
+                <li class="nav-li"><i class="fa-solid fa-border-all"></i><a class="nav-link" href="./dashboard.html">
+                        Dashboard</a></li>
+                <li class="nav-li"><i class="fa-solid fa-book"></i><a class="nav-link" href="./catalogue.html">
+                        Catalogus</a></li>
+                <li class="nav-li"><i class="fa-solid fa-folder-open"></i><a class="nav-link" href="/"> Collectie</a>
+                </li>
+                <li class="nav-li"><i class="fa-solid fa-handshake"></i><a class="nav-link" href="/"> Uitlenen</a></li>
+                <li class="nav-li"><i class="fa-solid fa-dice"></i><a class="nav-link" href="./sessions.html"> Sessies</a></li>
+                <li class="nav-li"><i class="fa-solid fa-star"></i><a class="nav-link" href="/"> Verlanglijst</a></li>
+                <li class="nav-li"><i class="fa-solid fa-user"></i><a class="nav-link" href="/"> Profiel</a></li>
+            </ul>
+            <footer class="nav-footer">
+                <div class="nav-profile">
+                    <i class="fa-solid fa-circle-user fa-xl nav-profile-icon"></i>
+                    <p class="nav-p">Naam achternaam <br>Lid #001</p>
+                </div>
+            </footer>
+        </nav>
+    </div>
+
+    <main class="body-container wishlist-page">
+
+        <header class="page-header">
+            <div>
+                <h1>Mijn verlanglijst</h1>
+                <p>Laat andere leden weten welke spellen je zoekt.</p>
+            </div>
+            <button class="primary-button">Spel toevoegen</button>
+        </header>
+
+        <form>
+            <label>
+                Spel
+                <select>
+                    <option>Kies een spel uit de catalogus</option>
+                    <option>testspel</option>
+                </select>
+            </label>
+
+            <label>
+                Prioriteit
+                <select>
+                    <option>Hoog</option>
+                    <option>Normaal</option>
+                    <option>Laag</option>
+                </select>
+            </label>
+
+            <label>
+                staat
+                <select>
+                    <option>Nieuw</option>
+                    <option>Zo goed als nieuw</option>
+                    <option>in slechte staat</option>
+                    <option>maakt niet uit</option>
+                </select>
+            </label>
+
+            <label>
+                editie
+                <select>
+                    <option>nederlands</option>
+                    <option>engels</option>
+                    <option>maakt niet uit</option>
+                </select>
+            </label>
+
+            <button type="button">Toevoegen</button>
+
+        </form>
+
+        <article class="wish-card">
+            <span class="priority high">Hoge prioriteit</span>
+            <h3>testspel</h3>
+            <p class="New">Nieuw</p>
+            <span class="Edition">nederlands</span>
+            <p>tekst</p>
+
+            <footer>
+                <a href="./trading.html">Bekijk aanbiedingen</a>
+            </footer>
+        </article>
+            <article class="wish-card">
+            <span class="priority low">Lage prioriteit</span>
+            <h3>testspel2</h3>
+            <p class="New">zo goed als nieuw</p>
+            <span class="Edition">engels</span>
+            <p>tekst</p>
+
+            <footer>
+                <a href="./trading.html">Bekijk aanbiedingen</a>
+            </footer>
+        </article>
+
+
+    </main>
+    </div>
+</body>
+
+</html>
