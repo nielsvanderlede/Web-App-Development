@@ -92,6 +92,7 @@ th:last-child {
 
 th {
     border-top: 1px solid black;
+    padding: 5px;
 }
 
 .owners button {
