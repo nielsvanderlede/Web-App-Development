@@ -80,10 +80,6 @@ tr:last-child td {
     margin-top: 24px;
 }
 
-.owners button {
-    border-radius: 5px;
-}
-
 th:first-child {
     background-color: var(--tertiary-color);
     border-left: 1px solid black;
@@ -96,4 +92,9 @@ th:last-child {
 
 th {
     border-top: 1px solid black;
+}
+
+.owners button {
+    border-radius: 5px;
+    width: 100px;
 }
