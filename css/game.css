@@ -1,77 +1,96 @@
 .game-information {
     display: flex;
     width: 100%;
+    gap: 24px;
+}
+
+h1 {
+    margin: 12px;
 }
 
 img {
     width: 50%;
-    padding: 25px;
-}
-
-.game-information table {
-    padding: 25px;
-}
-
-.owners {
-    width: 100%;
-}
-
-/*h1 {
-    margin: 25px;
-}
-
-.game-information {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-img {
-    width: 50%;
-    padding: 25px;
-    box-sizing: border-box;
-    border-radius: 50px;
+    border-radius: 24px;
 }
 
 table {
-    border-width: 1px;
-    border-color: black;
-    border-style: solid;
-    border-collapse: collapse;
-}
-
-.game-information table{
-    width: 50%;
-    padding: 25px;
-    box-sizing: border-box;
-}
-
-.game-information table tr: first-child {
-    border-radius: 25px 0px 0px 0px;
-}
-
-td {
+    width: 100%;
+    border-radius: 24px;
     text-align: center;
-    font-size: 17px;
-    box-sizing: border-box;
-    border: none;
+    background-color: white;
+    border-spacing: 0px;
 }
 
-.dark-row {
+.data-and-buttons table {
+    height: 60%;
+}
+
+.data-and-buttons button {
+    width: 100%;
+    border-radius: 12px;
     background-color: var(--secondary-color);
+    margin: 6px 0px 6px 0px;
 }
 
-.light-row {
+tr:first-child td:first-child {
+    border-radius: 24px 0px 0px 0px;
+}
+
+tr:last-child td:first-child {
+    border-radius: 0px 0px 0px 24px;
+}
+
+tr:first-child th:first-child {
+    border-radius: 24px 0px 0px 0px;
+}
+
+tr:first-child td {
+    border-top: 1px solid black;
+    border-radius: 0px 24px 0px 0px;
+}
+
+td:first-child {
     background-color: var(--tertiary-color);
+    border-left: 1px solid black;
+}
+
+td:last-child {
+    border-right: 1px solid black;
+}
+
+tr:last-child td:last-child {
+    border-radius: 0px 0px 24px 0px;
+}
+
+tr:last-child td {
+    border-bottom: 1px solid black;
+}
+
+button {
+    border-radius: 12px;
+    background-color: var(--secondary-color);
+    margin: 6px;
 }
 
 .owners {
     width: 100%;
-    text-align: center;
-    border-collapse: collapse;
-    margin-top: 25px;
-    box-sizing: border-box;
+    margin-top: 24px;
 }
 
-.owners th {
-    background-color: var(--primary-color);
-}*/
+.owners button {
+    border-radius: 6px;
+}
+
+th:first-child {
+    background-color: var(--tertiary-color);
+    border-left: 1px solid black;
+}
+
+th:last-child {
+    border-right: 1px solid black;
+    border-radius: 0px 24px 0px 0px;
+}
+
+th {
+    border-top: 1px solid black;
+}
