@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameShelf - Verlanglijst</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/navbar.css">
@@ -20,12 +23,12 @@
                         Dashboard</a></li>
                 <li class="nav-li"><i class="fa-solid fa-book"></i><a class="nav-link" href="./catalogue.html">
                         Catalogus</a></li>
-                <li class="nav-li"><i class="fa-solid fa-folder-open"></i><a class="nav-link" href="/"> Collectie</a>
+                <li class="nav-li"><i class="fa-solid fa-folder-open"></i><a class="nav-link" href="#"> Collectie</a>
                 </li>
-                <li class="nav-li"><i class="fa-solid fa-handshake"></i><a class="nav-link" href="/"> Uitlenen</a></li>
+                <li class="nav-li"><i class="fa-solid fa-handshake"></i><a class="nav-link" href="#"> Uitlenen</a></li>
                 <li class="nav-li"><i class="fa-solid fa-dice"></i><a class="nav-link" href="./sessions.html"> Sessies</a></li>
-                <li class="nav-li"><i class="fa-solid fa-star"></i><a class="nav-link" href="/"> Verlanglijst</a></li>
-                <li class="nav-li"><i class="fa-solid fa-user"></i><a class="nav-link" href="/"> Profiel</a></li>
+                <li class="nav-li"><i class="fa-solid fa-star"></i><a class="nav-link" href="./wishlist.html"> Verlanglijst</a></li>
+                <li class="nav-li"><i class="fa-solid fa-user"></i><a class="nav-link" href="#"> Profiel</a></li>
             </ul>
             <footer class="nav-footer">
                 <div class="nav-profile">
@@ -43,7 +46,7 @@
                 <h1>Mijn verlanglijst</h1>
                 <p>Laat andere leden weten welke spellen je zoekt.</p>
             </div>
-            <button class="primary-button">Spel toevoegen</button>
+            <button class="primary-button" type="button">Spel toevoegen</button>
         </header>
 
         <form>
@@ -83,37 +86,41 @@
                 </select>
             </label>
 
-            <button type="button">Toevoegen</button>
+            <button type="button" class="primary-button">Toevoegen</button>
 
         </form>
 
-        <article class="wish-card">
-            <span class="priority high">Hoge prioriteit</span>
-            <h3>testspel</h3>
-            <p class="New">Nieuw</p>
-            <span class="Edition">nederlands</span>
-            <p>tekst</p>
+        <h2>Mijn wensen</h2>
+        <p class="wishlist-count">2 open wensen</p>
 
-            <footer>
-                <a href="./trading.html">Bekijk aanbiedingen</a>
-            </footer>
-            
-        </article>
+        <div class="wish-grid">
             <article class="wish-card">
-            <span class="priority low">Lage prioriteit</span>
-            <h3>testspel2</h3>
-            <p class="New">zo goed als nieuw</p>
-            <span class="Edition">engels</span>
-            <p>tekst</p>
+                <span class="priority high">Hoge prioriteit</span>
+                <h3>testspel</h3>
+                <p class="New">Nieuw</p>
+                <span class="Edition">nederlands</span>
+                <p class="wish-note">tekst</p>
 
-            <footer>
-                <a href="./trading.html">Bekijk aanbiedingen</a>
-            </footer>
-        </article>
+                <footer>
+                    <span>2 aanbiedingen</span>
+                    <a href="./trading.html">Bekijk aanbiedingen</a>
+                </footer>
+            </article>
+            <article class="wish-card">
+                <span class="priority low">Lage prioriteit</span>
+                <h3>testspel2</h3>
+                <p class="New">zo goed als nieuw</p>
+                <span class="Edition">engels</span>
+                <p class="wish-note">tekst</p>
 
+                <footer>
+                    <span>1 aanbieding</span>
+                    <a href="./trading.html">Bekijk aanbiedingen</a>
+                </footer>
+            </article>
+        </div>
 
     </main>
-    </div>
 </body>
 
 </html>
