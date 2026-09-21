@@ -175,11 +175,11 @@ header.title-header {
 .btn-add {
     background-color: var(--primary-color);
     border: 0;
-    padding: 8px 16px;
+    padding: 8px 12px;
     color: white;
     font-size: 16px;
-    font-weight: 600;
-    border-radius: 12px;
+    font-weight: 500;
+    border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
