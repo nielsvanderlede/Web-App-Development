@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/lending.css">
+</head>
+
+<body>
+    <div class="nav-container">
+        <nav>
+            <header class="nav-header">
+                <h2 class="nav-title">GameShelf</h2>
+                <p class="nav-p">Spelclub Eindhoven</p>
+            </header>
+            <ul class="nav-ul">
+                <li class="nav-li"><i class="fa-solid fa-border-all"></i><a class="nav-link" href="./dashboard.html">
+                        Dashboard</a></li>
+                <li class="nav-li"><i class="fa-solid fa-book"></i><a class="nav-link" href="./catalogue.html">
+                        Catalogus</a></li>
+                <li class="nav-li"><i class="fa-solid fa-folder-open"></i><a class="nav-link" href="/"> Collectie</a>
+                </li>
+                <li class="nav-li"><i class="fa-solid fa-handshake"></i><a class="nav-link" href="./lending.html">
+                        Uitlenen</a></li>
+                <li class="nav-li"><i class="fa-solid fa-dice"></i><a class="nav-link" href="/"> Sessies</a></li>
+                <li class="nav-li"><i class="fa-solid fa-star"></i><a class="nav-link" href="/"> Verlanglijst</a></li>
+                <li class="nav-li"><i class="fa-solid fa-user"></i><a class="nav-link" href="/"> Profiel</a></li>
+            </ul>
+            <footer class="nav-footer">
+                <div class="nav-profile">
+                    <i class="fa-solid fa-circle-user fa-xl nav-profile-icon"></i>
+                    <p class="nav-p">Naam achternaam <br>Lid #001</p>
+                </div>
+            </footer>
+        </nav>
+    </div>
+    <div class="body-container">
+        <header class="title-header">
+            <div class="title-header-left">
+                <h1>Uitleendienst</h1>
+                <p>4 van 6 exemplaren beschikbaar</p>
+            </div>
+            <div class="title-header-right">
+                <button class="btn-add">Mijn aanvragen</button>
+            </div>
+        </header>
+        <div class="category-bar">
+            <span class="category-card-item active" data-filter="all">Alle</span>
+            <span class="category-card-item" data-filter="uitgeleend">Uitgeleend</span>
+            <span class="category-card-item" data-filter="beschikbaar">Beschikbaar</span>
+        </div>
+        <div class="lending-list">
+            <!-- Catan -->
+            <article class="lending-item" data-status="beschikbaar">
+                <div class="lending-item-main">
+                    <img src="../images/games/catan.jpg" alt="Catan" class="lending-item-image">
+                    <div class="lending-item-info">
+                        <h3 class="lending-item-title">Catan</h3>
+                        <p class="lending-item-meta">Eigenaar: Emma de Vries &middot; Staat: Goed</p>
+                    </div>
+                </div>
+                <div class="lending-item-status">
+                    <span class="lending-badge badge-available">Beschikbaar</span>
+                </div>
+            </article>
+
+            <!-- Ticket to Ride: Europa -->
+            <article class="lending-item" data-status="uitgeleend">
+                <div class="lending-item-main">
+                    <img src="../images/games/ticket-to-ride.jpg" alt="Ticket to Ride: Europa"
+                        class="lending-item-image">
+                    <div class="lending-item-info">
+                        <h3 class="lending-item-title">Ticket to Ride: Europa</h3>
+                        <p class="lending-item-meta">Eigenaar: Lars Bakker &middot; Staat: Uitstekend</p>
+                        <p class="lending-item-loaned">Uitgeleend aan Sophie Janssen t/m 22 sep 2026</p>
+                    </div>
+                </div>
+                <div class="lending-item-status">
+                    <span class="lending-badge badge-loaned">Uitgeleend</span>
+                </div>
+            </article>
+
+            <!-- Pandemic -->
+            <article class="lending-item" data-status="beschikbaar">
+                <div class="lending-item-main">
+                    <img src="../images/games/pandemic.jpg" alt="Pandemic" class="lending-item-image">
+                    <div class="lending-item-info">
+                        <h3 class="lending-item-title">Pandemic</h3>
+                        <p class="lending-item-meta">Eigenaar: Noor Meijer &middot; Staat: Uitstekend</p>
+                    </div>
+                </div>
+                <div class="lending-item-status">
+                    <span class="lending-badge badge-available">Beschikbaar</span>
+                </div>
+            </article>
+
+            <!-- 7 Wonders -->
+            <article class="lending-item" data-status="beschikbaar">
+                <div class="lending-item-main">
+                    <img src="../images/games/7-wonders.jpg" alt="7 Wonders" class="lending-item-image">
+                    <div class="lending-item-info">
+                        <h3 class="lending-item-title">7 Wonders</h3>
+                        <p class="lending-item-meta">Eigenaar: Daan Smit &middot; Staat: Goed</p>
+                    </div>
+                </div>
+                <div class="lending-item-status">
+                    <span class="lending-badge badge-available">Beschikbaar</span>
+                </div>
+            </article>
+
+            <!-- Root -->
+            <article class="lending-item" data-status="uitgeleend">
+                <div class="lending-item-main">
+                    <img src="../images/games/root.jpg" alt="Root" class="lending-item-image">
+                    <div class="lending-item-info">
+                        <h3 class="lending-item-title">Root</h3>
+                        <p class="lending-item-meta">Eigenaar: Emma de Vries &middot; Staat: Goed</p>
+                        <p class="lending-item-loaned">Uitgeleend aan Tim van der Berg t/m 30 sep 2026</p>
+                    </div>
+                </div>
+                <div class="lending-item-status">
+                    <span class="lending-badge badge-loaned">Uitgeleend</span>
+                </div>
+            </article>
+
+            <!-- Wingspan -->
+            <article class="lending-item" data-status="beschikbaar">
+                <div class="lending-item-main">
+                    <img src="../images/games/wingspan.jpg" alt="Wingspan" class="lending-item-image">
+                    <div class="lending-item-info">
+                        <h3 class="lending-item-title">Wingspan</h3>
+                        <p class="lending-item-meta">Eigenaar: Fleur Hoekstra &middot; Staat: Uitstekend</p>
+                    </div>
+                </div>
+                <div class="lending-item-status">
+                    <span class="lending-badge badge-available">Beschikbaar</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</body>
+
+</html>
