@@ -1,0 +1,15 @@
+header h1, p{
+    margin: 10px;
+}
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    gap: 20px;
+}
+
+.dashboard-summary-item {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    border: 1px solid rgb(155, 155, 155);
+}
