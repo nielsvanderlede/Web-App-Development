@@ -1,0 +1,71 @@
+header.title-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.title-header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.title-header-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.title-header-left p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.title-header-right {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-add {
+    background-color: var(--primary-color);
+    border: 0;
+    padding: 8px 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-add:hover {
+    background-color: var(--secondary-color);
+}
+
+.category-bar {
+    display: flex;
+    padding: 4px;
+    background-color: #ede4d6;
+    border-radius: 8px;
+    width: fit-content;
+    gap: 4px;
+}
+
+.category-card-item {
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: black;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.category-card-item:hover {
+    background-color: white;
+}
+
+.category-card-item.active {
+    background-color: white;
+    color: #000;
+}
