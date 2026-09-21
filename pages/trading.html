@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameShelf - Ruilen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/trading.css">
+    
+</head>
+
+<body>
+    <div class="nav-container">
+        <nav>
+            <header class="nav-header">
+                <h2 class="nav-title">GameShelf</h2>
+                <p class="nav-p">Spelclub Eindhoven</p>
+            </header>
+            <ul class="nav-ul">
+                <li class="nav-li"><i class="fa-solid fa-border-all"></i><a class="nav-link" href="./dashboard.html">
+                        Dashboard</a></li>
+                <li class="nav-li"><i class="fa-solid fa-book"></i><a class="nav-link" href="./catalogue.html">
+                        Catalogus</a></li>
+                <li class="nav-li"><i class="fa-solid fa-folder-open"></i><a class="nav-link" href="#"> Collectie</a>
+                </li>
+                <li class="nav-li"><i class="fa-solid fa-handshake"></i><a class="nav-link" href="#"> Uitlenen</a></li>
+                <li class="nav-li"><i class="fa-solid fa-dice"></i><a class="nav-link" href="./sessions.html"> Sessies</a></li>
+                <li class="nav-li"><i class="fa-solid fa-star"></i><a class="nav-link" href="./wishlist.html"> Verlanglijst</a></li>
+                <li class="nav-li"><i class="fa-solid fa-user"></i><a class="nav-link" href="#"> Profiel</a></li>
+            </ul>
+            <footer class="nav-footer">
+                <div class="nav-profile">
+                    <i class="fa-solid fa-circle-user fa-xl nav-profile-icon"></i>
+                    <p class="nav-p">Naam achternaam <br>Lid #001</p>
+                </div>
+            </footer>
+        </nav>
+    </div>
+    <main class="body-container wishlist-page">
+        <header class="page-header">
+            <div>
+                <h1>Ruilen</h1>
+                <p>Ruil spellen met andere leden.</p>
+            </div>
+        </header>
+        <h2>Ontvangen aanbiedingen</h2>
+        <p class="trade-count">1 aanbieding wacht op jouw reactie.</p>
+
+        <article class="trade-card">
+            <div class="member">
+                <div>
+                    <strong>persoon</strong>
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div>
+                    <small>persoon biedt jou</small>
+                    <strong>testspel</strong>
+                </div>
+
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                <div>
+                    <small>persoon vraagt</small>
+                    <strong>testspel2</strong>
+                </div>
+            </div>
+
+            <footer>
+                <button type="button" class="primary-button">Accepteren</button>
+                <button type="button" class="secondary-button">Afwijzen</button>
+            </footer>
+        </article>
+
+        <h2>Mijn uitgaande aanbiedingen</h2>
+        <p class="trade-count">1 open aanbieding</p>
+
+        <article class="trade-card">
+            <div class="member">
+                <div>
+                    <strong>persoon2</strong>
+                </div>
+            </div>
+
+            <div class="exchange">
+                <div>
+                    <small>jij biedt</small>
+                    <strong>testspel2</strong>
+                </div>
+
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                <div>
+                    <small>jij vraagt</small>
+                    <strong>testspel</strong>
+                </div>
+            </div>
+
+            <footer>
+                <button type="button" class="secondary-button">Annuleren</button>
+            </footer>
+        </article>
+    </main>
+</body>
+
+</html>
