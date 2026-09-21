@@ -1,0 +1,32 @@
+h1 {
+    margin: 12px;
+}
+
+.shelves {
+    display: flex;
+}
+
+.shelf {
+    width: 33%;
+    border: 1px solid black;
+    border-radius: 10px;
+    margin: 12px;
+    background-color: white;
+}
+
+.image-container {
+    height: 200px;
+    background-image: url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.oD4XDWvYQ4xiIuehCuNlBwHaGJ%3Fr%3D0%26pid%3DApi&f=1&ipt=88e296e4ed09acee75f52b6f4044036d1478177722e855c9ffc00416eaa153bc&ipo=images");
+    border-radius: 10px 10px 0px 0px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+img {
+    width: 100%;
+}
+
+h2 {
+    padding: 24px;
+}
