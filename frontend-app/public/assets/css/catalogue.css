@@ -1,0 +1,189 @@
+header.title-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.title-header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.title-header-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.title-header-left p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.title-header-right {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-bar {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.search-bar {
+    width: 100%;
+    display: flex;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.filter-cards {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.filter-card-item {
+    padding: 4px 8px;
+    background-color: var(--tertiary-color);
+    border-radius: 48px;
+    cursor: pointer;
+    color: var(--primary-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-card-item:hover {
+    background-color: var(--secondary-color);
+}
+
+.filter-card-item.active {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.game-catalogue-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.game-catalogue-item {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 8px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s ease, border 0.2s ease;
+}
+
+.game-catalogue-item:hover {
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transform: translateY(-4px);
+    border-radius: 14px;
+}
+
+@media (max-width: 1024px) {
+    .game-catalogue-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .game-catalogue-container {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .game-catalogue-item img {
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .filter-card-item.active {
+        display: none;
+    }
+}
+
+.game-catalogue-item img {
+    border-radius: 12px 12px 0px 0px;
+    margin-bottom: 8px;
+}
+
+.game-catalogue-item h3 {
+    margin: 0 0 5px 0;
+}
+
+.game-catalogue-item-image-container {
+    position: relative;
+}
+
+.game-catalogue-item-image-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--tertiary-color);
+    color: var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 24px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.game-catalogue-item-details {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.game-catalogue-stars-container {
+    display: flex;
+    margin-left: auto;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.game-catalogue-item-text-container {
+    padding: 8px 16px;
+}
+
+.game-catalogue-item-players,
+.game-catalogue-playing-time {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    align-items: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.btn-add {
+    background-color: var(--primary-color);
+    border: 0;
+    padding: 8px 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-add:hover {
+    background-color: var(--secondary-color);
+}

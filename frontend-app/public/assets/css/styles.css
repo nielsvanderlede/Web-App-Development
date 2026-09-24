@@ -1,0 +1,35 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css");
+
+body {
+    display: flex;
+    margin: 0px;
+}
+
+#root {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.nav-container {
+    width: 15%;
+}
+
+.body-container {
+    padding: 25px;
+    width: 85%;
+    background-color: var(--bg-color);
+}
+
+/* Color palette */
+:root {
+    --primary-color: #1B5E20;
+    --secondary-color: #66BB6A;
+    --tertiary-color: #A5D6A7;
+    --bg-color: #E8F5E9;
+}
