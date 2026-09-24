@@ -1,0 +1,131 @@
+i {
+    margin-left: 5px;
+}
+
+.header-text{
+    margin: 10px;
+}
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.dashboard-summary-row {
+    display: contents;
+}
+
+.dashboard-summary-item{
+    padding: 20px 20px 10px 20px;
+    background-color: white;
+}
+
+
+.dashboard-currents {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.dashboard-current {
+    padding: 5px 20px 5px 20px;
+    background-color: white;
+}
+
+.currents-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+}
+
+.shortcut-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.outline {
+    border: 1px solid rgb(155, 155, 155);
+    border-radius: 10px;
+}
+
+.item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.item-info h5,
+.item-info p {
+    margin: 0;
+}
+
+.participants {
+    margin: 0;
+    justify-self: end;
+}
+
+img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.dashboard-actions {
+    background-color: var(--tertiary-color);
+    padding: 25px;
+}
+
+.action-title{
+    margin: 0px 0px 10px 0px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+
+.button {
+  background-color: var(--secondary-color);
+  border: none;
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 15px;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-summary {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .dashboard-currents {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .currents {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
