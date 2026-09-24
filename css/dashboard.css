@@ -86,6 +86,13 @@ img {
     margin: 0px 0px 10px 0px;
 }
 
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+
 .button {
   background-color: var(--secondary-color);
   border: none;
@@ -116,5 +123,9 @@ img {
 
     .currents {
         grid-template-columns: 1fr;
+    }
+
+    .actions {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
