@@ -1,4 +1,4 @@
-import "../../../assets/css/game.css";
+import "../../public/assets/css/game.css";
 
 export default function Game() {
     return (
@@ -36,7 +36,7 @@ export default function Game() {
                 </div>
 
                 <table className="owners">
-                    <tr><th>Wie heeft dit spel?</th><th></th><th></th></tr>
+                    <tr><th colspan="3">Wie heeft dit spel?</th></tr>
                     <tr>
                         <td className="dark-row"><b>Eigenaar</b></td>
                         <td className="dark-row"><button>Lenen</button></td>
