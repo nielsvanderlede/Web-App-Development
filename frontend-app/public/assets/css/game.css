@@ -49,10 +49,6 @@ tr:last-child td:first-child {
     border-radius: 0px 0px 0px 10px;
 }
 
-tr:first-child th:first-child {
-    border-radius: 10px 0px 0px 0px;
-}
-
 tr:first-child td {
     border-top: 1px solid black;
     border-radius: 0px 10px 0px 0px;
@@ -80,19 +76,12 @@ tr:last-child td {
     margin-top: 24px;
 }
 
-th:first-child {
-    background-color: var(--tertiary-color);
-    border-left: 1px solid black;
-}
-
-th:last-child {
-    border-right: 1px solid black;
-    border-radius: 0px 10px 0px 0px;
-}
-
 th {
-    border-top: 1px solid black;
     padding: 5px;
+    background-color: var(--tertiary-color);
+    border: 1px solid black;
+    border-bottom: 0px;
+    border-radius: 10px 10px 0px 0px;
 }
 
 .owners button {
