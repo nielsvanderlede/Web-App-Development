@@ -36,11 +36,12 @@
 //     </body>
 // </html>
 
+import { Link } from "react-router-dom";
 import "../../public/assets/css/login-register.css";
 
-function Register() {
+export default function Register() {
     return (
-        <>
+        <main className="auth-page">
             <div className="wrapper">
                 <form action="">
                     <h1>Registreren</h1>
@@ -57,15 +58,17 @@ function Register() {
                         <input type="password" placeholder="herhaal wachtwoord" required />
                     </div>
                     <button type="submit" className="btn">
-                        <a href="./pages/dashboard.html">registreren</a>
+                        <Link to="/dashboard" className="btn-link">
+                            registreren
+                        </Link>
                     </button>
                     <div className="auth-link">
                         <p>
-                            Al een account? <a href="./index.html">inloggen</a>
+                            Al een account? <Link to="/login">inloggen</Link>
                         </p>
                     </div>
                 </form>
             </div>
-        </>
+        </main>
     );
 }

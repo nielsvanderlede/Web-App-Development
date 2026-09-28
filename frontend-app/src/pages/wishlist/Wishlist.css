@@ -10,18 +10,44 @@
 }
 
 .wish-card {
-    padding: 18px;
+    position: relative;
     background: white;
     border: 1px solid #b8d9ba;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(23, 57, 27, 0.12);
+}
+
+.primary-button {
+    padding: 10px 14px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
     border-radius: 10px;
 }
 
 .priority {
-    display: inline-block;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1;
     padding: 4px 8px;
     border-radius: 10px;
     font-size: 12px;
     font-weight: 700;
+}
+
+.wish-card-image {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.wish-card-details {
+    padding: 18px;
 }
 
 .high {
@@ -96,11 +122,11 @@
 }
 
 .wish-card h3 {
-    margin: 14px 0 6px;
+    margin: 0 0 6px;
 }
 
 .wish-note {
-    min-height: 35px;
+    margin: 0 0 12px;
 }
 
 .wish-card footer {
@@ -114,9 +140,19 @@
     text-decoration: underline;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1300px) {
     .wishlist-page form {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wish-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .wishlist-page form {
+        grid-template-columns: 1fr;
     }
 
     .wish-grid {
