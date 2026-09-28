@@ -1,31 +1,49 @@
+.body-container {
+    width: 100%;
+}
+
 h1 {
     margin: 12px;
 }
 
 .shelves {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .shelf {
-    width: 33%;
+    width: 95%;
+    margin-top: 12px;
+    margin-bottom: 12px;
     border: 1px solid black;
     border-radius: 10px;
-    margin: 12px;
     background-color: white;
 }
 
 .image-container {
-    height: 200px;
     border-radius: 10px 10px 0px 0px;
     overflow: hidden;
     align-content: center;
 }
 
 img {
+    min-height: 200px;
     width: 100%;
-    height: auto;
+    border-radius: 10px 10px 0px 0px;
 }
 
 h2 {
     padding: 24px;
+}
+
+@media (max-width: 1280px) {
+    .shelves {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .shelves {
+        grid-template-columns: repeat(1, 1fr);
+    }
 }
