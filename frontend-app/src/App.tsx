@@ -5,6 +5,7 @@ import Dashboard from "./pages/dashboard.tsx";
 import Catalogue from "./pages/catalogue.tsx";
 import Lending from "./pages/lending.tsx";
 import Game from "./pages/game.tsx";
+import Sessions from "./pages/sessions.tsx";
 
 function App() {
     return (
@@ -15,6 +16,7 @@ function App() {
                     <Route path="/catalogue" element={<Catalogue />} />
                     <Route path="/lending" element={<Lending />} />
                     <Route path="/game" element={<Game />} />
+                    <Route path="/sessions" element={<Sessions />} />
                 </Route>
             </Routes>
         </BrowserRouter>
