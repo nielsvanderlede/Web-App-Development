@@ -22,14 +22,11 @@
   border-radius: 15px;
 }
 
-
-
 .sessions {
-    margin-top: 50px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 30px;
-    padding: 0 25px;
+    margin-top: 50px;
 }
 
 .session-container {
@@ -37,6 +34,7 @@
     border-radius: 10px;
     overflow: hidden;
     max-width: 100%;
+
 }
 
 .session-img {
@@ -128,4 +126,10 @@
 
 .submit-button:hover {
     opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .sessions {
+        grid-template-columns: minmax(300px, 500px);
+    }
 }
