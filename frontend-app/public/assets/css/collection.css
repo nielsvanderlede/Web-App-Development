@@ -17,9 +17,8 @@ h1 {
 .image-container {
     height: 200px;
     border-radius: 10px 10px 0px 0px;
-    background-size: cover;
-    background-position: center;
     overflow: hidden;
+    align-content: center;
 }
 
 img {
