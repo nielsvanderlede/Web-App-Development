@@ -78,7 +78,7 @@ img {
 }
 
 .dashboard-actions {
-    background-color: var(--tertiary-color);
+    background-color: white;
     padding: 25px;
 }
 
