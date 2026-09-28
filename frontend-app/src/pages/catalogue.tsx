@@ -1,6 +1,13 @@
+import { useNavigate } from "react-router-dom";
 import "../../public/assets/css/catalogue.css";
 
 function Catalogue() {
+    const navigate = useNavigate();
+
+    function handleRedirect() {
+        navigate('/game')
+    }
+
     return (
         <>
             <header className="title-header">
@@ -29,7 +36,7 @@ function Catalogue() {
                 <span className="filter-card-item">Asymmetrisch</span>
             </div>
             <main className="game-catalogue-container">
-                <article className="game-catalogue-item">
+                <article className="game-catalogue-item" onClick={() => handleRedirect()} >
                     <div className="game-catalogue-item-image-container">
                         <img src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=400&h=300&fit=crop&auto=format"
                             alt="" className="game-catalogue-image" />
