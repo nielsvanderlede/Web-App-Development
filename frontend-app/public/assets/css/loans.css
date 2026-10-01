@@ -1,0 +1,281 @@
+.loan-container {
+    max-width: 950px;
+    width: 100%;
+    margin: 10px auto 40px auto;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #4a3e35;
+    text-decoration: none;
+    margin-bottom: 24px;
+    font-weight: 500;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.back-link:hover {
+    color: #000;
+    transform: translateX(-2px);
+}
+
+/* Filter bar */
+.loan-filter-bar {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0 24px 0;
+}
+
+.loan-filter-btn {
+    padding: 6px 14px;
+    border-radius: 9999px;
+    border: 1px solid #dcd6cd;
+    background-color: #f7f5f2;
+    color: #4a3e35;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.loan-filter-btn:hover {
+    background-color: #eae5de;
+}
+
+.loan-filter-btn.active {
+    background-color: var(--primary-color, #2d3748);
+    color: #ffffff;
+    border-color: var(--primary-color, #2d3748);
+}
+
+.loan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.loan-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    border: 1px solid #e8e2d8;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    gap: 20px;
+}
+
+.loan-card:hover {
+    border-color: #d6ccbe;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.loan-card-completed {
+    opacity: 0.75;
+    background-color: #faf9f7;
+}
+
+.loan-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+/* Type badge (borrowed vs lent) */
+.loan-type-tag {
+    margin-bottom: 2px;
+}
+
+.type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.type-borrowed {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.type-lent {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+}
+
+.loan-game-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.loan-meta {
+    margin: 0;
+    font-size: 14px;
+    color: #666666;
+}
+
+/* Start- en einddatum */
+.loan-dates {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: #4a4a4a;
+    background-color: #f9f8f6;
+    padding: 6px 12px;
+    border-radius: 8px;
+    width: fit-content;
+}
+
+.date-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.date-separator {
+    color: #a0988e;
+    font-weight: 600;
+}
+
+.extension-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #b45309;
+    background-color: #fef3c7;
+    padding: 4px 10px;
+    border-radius: 6px;
+    width: fit-content;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+/* Side container */
+.loan-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.loan-status-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.loan-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 9999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+.badge-approved {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-completed {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+/* Actieknoppen */
+.loan-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+}
+
+.btn-loan-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    border: none;
+    white-space: nowrap;
+}
+
+.btn-loan-action:active {
+    transform: scale(0.98);
+}
+
+.btn-extend {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.btn-extend:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+.btn-end {
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+.btn-end:hover {
+    background-color: #059669;
+}
+
+.loan-ended-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+@media (max-width: 700px) {
+    .loan-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .loan-side {
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .loan-actions {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+}

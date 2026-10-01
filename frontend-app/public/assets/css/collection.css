@@ -1,8 +1,4 @@
-.body-container {
-    width: 100%;
-}
-
-h1 {
+.collection-title {
     margin: 12px;
 }
 
@@ -26,13 +22,13 @@ h1 {
     align-content: center;
 }
 
-img {
+.collection-img {
     min-height: 200px;
     width: 100%;
     border-radius: 10px 10px 0px 0px;
 }
 
-h2 {
+.shelf-title {
     padding: 24px;
 }
 
