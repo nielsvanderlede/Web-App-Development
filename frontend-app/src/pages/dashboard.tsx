@@ -38,7 +38,7 @@ function Home() {
                 <div className="dashboard-current outline">
                     <div className="currents-header">
                         <h3>Komende sessies</h3>
-                        <a className="shortcut-link" href="./sessions.html">Alles<i className="fa-solid fa-arrow-right-long fa-l"></i></a>
+                        <a className="shortcut-link" href="./sessions">Alles<i className="fa-solid fa-arrow-right-long fa-l"></i></a>
                     </div>
                     <div className="item">
                         <img className="dashboard-img" src={placeholder}/>
@@ -54,7 +54,7 @@ function Home() {
                 <div className="dashboard-current outline">
                     <div className="currents-header">
                         <h3>Populaire spellen</h3>
-                        <a className="shortcut-link" href="./catalogue.html">Catalogus<i className="fa-solid fa-arrow-right-long fa-l"></i></a>
+                        <a className="shortcut-link" href="./catalogue">Catalogus<i className="fa-solid fa-arrow-right-long fa-l"></i></a>
                     </div>
                     <div className="item">
                         <img className="dashboard-img" src={placeholder}/>
@@ -77,10 +77,10 @@ function Home() {
             <div className="dashboard-actions outline">
                 <h2 className="action-title">Snelle acties</h2>
                 <div className="actions">
-                    <a href="./catalogue.html" className="button">+ Spel toevoegen</a>
-                    <a href="./sessions.html" className="button">+ Sessie organiseren</a>
-                    <a href="./lending.html" className="button">Spel uitlenen </a>
-                    <a href="./wishlist.html" className="button">Verlanglijst bekijken </a>
+                    <a href="./catalogue" className="button">+ Spel toevoegen</a>
+                    <a href="./sessions" className="button">+ Sessie organiseren</a>
+                    <a href="./lending" className="button">Spel uitlenen </a>
+                    <a href="./wishlist" className="button">Verlanglijst bekijken </a>
                 </div>
             </div>
         </>
