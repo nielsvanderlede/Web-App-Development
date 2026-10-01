@@ -6,6 +6,7 @@ import Catalogue from "./pages/catalogue.tsx";
 import Lending from "./pages/lending.tsx";
 import Game from "./pages/game.tsx";
 import Sessions from "./pages/sessions.tsx";
+import Session from "./pages/session.tsx";
 
 function App() {
     return (
@@ -17,6 +18,7 @@ function App() {
                     <Route path="/lending" element={<Lending />} />
                     <Route path="/game" element={<Game />} />
                     <Route path="/sessions" element={<Sessions />} />
+                    <Route path="/session" element={<Session />} />
                 </Route>
             </Routes>
         </BrowserRouter>
