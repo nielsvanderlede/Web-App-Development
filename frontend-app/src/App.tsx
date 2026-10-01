@@ -1,9 +1,10 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Layout from "./components/Layout.tsx";
-import Dashboard from "./pages/dashboard.tsx";
-import Catalogue from "./pages/catalogue.tsx";
-import Lending from "./pages/lending.tsx";
+import Layout from "./components/Layout";
+import Dashboard from "./pages/Dashboard";
+import Loan from "./pages/Loan";
+import Catalogue from "./pages/Catalogue";
+import Lending from "./pages/Lending";
 import Game from "./pages/game.tsx";
 import Collection from "./pages/collection.tsx";
 import Sessions from "./pages/sessions.tsx";
@@ -18,6 +19,8 @@ function App() {
                     <Route path="/collection" element={<Collection />} />
                     <Route path="/catalogue" element={<Catalogue />} />
                     <Route path="/lending" element={<Lending />} />
+                    <Route path="/loans" element={<Loan />} />
+                    <Route path="/loan" element={<Loan />} />
                     <Route path="/game" element={<Game />} />
                     <Route path="/sessions" element={<Sessions />} />
                     <Route path="/session" element={<Session />} />
