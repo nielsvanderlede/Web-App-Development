@@ -1,0 +1,45 @@
+.collection-title {
+    margin: 12px;
+}
+
+.shelves {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.shelf {
+    width: 95%;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.image-container {
+    border-radius: 10px 10px 0px 0px;
+    overflow: hidden;
+    align-content: center;
+}
+
+.collection-img {
+    min-height: 200px;
+    width: 100%;
+    border-radius: 10px 10px 0px 0px;
+}
+
+.shelf-title {
+    padding: 24px;
+}
+
+@media (max-width: 1280px) {
+    .shelves {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .shelves {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
