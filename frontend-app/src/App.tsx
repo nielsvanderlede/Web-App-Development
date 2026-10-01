@@ -7,6 +7,10 @@ import Lending from "./pages/lending.tsx";
 import Wishlist from "./pages/wishlist/Wishlist.tsx";
 import Login from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
+import Game from "./pages/game.tsx";
+import Collection from "./pages/collection.tsx";
+import Sessions from "./pages/sessions.tsx";
+import Session from "./pages/session.tsx";
 
 function App() {
     return (
@@ -20,6 +24,13 @@ function App() {
                     <Route path="/lending" element={<Lending />} />
                     <Route path="/wishlist" element={<Wishlist />} />
 
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/collection" element={<Collection />} />
+                    <Route path="/catalogue" element={<Catalogue />} />
+                    <Route path="/lending" element={<Lending />} />
+                    <Route path="/game" element={<Game />} />
+                    <Route path="/sessions" element={<Sessions />} />
+                    <Route path="/session" element={<Session />} />
                 </Route>
             </Routes>
         </BrowserRouter>

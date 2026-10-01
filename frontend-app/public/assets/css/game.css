@@ -4,16 +4,16 @@
     gap: 24px;
 }
 
-h1 {
+.game-name {
     margin: 12px;
 }
 
-img {
+.game-image {
     width: 50%;
     border-radius: 10px;
 }
 
-table {
+.game-table, .owners {
     width: 100%;
     border-radius: 10px;
     text-align: center;
@@ -26,7 +26,7 @@ table {
     margin-bottom: 6px;
 }
 
-button {
+.game-button {
     border-radius: 5px;
     padding: 5px;
     background-color: var(--primary-color);
@@ -41,37 +41,42 @@ button {
     margin: 6px 0px 6px 0px;
 }
 
-tr:first-child td:first-child {
+.game-table tr:first-child td:first-child,
+.owners tr:first-child td:first-child {
     border-radius: 10px 0px 0px 0px;
 }
 
-tr:last-child td:first-child {
+
+.game-table tr:last-child td:first-child,
+.owners tr:last-child td:first-child {
     border-radius: 0px 0px 0px 10px;
 }
 
-tr:first-child th:first-child {
-    border-radius: 10px 0px 0px 0px;
-}
 
-tr:first-child td {
+.game-table tr:first-child td,
+.owners tr:first-child td{
     border-top: 1px solid black;
     border-radius: 0px 10px 0px 0px;
 }
 
-td:first-child {
+
+.game-table-row td:first-child {
     background-color: var(--tertiary-color);
     border-left: 1px solid black;
 }
 
-td:last-child {
+
+.game-table-row td:last-child {
     border-right: 1px solid black;
 }
 
-tr:last-child td:last-child {
+
+.game-table tr:last-child td:last-child, .owners tr:last-child td:last-child {
     border-radius: 0px 0px 10px 0px;
 }
 
-tr:last-child td {
+
+.game-table tr:last-child td, .owners tr:last-child td {
     border-bottom: 1px solid black;
 }
 
@@ -80,22 +85,15 @@ tr:last-child td {
     margin-top: 24px;
 }
 
-th:first-child {
-    background-color: var(--tertiary-color);
-    border-left: 1px solid black;
-}
-
-th:last-child {
-    border-right: 1px solid black;
-    border-radius: 0px 10px 0px 0px;
-}
-
-th {
-    border-top: 1px solid black;
+.owners th {
     padding: 5px;
+    background-color: var(--tertiary-color);
+    border: 1px solid black;
+    border-bottom: 0px;
+    border-radius: 10px 10px 0px 0px;
 }
 
-.owners button {
+.game-table-row button {
     border-radius: 5px;
     width: 100px;
 }
