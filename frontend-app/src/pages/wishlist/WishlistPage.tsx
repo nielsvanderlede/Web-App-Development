@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./Wishlist.css";
+import "../../public/assets/css/wishlist.css";
 import WishlistForm from "./components/WishlistForm";
 import WishCard from "./components/WishCard";
 
