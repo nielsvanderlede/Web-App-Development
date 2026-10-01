@@ -15,21 +15,21 @@ function Session() {
                                 <img src={placeholder}/>
                             </div>
                             <div className="session-content" id="session-info">
-                                <table>
-                                    <tr>
+                                <table className="session-info-table">
+                                    <tr className="session-info-table-row">
                                         <th>Datum</th>
                                         <th>Tijd</th>
                                     </tr>
-                                    <tr>
+                                    <tr className="session-info-table-row">
                                         <td>dag [x] maand jaar</td>
                                         <td>[hh:mm]</td>
                                     </tr>
 
-                                    <tr id="table-row">
+                                    <tr className="session-info-table-row" id="table-row">
                                         <th>Locatie</th>
                                         <th>Organisator</th>
                                     </tr>
-                                    <tr>
+                                    <tr className="session-info-table-row">
                                         <td>Clubhuis De Dobbelaar, Zaal [x]</td>
                                         <td>Voornaam achternaam</td>
                                     </tr>

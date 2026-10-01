@@ -30,8 +30,8 @@ export default function Game() {
                                     <td className="dark-row">Tijdsduur</td>
                                 </tr>
                             </table>
-                            <button>Toevoegen aan collectie</button>
-                            <button>Toevoegen aan verlanglijst</button>
+                            <button className="game-button">Toevoegen aan collectie</button>
+                            <button className="game-button">Toevoegen aan verlanglijst</button>
                         </div>
                 </div>
 
@@ -39,13 +39,13 @@ export default function Game() {
                     <tr className="game-table-row"><th colspan="3">Wie heeft dit spel?</th></tr>
                     <tr className="game-table-row">
                         <td className="dark-row"><b>Eigenaar</b></td>
-                        <td className="dark-row"><button>Lenen</button></td>
-                        <td className="dark-row"><button>Ruilen</button></td>
+                        <td className="dark-row"><button className="game-button">Lenen</button></td>
+                        <td className="dark-row"><button className="game-button">Ruilen</button></td>
                     </tr>
                     <tr className="game-table-row">
                         <td className="light-row"><b>Eigenaar</b></td>
-                        <td className="light-row"><button>Lenen</button></td>
-                        <td className="light-row"><button>Ruilen</button></td>
+                        <td className="light-row"><button className="game-button">Lenen</button></td>
+                        <td className="light-row"><button className="game-button">Ruilen</button></td>
                     </tr>
                 </table>
             </div>

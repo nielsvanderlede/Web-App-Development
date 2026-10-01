@@ -13,7 +13,7 @@
     border-radius: 10px;
 }
 
-.game-table {
+.game-table, .owners {
     width: 100%;
     border-radius: 10px;
     text-align: center;
@@ -26,7 +26,7 @@
     margin-bottom: 6px;
 }
 
-button {
+.game-button {
     border-radius: 5px;
     padding: 5px;
     background-color: var(--primary-color);
@@ -41,39 +41,42 @@ button {
     margin: 6px 0px 6px 0px;
 }
 
-.game-table tr:first-child td:first-child {
+.game-table tr:first-child td:first-child,
+.owners tr:first-child td:first-child {
     border-radius: 10px 0px 0px 0px;
 }
 
 
-.game-table tr:last-child td:first-child {
+.game-table tr:last-child td:first-child,
+.owners tr:last-child td:first-child {
     border-radius: 0px 0px 0px 10px;
 }
 
 
-.game-table tr:first-child td {
+.game-table tr:first-child td,
+.owners tr:first-child td{
     border-top: 1px solid black;
     border-radius: 0px 10px 0px 0px;
 }
 
 
-.game-table td:first-child {
+.game-table-row td:first-child {
     background-color: var(--tertiary-color);
     border-left: 1px solid black;
 }
 
 
-.game-table td:last-child {
+.game-table-row td:last-child {
     border-right: 1px solid black;
 }
 
 
-.game-table tr:last-child td:last-child {
+.game-table tr:last-child td:last-child, .owners tr:last-child td:last-child {
     border-radius: 0px 0px 10px 0px;
 }
 
 
-.game-table tr:last-child td {
+.game-table tr:last-child td, .owners tr:last-child td {
     border-bottom: 1px solid black;
 }
 
@@ -90,7 +93,7 @@ button {
     border-radius: 10px 10px 0px 0px;
 }
 
-.owners button {
+.game-table-row button {
     border-radius: 5px;
     width: 100px;
 }

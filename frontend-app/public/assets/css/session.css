@@ -76,10 +76,11 @@ i {
     gap: 5px;
 }
 
-table {
+.session-info-table {
     width: 100%;
 }
-th, td {
+.session-info-table-row th,
+.session-info-table-row td {
     width: 50%;
     text-align: start;
 }
