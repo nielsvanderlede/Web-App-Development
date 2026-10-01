@@ -25,7 +25,9 @@ i {
     padding: 0;
     margin: 10px;
 }
-
+.session-content h3 {
+    margin-top: 0px;
+}
 .session-info-content {
     padding: 0px 15px 15px 15px;
 }
