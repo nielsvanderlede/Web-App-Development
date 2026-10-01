@@ -30,7 +30,7 @@ function WishCard({
                 <span className="Edition">Editie: {edition}</span>
                 <footer>
                     <span>{offers} {offerText}</span>
-                    <a href="/trading">Bekijk aanbiedingen</a>
+                    <Link to="/trading">Bekijk aanbiedingen</Link>
                 </footer>
             </div>
         </article>
@@ -38,3 +38,4 @@ function WishCard({
 }
 
 export default WishCard;
+import { Link } from "react-router-dom";
