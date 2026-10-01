@@ -65,12 +65,12 @@ i {
     margin: 0;
 }
 
-.participants {
+.dashboard-participant-count {
     margin: 0;
     justify-self: end;
 }
 
-img {
+.dashboard-img {
     width: 50px;
     height: 50px;
     object-fit: cover;

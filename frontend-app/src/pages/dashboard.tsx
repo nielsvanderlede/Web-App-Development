@@ -41,14 +41,14 @@ function Home() {
                         <a className="shortcut-link" href="./sessions.html">Alles<i className="fa-solid fa-arrow-right-long fa-l"></i></a>
                     </div>
                     <div className="item">
-                        <img src={placeholder}/>
+                        <img className="dashboard-img" src={placeholder}/>
 
                         <div className="item-info">
                             <h5>Titel spel</h5>
                             <p>Locatie</p>
                         </div>
 
-                        <p className="participants">4/4</p>
+                        <p className="dashboard-participant-count">4/4</p>
                     </div>
                 </div>
                 <div className="dashboard-current outline">
@@ -57,7 +57,7 @@ function Home() {
                         <a className="shortcut-link" href="./catalogue.html">Catalogus<i className="fa-solid fa-arrow-right-long fa-l"></i></a>
                     </div>
                     <div className="item">
-                        <img src={placeholder}/>
+                        <img className="dashboard-img" src={placeholder}/>
 
                         <div className="item-info">
                             <h5>Titel spel</h5>
