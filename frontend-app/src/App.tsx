@@ -12,6 +12,7 @@ import Game from "./pages/game.tsx";
 import Collection from "./pages/collection.tsx";
 import Sessions from "./pages/sessions.tsx";
 import Session from "./pages/session.tsx";
+import Trading from "./pages/trading/Trading.tsx";
 
 function App() {
     return (
@@ -24,6 +25,7 @@ function App() {
                     <Route path="/catalogue" element={<Catalogue />} />
                     <Route path="/lending" element={<Lending />} />
                     <Route path="/wishlist" element={<Wishlist />} />
+                    <Route path="/trading" element={<Trading />} />
 
                     <Route path="/" element={<Dashboard />} />
                     <Route path="/collection" element={<Collection />} />

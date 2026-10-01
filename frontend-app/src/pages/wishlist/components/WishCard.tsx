@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 type WishCardProps = {
     title: string;
     priority: string;
@@ -38,4 +40,3 @@ function WishCard({
 }
 
 export default WishCard;
-import { Link } from "react-router-dom";
