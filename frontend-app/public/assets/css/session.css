@@ -26,7 +26,7 @@ i {
     margin: 10px;
 }
 
-.session-content {
+.session-info-content {
     padding: 0px 15px 15px 15px;
 }
 
@@ -34,7 +34,7 @@ i {
     margin-top: 15px;
 }
 
-.session-content .session-info{
+.session-info-content .session-info{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
 }

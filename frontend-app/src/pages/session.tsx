@@ -5,7 +5,7 @@ function Session() {
     return (
         <>
             <header>
-                <a href="./sessions.html"><i className="fa-solid fa-arrow-left-long fa-xl"></i>Terug naar sessies</a>
+                <a href="./sessions"><i className="fa-solid fa-arrow-left-long fa-xl"></i>Terug naar sessies</a>
             </header>
             <div className="session-info-container">
                 <div className="session-col-1">
@@ -14,7 +14,7 @@ function Session() {
                             <div className="session-img">
                                 <img src={placeholder}/>
                             </div>
-                            <div className="session-content" id="session-info">
+                            <div className="session-info-content" id="session-info">
                                 <table className="session-info-table">
                                     <tr className="session-info-table-row">
                                         <th>Datum</th>

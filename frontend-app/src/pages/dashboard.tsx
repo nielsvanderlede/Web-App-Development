@@ -48,7 +48,7 @@ function Home() {
                             <p>Locatie</p>
                         </div>
 
-                        <p className="participants">4/4</p>
+                        <p className="dashboard-participant-count">4/4</p>
                     </div>
                 </div>
                 <div className="dashboard-current outline">
