@@ -60,11 +60,11 @@ function Sessions() {
                             <img className="session-img" src={placeholder}/>
                             <div className="session-content">
                                 <div className="session-date">
-                                    <p><i className="fa-solid fa-calendar-days"></i>Dag 00 maand</p>
-                                    <p><i className="fa-regular fa-clock"></i>hh:mm</p>
+                                    <p><i className="sessions-icon fa-solid fa-calendar-days"></i>Dag 00 maand</p>
+                                    <p><i className="sessions-icon fa-regular fa-clock"></i>hh:mm</p>
                                 </div>
                                 <div className="session-location">
-                                    <p><i className="fa-solid fa-map-pin"></i>Clubhuis De Dobbelaar, Zaal [x]</p>
+                                    <p><i className="sessions-icon fa-solid fa-map-pin"></i>Clubhuis De Dobbelaar, Zaal [x]</p>
                                 </div>
                                 <div className="session-player-size">
                                     <p>[x]/[x] spelers</p>
@@ -79,11 +79,11 @@ function Sessions() {
                             <img className="session-img" src={placeholder}/>
                             <div className="session-content">
                                 <div className="session-date">
-                                    <p><i className="fa-solid fa-calendar-days"></i>Dag 00 maand</p>
-                                    <p><i className="fa-regular fa-clock"></i>hh:mm</p>
+                                    <p><i className="sessions-icon fa-solid fa-calendar-days"></i>Dag 00 maand</p>
+                                    <p><i className="sessions-icon fa-regular fa-clock"></i>hh:mm</p>
                                 </div>
                                 <div className="session-location">
-                                    <p><i className="fa-solid fa-map-pin"></i>Clubhuis De Dobbelaar, Zaal [x]</p>
+                                    <p><i className="sessions-icon fa-solid fa-map-pin"></i>Clubhuis De Dobbelaar, Zaal [x]</p>
                                 </div>
                                 <div className="session-player-size">
                                     <p>[x]/[x] spelers</p>

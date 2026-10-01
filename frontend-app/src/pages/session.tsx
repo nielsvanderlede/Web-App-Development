@@ -5,7 +5,7 @@ function Session() {
     return (
         <>
             <header>
-                <a href="./sessions"><i className="fa-solid fa-arrow-left-long fa-xl"></i>Terug naar sessies</a>
+                <a href="./sessions"><i className="session-icon session-icon fa-solid fa-arrow-left-long fa-xl"></i>Terug naar sessies</a>
             </header>
             <div className="session-info-container">
                 <div className="session-col-1">
@@ -42,14 +42,14 @@ function Session() {
                             <h3>Deelnemers ([x]/[x])</h3>
                             <div className="participants">
                                 <p className="participant">
-                                    <i className="fa-solid fa-circle-user fa-xl"></i>
+                                    <i className="session-icon session-icon fa-solid fa-circle-user fa-xl"></i>
                                     <span className="participant-info">
                                         <span>Voornaam Achternaam</span>
                                         <span className="yellow-badge">Organisator</span>
                                     </span>
                                 </p>
-                                <p className="participant"><i className="fa-solid fa-circle-user fa-xl"></i> Voornaam Achternaam</p>
-                                <p className="participant"><i className="fa-solid fa-circle-user fa-xl"></i> Voornaam Achternaam</p>
+                                <p className="participant"><i className="session-icon fa-solid fa-circle-user fa-xl"></i> Voornaam Achternaam</p>
+                                <p className="participant"><i className="session-icon fa-solid fa-circle-user fa-xl"></i> Voornaam Achternaam</p>
                             </div>
 
                         </div>
