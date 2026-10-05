@@ -7,7 +7,7 @@ function Sessions() {
         <>
             <header className="body-header">
                 <h1>Spelsessies</h1>
-                <input type="checkbox" id="modal-toggle"/>
+                <Input type="checkbox" id="modal-toggle"/>
 
                 <label htmlFor="modal-toggle" className="button">
                     Sessie organiseren
@@ -25,28 +25,28 @@ function Sessions() {
                                 <div className="form-row">
                                     <div className="form-group">
                                         <label htmlFor="date">Datum</label>
-                                        <input type="date" id="date" name="date"/>
+                                        <Input type="date" id="date" name="date"/>
                                     </div>
 
                                     <div className="form-group">
                                         <label htmlFor="time">Tijd</label>
-                                        <input type="time" id="time" name="time"/>
+                                        <Input type="time" id="time" name="time"/>
                                     </div>
                                 </div>
 
                                 <div className="form-row">
                                     <div className="form-group">
                                         <label htmlFor="location">Plaats</label>
-                                        <input type="text" id="location" name="location" placeholder="Naam club + zaal"/>
+                                        <Input type="text" id="location" name="location" placeholder="Naam club + zaal"/>
                                     </div>
 
                                     <div className="form-group">
                                         <label htmlFor="capacity">Capaciteit</label>
-                                        <input type="number" id="capacity" name="capacity" min="1" placeholder="Max aantal spelers"/>
+                                        <Input type="number" id="capacity" name="capacity" min="1" placeholder="Max aantal spelers"/>
                                     </div>
                                 </div>
 
-                                <input type="submit" value="Sessie maken" className="submit-button"/>
+                                <Input type="submit" value="Sessie maken" className="submit-button"/>
                             </form>
                     </div>
                 </div>
