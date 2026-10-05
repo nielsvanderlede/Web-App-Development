@@ -1,5 +1,4 @@
 import "../../public/assets/css/collection.css";
-import { InputField } from "../components/InputField/InputField";
 
 export default function Collection() {
     return (
