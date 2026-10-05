@@ -1,4 +1,5 @@
 import "../../public/assets/css/collection.css";
+import { InputField } from "../components/InputField/InputField";
 
 export default function Collection() {
     return (
@@ -24,6 +25,8 @@ export default function Collection() {
                     <h2 className="shelf-title">Plank 3</h2>
                 </div>
             </div>
+
+            <InputField type="radio" />
         </>
     );
 }
