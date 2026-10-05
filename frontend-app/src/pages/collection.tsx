@@ -25,8 +25,6 @@ export default function Collection() {
                     <h2 className="shelf-title">Plank 3</h2>
                 </div>
             </div>
-
-            <InputField type="radio" />
         </>
     );
 }
