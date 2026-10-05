@@ -1,20 +1,32 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Layout from "./components/Layout";
-import Dashboard from "./pages/Dashboard";
+import Layout from "./components/Layout.tsx";
+import Dashboard from "./pages/dashboard.tsx";
+import Catalogue from "./pages/catalogue.tsx";
+import Lending from "./pages/lending.tsx";
+import Wishlist from "./pages/wishlist/Wishlist.tsx";
+import Login from "./pages/Login.tsx";
+import Register from "./pages/Register.tsx";
 import Loan from "./pages/Loan";
-import Catalogue from "./pages/Catalogue";
-import Lending from "./pages/Lending";
 import Game from "./pages/game.tsx";
 import Collection from "./pages/collection.tsx";
 import Sessions from "./pages/sessions.tsx";
 import Session from "./pages/session.tsx";
+import Trading from "./pages/trading/Trading.tsx";
 
 function App() {
     return (
         <BrowserRouter>
             <Routes>
+                <Route path="/" element={<Login />} />
+                <Route path="/register" element={<Register />} />
                 <Route element={<Layout />}>
+                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/catalogue" element={<Catalogue />} />
+                    <Route path="/lending" element={<Lending />} />
+                    <Route path="/wishlist" element={<Wishlist />} />
+                    <Route path="/trading" element={<Trading />} />
+
                     <Route path="/" element={<Dashboard />} />
                     <Route path="/collection" element={<Collection />} />
                     <Route path="/catalogue" element={<Catalogue />} />

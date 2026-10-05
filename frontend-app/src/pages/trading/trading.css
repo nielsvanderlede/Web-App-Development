@@ -1,0 +1,128 @@
+.trading-page {
+    max-width: 1120px;
+    padding: 32px;
+    color: #17391b;
+}
+
+.trading-page-header {
+    margin-bottom: 32px;
+}
+
+.trading-page-header h1,
+.trade-section h2 {
+    margin: 0;
+}
+
+.trading-page-header p,
+.trade-section-count {
+    color: #537356;
+}
+
+.trading-page-header p {
+    margin-top: 8px;
+}
+
+.trade-section + .trade-section {
+    margin-top: 40px;
+}
+
+.trade-section-count {
+    margin: 8px 0 16px;
+}
+
+.trade-list {
+    display: grid;
+    gap: 16px;
+}
+
+.trade-card {
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #b8d9ba;
+    border-radius: 10px;
+}
+
+.trade-card-member,
+.trade-card-exchange,
+.trade-card-actions {
+    display: flex;
+    align-items: center;
+}
+
+.trade-card-member {
+    gap: 8px;
+    color: var(--primary-color);
+}
+
+.trade-card-member i {
+    font-size: 24px;
+}
+
+.trade-card-exchange {
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    background-color: #f3faf3;
+    border-radius: 8px;
+}
+
+.trade-card-exchange div {
+    display: grid;
+    gap: 4px;
+}
+
+.trade-card-exchange div:last-child {
+    text-align: right;
+}
+
+.trade-card-exchange small {
+    color: #537356;
+}
+
+.trade-card-exchange > i {
+    color: var(--primary-color);
+}
+
+.trade-card-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.trade-button {
+    padding: 10px 14px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.trade-button--primary {
+    color: #fff;
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.trade-button--secondary {
+    color: var(--primary-color);
+    background-color: #fff;
+    border: 1px solid var(--primary-color);
+}
+
+.trade-button:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: #17391b;
+}
+
+@media (min-width: 768px) {
+    .trade-card {
+        grid-template-columns: 1fr 2fr auto;
+        align-items: center;
+    }
+
+    .trade-card-actions {
+        justify-content: flex-end;
+    }
+}
