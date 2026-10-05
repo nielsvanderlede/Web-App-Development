@@ -1,6 +1,7 @@
 import "../../public/assets/css/sessions.css";
 import "../../public/assets/css/modal.css";
 import placeholder from '../../public/assets/images/placeholder.png';
+import { Input } from "../components/Input/Input";
 function Sessions() {
     return (
         <>
@@ -18,7 +19,7 @@ function Sessions() {
                             <form action="/" className="session-form">
                                 <div className="form-group">
                                     <label htmlFor="title">Titel</label>
-                                    <input type="text" id="title" name="title" placeholder="Naam van de sessie"/>
+                                    <Input type="text" id="title" name = "title" placeholder="Naam van de sessie"/>
                                 </div>
 
                                 <div className="form-row">
