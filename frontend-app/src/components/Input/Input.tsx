@@ -1,12 +1,4 @@
-//import styles from "./InputField.module.css";
-
-// type InputProps = {
-//     type: "button" | "checkbox" | "color" | "date" | "datetime-local" | "email" | "file" | "hidden" | "image" | "month" | "number" | "password" | "radio" | "range" | "reset" | "search" | "submit" | "tel" | "text" | "time" | "url" | "week";
-//     id: string;
-//     name: string;
-//     min: number;
-//     placeholder: string;
-// }
+import styles from "./InputField.module.css";
 
 export function Input(props) {
     const type = props.type;
@@ -17,6 +9,6 @@ export function Input(props) {
     const value = props.value;
 
     return (
-        <input type={type} id={id} name={name} min={min} value={value} placeholder={placeholder} />
+        <input className={styles.input} type={type} id={id} name={name} min={min} value={value} placeholder={placeholder} />
     );
 }
