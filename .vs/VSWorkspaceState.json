@@ -1,15 +1,16 @@
 {
   "ExpandedNodes": [
     "",
+    "\\css",
     "\\frontend-app",
+    "\\frontend-app\\public",
+    "\\frontend-app\\public\\assets",
+    "\\frontend-app\\public\\assets\\css",
     "\\frontend-app\\src",
     "\\frontend-app\\src\\components",
-    "\\frontend-app\\src\\components\\features",
-    "\\frontend-app\\src\\components\\Input",
     "\\frontend-app\\src\\pages",
-    "\\frontend-app\\src\\pages\\wishlist",
-    "\\frontend-app\\src\\pages\\wishlist\\components"
+    "\\pages"
   ],
-  "SelectedNode": "\\frontend-app\\src\\pages\\wishlist\\components\\WishlistForm.tsx",
+  "SelectedNode": "\\css\\modal.css",
   "PreviewInSolutionExplorer": false
 }
