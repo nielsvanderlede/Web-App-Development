@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import "../../public/assets/css/catalogue.css";
+import { Input } from "../components/Input/Input";
 
 function Catalogue() {
     const navigate = useNavigate();
@@ -21,7 +22,7 @@ function Catalogue() {
             </header>
             <div className="filter-bar">
                 <div className="search-bar">
-                    <input type="text" placeholder="Zoek op titel..."></input>
+                    <Input type="text" placeholder="Zoek op titel..."/>
                 </div>
             </div>
             <div className="filter-cards">

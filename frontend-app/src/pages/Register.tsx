@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "../../public/assets/css/login-register.css";
+import { Input } from "../components/Input/Input";
 
 export default function Register() {
     return (
@@ -8,16 +9,16 @@ export default function Register() {
                 <form action="">
                     <h1>Registreren</h1>
                     <div className="input-box">
-                        <input type="text" placeholder="Naam" required />
+                        <Input type="text" placeholder="Naam" required />
                     </div>
                     <div className="input-box">
-                        <input type="text" placeholder="Email" required />
+                        <Input type="text" placeholder="Email" required />
                     </div>
                     <div className="input-box">
-                        <input type="password" placeholder="Wachwoord" required />
+                        <Input type="password" placeholder="Wachwoord" required />
                     </div>
                     <div className="input-box">
-                        <input type="password" placeholder="herhaal wachtwoord" required />
+                        <Input type="password" placeholder="herhaal wachtwoord" required />
                     </div>
                     <button type="submit" className="btn">
                         <Link to="/dashboard" className="btn-link">
