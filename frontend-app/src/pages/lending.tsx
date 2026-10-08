@@ -62,7 +62,7 @@ function Lending() {
     return (
         <>
             <TitleHeader title="Uitleendienst" subtitle={`${filteredList.length} van ${lendingList.length} exemplaren beschikbaar`}>
-                <Link to="/loans" className="button button-sm">Mijn aanvragen</Link>
+                <Link to="/loans" className="button button-md">Mijn aanvragen</Link>
             </TitleHeader>
             <LendingCategory activeCategory={activeCategory} onSelectCategory={setActiveCategory} />
             <div className="lending-list">

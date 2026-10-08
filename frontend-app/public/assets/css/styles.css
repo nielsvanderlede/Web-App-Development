@@ -26,13 +26,6 @@ a {
     background-color: var(--bg-color);
 }
 
-.button {
-    background-color: var(--primary-color);
-    border-radius: 5px;
-    color: white;
-    padding: 5px 5px;
-}
-
 .button.button-lg {
     background-color: var(--primary-color);
     border-radius: 5px;
