@@ -1,2 +1,5 @@
-*.vsidx
-*.sqlite
+.vsidx
+.sqlite
+.vs/
+.json
+.vs
