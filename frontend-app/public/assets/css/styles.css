@@ -22,7 +22,9 @@ a {
 
 .body-container {
     padding: 25px;
-    width: 85%;
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
     background-color: var(--bg-color);
 }
 
