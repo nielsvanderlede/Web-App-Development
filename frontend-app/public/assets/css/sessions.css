@@ -10,17 +10,19 @@
 }
 
 .button {
-  background-color: var(--secondary-color);
-  border: none;
-  color: white;
-  padding: 15px 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  cursor: pointer;
-  border-radius: 15px;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    color: white;
+    padding: 10px 10px;
 }
+
+button:hover {
+    background-color: var(--secondary-color);
+    cursor: pointer;
+    box-shadow: 50px, 50px gray;
+}
+
+
 
 .sessions {
     display: grid;
@@ -112,20 +114,6 @@
 .form-group input:focus {
     border-color: #86b7fe;
     box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
-}
-
-.submit-button {
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    background-color: rgb(39, 22, 5);
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.submit-button:hover {
-    opacity: 0.9;
 }
 
 @media (max-width: 768px) {

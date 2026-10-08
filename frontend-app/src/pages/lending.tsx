@@ -1,5 +1,5 @@
 import "../../public/assets/css/lending.css";
-
+import Button from "../components/Button";
 function Lending() {
     return (
         <>
@@ -9,7 +9,7 @@ function Lending() {
                     <p>4 van 6 exemplaren beschikbaar</p>
                 </div>
                 <div className="title-header-right">
-                    <button className="btn-add">Mijn aanvragen</button>
+                    <Button text="Mijn aanvragen" navigateTo="" size="md"/>
                 </div>
             </header>
             <div className="category-bar">

@@ -1,0 +1,26 @@
+.lg {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    color: white;
+    padding: 15px 20px;
+}
+
+.md {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    color: white;
+    padding: 10px 10px;
+}
+
+.sm {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    color: white;
+    padding: 5px 5px;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+    cursor: pointer;
+    box-shadow: 50px, 50px gray;
+}
