@@ -1,5 +1,6 @@
 import "../../public/assets/css/session.css";
 import placeholder from '../../public/assets/images/placeholder.png';
+import Button from "../components/Button";
 
 function Session() {
     return (
@@ -59,9 +60,7 @@ function Session() {
                     <div className="content-box">
                         <div className="session-content">
                             <h3>Schrijf je in!</h3>
-                            <label htmlFor="modal-toggle" className="button">
-                                Inschrijven
-                            </label>
+                            <Button text="Inschrijven" size="lg"/>
                         </div>
                     </div>
                 </div>

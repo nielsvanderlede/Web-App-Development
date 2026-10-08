@@ -92,20 +92,6 @@ i {
     gap: 10px;
 }
 
-
-.button {
-  background-color: var(--secondary-color);
-  border: none;
-  color: white;
-  padding: 15px 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  cursor: pointer;
-  border-radius: 15px;
-}
-
 @media (max-width: 1024px) {
     .dashboard-summary {
         grid-template-columns: repeat(2, 1fr);
