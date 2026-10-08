@@ -40,6 +40,15 @@ header.title-header {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.category-bar {
+    display: flex;
+    padding: 4px;
+    background-color: #ede4d6;
+    border-radius: 8px;
+    width: fit-content;
+    gap: 4px;
+}
+
 .category-card-item {
     padding: 6px 14px;
     border-radius: 4px;
