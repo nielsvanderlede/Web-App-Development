@@ -9,22 +9,6 @@
     margin: 0px;
 }
 
-.button {
-    background-color: var(--primary-color);
-    border-radius: 5px;
-    color: white;
-    padding: 10px 10px;
-}
-
-button:hover {
-    background-color: var(--secondary-color);
-    cursor: pointer;
-    box-shadow: 2px 2px 5px gray;
-}
-
-
-
-
 .sessions {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
