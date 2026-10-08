@@ -40,18 +40,19 @@ header.title-header {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-add:hover {
-    background-color: var(--secondary-color);
+.button {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    color: white;
+    padding: 5px 5px;
 }
 
-.category-bar {
-    display: flex;
-    padding: 4px;
-    background-color: #ede4d6;
-    border-radius: 8px;
-    width: fit-content;
-    gap: 4px;
+button:hover {
+    background-color: var(--secondary-color);
+    cursor: pointer;
+    box-shadow: 2px 2px 5px gray;
 }
+
 
 .category-card-item {
     padding: 6px 14px;
