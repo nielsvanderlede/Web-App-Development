@@ -27,7 +27,7 @@ export default function Register() {
                     </button>
                     <div className="auth-link">
                         <p>
-                            Al een account? <Link to="/login">inloggen</Link>
+                            Al een account? <Link to="/">inloggen</Link>
                         </p>
                     </div>
                 </form>

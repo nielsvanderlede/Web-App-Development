@@ -1,0 +1,10 @@
+input {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid black;
+}
+
+.submit {
+    background-color: var(--primary-color);
+    color: white;
+}

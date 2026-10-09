@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import "../../public/assets/css/catalogue.css";
+ import "../../public/assets/css/catalogue.css";
 import { Input } from "../components/Input/Input";
 
 function Catalogue() {

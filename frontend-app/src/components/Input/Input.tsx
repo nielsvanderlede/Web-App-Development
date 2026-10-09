@@ -1,14 +1,18 @@
-import styles from "./Input.module.css";
+import "./Input.css";
 
-export function Input(props) {
-    const type = props.type;
-    const id = props.id;
-    const name = props.name;
-    const min = props.min;
-    const placeholder = props.placeholder;
-    const value = props.value;
+type InputProps = {
+    type: string;
+    className?: string;
+    id?: string;
+    name?: string;
+    min?: number;
+    value?: string;
+    placeholder?: string;
+    required?: boolean;
+};
 
+export function Input({ type, id, name, min, value, placeholder, required }: InputProps) {
     return (
-        <input className={styles.input} type={type} id={id} name={name} min={min} value={value} placeholder={placeholder} />
+        <input className={type} type={type} id={id} name={name} min={min} value={value} placeholder={placeholder} required={required} />
     );
 }

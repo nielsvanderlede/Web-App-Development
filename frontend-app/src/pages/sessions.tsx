@@ -46,7 +46,7 @@ function Sessions() {
                                     </div>
                                 </div>
 
-                                <input type="submit" value="Sessie maken" className="submit-button"/>
+                                <Input type="submit" value="Sessie maken" className="submit-button"/>
                             </form>
                     </div>
                 </div>
