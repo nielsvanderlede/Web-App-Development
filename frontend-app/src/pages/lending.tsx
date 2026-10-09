@@ -5,6 +5,7 @@ import LendingCategory, { type Category } from "../components/features/lending/L
 import { useState } from "react";
 import type { LendingItemProps } from "../components/features/lending/LendingItem";
 import LendingItem from "../components/features/lending/LendingItem";
+import Button from "../components/Button";
 
 function Lending() {
     const [activeCategory, setActiveCategory] = useState<Category>("Alle");
@@ -61,7 +62,7 @@ function Lending() {
     return (
         <>
             <TitleHeader title="Uitleendienst" subtitle={`${filteredList.length} van ${lendingList.length} exemplaren beschikbaar`}>
-                <Link to="/loans" className="btn-add">Mijn aanvragen</Link>
+                <Link to="/loans" className="button button-md">Mijn aanvragen</Link>
             </TitleHeader>
             <LendingCategory activeCategory={activeCategory} onSelectCategory={setActiveCategory} />
             <div className="lending-list">

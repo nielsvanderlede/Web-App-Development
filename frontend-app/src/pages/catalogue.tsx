@@ -15,6 +15,7 @@ type Game = {
     playingTime: string;
     rating: number;
 }
+import Button from "../components/Button";
 
 function Catalogue() {
     const navigate = useNavigate();
@@ -38,7 +39,7 @@ function Catalogue() {
                     <p>8 spellen in de database</p>
                 </div>
                 <div className="title-header-right">
-                    <button className="btn-add"><i className="fa-solid fa-plus"></i> Spel toevoegen</button>
+                    <Button text="+ Spel toevoegen" navigateTo="" size="lg"/>
                 </div>
             </header>
             <div className="filter-bar">

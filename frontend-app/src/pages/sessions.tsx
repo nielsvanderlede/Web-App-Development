@@ -4,27 +4,21 @@ import "../../public/assets/css/modal.css";
 import placeholder from '../../public/assets/images/placeholder.png';
 import Card, { CardContent, CardImage } from "../components/features/card";
 
+import Button from "../components/Button";
+import { useState } from "react";
 function Sessions() {
+    const [toggle, SetToggle] = useState<boolean>(false);
     return (
         <>
             <header className="body-header">
                 <h1>Spelsessies</h1>
-                <input type="checkbox" id="modal-toggle" />
-
-                <label htmlFor="modal-toggle" className="button">
-                    Sessie organiseren
-                </label>
+                <Button onClick={() => SetToggle(true)} text="Sessie organiseren" size="lg" />
+                {toggle && (
                 <div className="modal">
                     <div className="modal-content">
                         <h2>Sessie organiseren</h2>
-                        <label htmlFor="modal-toggle" className="close"><i className="fa-solid fa-xmark"></i></label>
-                        <form action="/" className="session-form">
-                            <div className="form-group">
-                                <label htmlFor="title">Titel</label>
-                                <input type="text" id="title" name="title" placeholder="Naam van de sessie" />
-                            </div>
-
-                            <div className="form-row">
+                        <label onClick={() => SetToggle(false)} className="close"><i className="fa-solid fa-xmark"></i></label>
+                            <form action="" className="session-form">
                                 <div className="form-group">
                                     <label htmlFor="date">Datum</label>
                                     <input type="date" id="date" name="date" />
@@ -48,10 +42,11 @@ function Sessions() {
                                 </div>
                             </div>
 
-                            <input type="submit" value="Sessie maken" className="submit-button" />
-                        </form>
+                                <input type="submit" value="Sessie maken" className="button button-md"/>
+                            </form>
                     </div>
                 </div>
+                )}
             </header>
 
             <p className="subtitle">[x] sessies gepland</p>

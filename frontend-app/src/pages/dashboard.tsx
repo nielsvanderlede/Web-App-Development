@@ -1,6 +1,7 @@
 import "../../public/assets/css/dashboard.css";
 import placeholder from '../../public/assets/images/placeholder.png'; // Tell webpack this JS file uses this image
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/features/card";
+import Button from "../components/Button";
 
 function Home() {
     return (
@@ -93,12 +94,12 @@ function Home() {
                     <CardTitle as="h2">Snelle acties</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <div className="actions">
-                        <a href="./catalogue" className="button">+ Spel toevoegen</a>
-                        <a href="./sessions" className="button">+ Sessie organiseren</a>
-                        <a href="./lending" className="button">Spel uitlenen </a>
-                        <a href="./wishlist" className="button">Verlanglijst bekijken </a>
-                    </div>
+                   <div className="actions">
+                    <Button text="+ Spel toevoegen" navigateTo="/catalogue" size="lg"/>
+                    <Button text="+ Sessie organiseren" navigateTo="/sessions" size="lg"/>
+                    <Button text="Spel uitlenen" navigateTo="/lending" size="lg"/>
+                    <Button text="Verlanglijst bekijken" navigateTo="/wishlist" size="lg"/>
+                  </div>
                 </CardContent>
             </Card>
         </>

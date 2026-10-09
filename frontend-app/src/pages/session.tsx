@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import "../../public/assets/css/session.css";
 import placeholder from '../../public/assets/images/placeholder.png';
 import Card, { CardContent, CardHeader, CardTitle } from "../components/features/card";
+import Button from "../components/Button";
 
 function Session() {
     return (
@@ -68,9 +69,7 @@ function Session() {
                             <CardTitle as="h3">Schrijf je in!</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <label htmlFor="modal-toggle" className="button">
-                                Inschrijven
-                            </label>
+                            <Button text="Inschrijven" size="lg"/>
                         </CardContent>
                     </Card>
                 </div>
