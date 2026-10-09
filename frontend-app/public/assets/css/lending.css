@@ -40,10 +40,6 @@ header.title-header {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-add:hover {
-    background-color: var(--secondary-color);
-}
-
 .category-bar {
     display: flex;
     padding: 4px;

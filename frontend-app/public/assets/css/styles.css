@@ -26,6 +26,33 @@ a {
     background-color: var(--bg-color);
 }
 
+.button.button-lg {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    color: white;
+    padding: 15px 20px;
+}
+
+.button.button-md {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    color: white;
+    padding: 10px 10px;
+}
+
+.button.button-sm {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    color: white;
+    padding: 5px 5px;
+}
+
+.button:hover {
+    background-color: var(--secondary-color);
+    cursor: pointer;
+    box-shadow: 2px 2px 5px gray;
+}
+
 /* Color palette */
 :root {
     --primary-color: #1B5E20;
