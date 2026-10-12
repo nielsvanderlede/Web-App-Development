@@ -19,33 +19,33 @@ function Sessions() {
                         <form action="" className="session-form">
                             <div className="form-group">
                                 <label htmlFor="title">Titel</label>
-                                <Input type="text" id="title" name = "title" placeholder="Naam van de sessie"/>
+                                <Input type="text" id="title" name="title" placeholder="Naam van de sessie" required />
                             </div>
 
                             <div className="form-row">
                                 <div className="form-group">
                                     <label htmlFor="date">Datum</label>
-                                    <Input type="date" id="date" name="date"/>
+                                    <Input type="date" id="date" name="date" required/>
                                 </div>
 
                                 <div className="form-group">
                                     <label htmlFor="time">Tijd</label>
-                                    <Input type="time" id="time" name="time"/>
+                                    <Input type="time" id="time" name="time" required/>
                                 </div>
                             </div>
 
                             <div className="form-row">
                                 <div className="form-group">
                                     <label htmlFor="location">Plaats</label>
-                                    <Input type="text" id="location" name="location" placeholder="Naam club + zaal"/>
+                                    <Input type="text" id="location" name="location" placeholder="Naam club + zaal" required/>
                                 </div>
 
                                 <div className="form-group">
                                     <label htmlFor="capacity">Capaciteit</label>
-                                    <Input type="number" id="capacity" name="capacity" min="1" placeholder="Max aantal spelers"/>
+                                        <Input type="number" id="capacity" name="capacity" min={1} placeholder="Max aantal spelers" required/>
                                 </div>
                             </div>
-                            <Input type="submit" value="Sessie maken" className="submit-button"/>
+                                <Input className="submit-button" type="submit" id="title" name="title" value="submit" />
                         </form>
                     </div>
                 </div>
