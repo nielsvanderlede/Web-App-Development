@@ -45,7 +45,7 @@ function Sessions() {
                                         <Input type="number" id="capacity" name="capacity" min={1} placeholder="Max aantal spelers" required/>
                                 </div>
                             </div>
-                                <Input className="submit-button" type="submit" id="title" name="title" value="submit" />
+                                <Input className="button button-md" type="submit" id="title" name="title" value="Sessie maken" />
                         </form>
                     </div>
                 </div>
