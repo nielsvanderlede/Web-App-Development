@@ -1,6 +1,6 @@
 import { Card, CardTitle, CardDescription, CardContent } from "../card";
 
-export interface LendingItemProps {
+export type LendingItemProps = {
     id: string;
     name: string;
     image: string;

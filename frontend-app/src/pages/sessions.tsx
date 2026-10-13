@@ -14,38 +14,39 @@ function Sessions() {
                 <h1>Spelsessies</h1>
                 <Button onClick={() => SetToggle(true)} text="Sessie organiseren" size="lg" />
                 {toggle && (
-                <div className="modal">
-                    <div className="modal-content">
-                        <h2>Sessie organiseren</h2>
-                        <label onClick={() => SetToggle(false)} className="close"><i className="fa-solid fa-xmark"></i></label>
+                    <div className="modal">
+                        <div className="modal-content">
+                            <h2>Sessie organiseren</h2>
+                            <label onClick={() => SetToggle(false)} className="close"><i className="fa-solid fa-xmark"></i></label>
                             <form action="" className="session-form">
-                                <div className="form-group">
-                                    <label htmlFor="date">Datum</label>
-                                    <input type="date" id="date" name="date" />
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label htmlFor="date">Datum</label>
+                                        <input type="date" id="date" name="date" />
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label htmlFor="time">Tijd</label>
+                                        <input type="time" id="time" name="time" />
+                                    </div>
                                 </div>
 
-                                <div className="form-group">
-                                    <label htmlFor="time">Tijd</label>
-                                    <input type="time" id="time" name="time" />
-                                </div>
-                            </div>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label htmlFor="location">Plaats</label>
+                                        <input type="text" id="location" name="location" placeholder="Naam club + zaal" />
+                                    </div>
 
-                            <div className="form-row">
-                                <div className="form-group">
-                                    <label htmlFor="location">Plaats</label>
-                                    <input type="text" id="location" name="location" placeholder="Naam club + zaal" />
+                                    <div className="form-group">
+                                        <label htmlFor="capacity">Capaciteit</label>
+                                        <input type="number" id="capacity" name="capacity" min="1" placeholder="Max aantal spelers" />
+                                    </div>
                                 </div>
 
-                                <div className="form-group">
-                                    <label htmlFor="capacity">Capaciteit</label>
-                                    <input type="number" id="capacity" name="capacity" min="1" placeholder="Max aantal spelers" />
-                                </div>
-                            </div>
-
-                                <input type="submit" value="Sessie maken" className="button button-md"/>
+                                <input type="submit" value="Sessie maken" className="button button-md" />
                             </form>
+                        </div>
                     </div>
-                </div>
                 )}
             </header>
 
