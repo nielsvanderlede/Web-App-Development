@@ -9,7 +9,7 @@ import LendingItem from "../components/features/lending/LendingItem";
 function Lending() {
     const [activeCategory, setActiveCategory] = useState<Category>("Alle");
 
-    const [lendingList, setLendingList] = useState<LendingItemProps[]>([
+    const [lendingList] = useState<LendingItemProps[]>([
         {
             id: "1",
             name: "Catan",

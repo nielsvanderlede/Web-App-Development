@@ -48,11 +48,13 @@
 .trade-card-exchange,
 .trade-card-actions {
     display: flex;
+    flex-direction: row;
     align-items: center;
 }
 
 .trade-card-member {
     gap: 8px;
+    padding: 0;
     color: var(--primary-color);
 }
 
@@ -86,6 +88,8 @@
 }
 
 .trade-card-actions {
+    padding: 0;
+    margin-top: 0;
     flex-wrap: wrap;
     gap: 12px;
 }
