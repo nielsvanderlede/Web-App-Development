@@ -1,4 +1,11 @@
 import { Link } from "react-router-dom";
+import Card, {
+    CardImage,
+    CardContent,
+    CardTitle,
+    CardDescription,
+    CardFooter,
+} from "../../../components/features/card";
 
 type WishCardProps = {
     title: string;
@@ -22,20 +29,25 @@ function WishCard({
     const offerText = offers === 1 ? "aanbieding" : "aanbiedingen";
 
     return (
-        <article className="wish-card">
-            <span className={`priority ${priority}`}>{priorityText}</span>
-            <img className="wish-card-image" src={imageUrl} alt={title} />
-            <div className="wish-card-details">
-                <h3>{title}</h3>
-                <p className="wish-note">Een spel op mijn verlanglijst.</p>
+        <Card hoverable={true} className="wish-card">
+            <CardImage
+                src={imageUrl}
+                alt={title}
+                height="180px"
+                badge={priorityText}
+                badgeClassName={`priority ${priority}`}
+            />
+            <CardContent className="wish-card-details">
+                <CardTitle>{title}</CardTitle>
+                <CardDescription className="wish-note">Een spel op mijn verlanglijst.</CardDescription>
                 <p className="New">Staat: {condition}</p>
                 <span className="Edition">Editie: {edition}</span>
-                <footer>
-                    <span>{offers} {offerText}</span>
-                    <Link to="/trading">Bekijk aanbiedingen</Link>
-                </footer>
-            </div>
-        </article>
+            </CardContent>
+            <CardFooter>
+                <span>{offers} {offerText}</span>
+                <Link to="/trading">Bekijk aanbiedingen</Link>
+            </CardFooter>
+        </Card>
     );
 }
 

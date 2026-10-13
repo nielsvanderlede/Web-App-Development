@@ -1,13 +1,34 @@
 import { useNavigate } from "react-router-dom";
 import "../../public/assets/css/catalogue.css";
 import { Input } from "../components/Input/Input";
+import Card, { CardContent, CardDescription, CardHeader, CardImage, CardTitle } from "../components/features/card";
+import { useEffect, useState } from "react";
+
+type Game = {
+    id: string;
+    title: string;
+    description: string;
+    categories: string[];
+    imageUrl: string;
+    minPlayers: number;
+    maxPlayers: number;
+    playingTime: string;
+    rating: number;
+}
 import Button from "../components/Button";
 
 function Catalogue() {
     const navigate = useNavigate();
+    const [games, setGames] = useState<Game[]>([]);
 
-    function handleRedirect() {
-        navigate('/game')
+    useEffect(() => {
+        fetch('/games.json')
+            .then(response => response.json())
+            .then(data => setGames(data));
+    }, []);
+
+    function handleRedirect(id: string) {
+        navigate(`/game/${id}`)
     }
 
     return (
@@ -37,36 +58,39 @@ function Catalogue() {
                 <span className="filter-card-item">Worker Placement</span>
                 <span className="filter-card-item">Asymmetrisch</span>
             </div>
-            <main className="game-catalogue-container">
-                <article className="game-catalogue-item" onClick={() => handleRedirect()} >
-                    <div className="game-catalogue-item-image-container">
-                        <img src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=400&h=300&fit=crop&auto=format"
-                            alt="" className="game-catalogue-image" />
-                        <span className="game-catalogue-item-image-badge">Strategie</span>
-                    </div>
-                    <div className="game-catalogue-item-text-container">
-                        <h3>Spel naam</h3>
-                        <p>Spel beschrijving</p>
-                        <div className="game-catalogue-item-details">
-                            <span className="game-catalogue-players">
-                                <i className="fa-solid fa-user"></i>
-                                1-5
-                            </span>
-                            <span className="game-catalogue-playing-time">
-                                <i className="fa-solid fa-clock"></i>
-                                60-90 min
-                            </span>
-                            <div className="game-catalogue-stars-container">
-                                <i className="fa-solid fa-star"></i>
-                                <i className="fa-solid fa-star"></i>
-                                <i className="fa-solid fa-star"></i>
-                                <i className="fa-solid fa-star"></i>
-                                <i className="fa-solid fa-star"></i>
-                            </div>
-                        </div>
-                    </div>
 
-                </article>
+            <button ></button>
+            <main className="game-catalogue-container">
+                {games.map(game => (
+                    <Card hoverable={true} onClick={() => handleRedirect(game.id)}>
+                        <CardImage
+                            src={game.imageUrl}
+                            alt={game.title}
+                            badge={game.categories.join(', ')}
+                        />
+                        <CardHeader>
+                            <CardTitle>{game.title}</CardTitle>
+                            <CardDescription>{game.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="game-catalogue-item-details">
+                                <span className="game-catalogue-players">
+                                    <i className="fa-solid fa-user"></i>
+                                    {game.minPlayers}-{game.maxPlayers}
+                                </span>
+                                <span className="game-catalogue-playing-time">
+                                    <i className="fa-solid fa-clock"></i>
+                                    {game.playingTime}
+                                </span>
+                                <div className="game-catalogue-stars-container">
+                                    {[...Array(game.rating)].map((_, i) => (
+                                        <i key={i} className="fa-solid fa-star"></i>
+                                    ))}
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                ))}
             </main>
         </>
     );

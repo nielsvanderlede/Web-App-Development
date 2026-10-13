@@ -1,8 +1,9 @@
-i {
-    margin-left: 5px;
+.dashboard-summary-item i {
+    margin-bottom: 12px;
+    display: inline-block;
 }
 
-.header-text{
+.header-text {
     margin: 10px;
 }
 
@@ -17,7 +18,7 @@ i {
     display: contents;
 }
 
-.dashboard-summary-item{
+.dashboard-summary-item {
     padding: 20px 20px 10px 20px;
     background-color: white;
 }
@@ -33,6 +34,10 @@ i {
 .dashboard-current {
     padding: 5px 20px 5px 20px;
     background-color: white;
+}
+
+.dashboard-current .card-content {
+    padding: 0;
 }
 
 .currents-header {
@@ -82,7 +87,7 @@ i {
     padding: 25px;
 }
 
-.action-title{
+.action-title {
     margin: 0px 0px 10px 0px;
 }
 

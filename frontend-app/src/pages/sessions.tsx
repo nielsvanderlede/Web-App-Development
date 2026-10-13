@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
 import "../../public/assets/css/sessions.css";
 import "../../public/assets/css/modal.css";
 import placeholder from '../../public/assets/images/placeholder.png';
 import { Input } from "../components/Input/Input";
+import Card, { CardContent, CardImage } from "../components/features/card";
 import Button from "../components/Button";
 import { useState } from "react";
 function Sessions() {
@@ -19,30 +21,30 @@ function Sessions() {
                         <form action="" className="session-form">
                             <div className="form-group">
                                 <label htmlFor="title">Titel</label>
-                                <Input type="text" id="title" name="title" placeholder="Naam van de sessie" required />
+                                <Input className="text" type="text" id="title" name="title" placeholder="Naam van de sessie" required />
                             </div>
 
                             <div className="form-row">
                                 <div className="form-group">
                                     <label htmlFor="date">Datum</label>
-                                    <Input type="date" id="date" name="date" required/>
+                                    <Input className="text" type="date" id="date" name="date" required/>
                                 </div>
 
                                 <div className="form-group">
                                     <label htmlFor="time">Tijd</label>
-                                    <Input type="time" id="time" name="time" required/>
+                                    <Input className="time" type="time" id="time" name="time" required/>
                                 </div>
                             </div>
 
                             <div className="form-row">
                                 <div className="form-group">
                                     <label htmlFor="location">Plaats</label>
-                                    <Input type="text" id="location" name="location" placeholder="Naam club + zaal" required/>
+                                    <Input className="text" type="text" id="location" name="location" placeholder="Naam club + zaal" required/>
                                 </div>
 
                                 <div className="form-group">
                                     <label htmlFor="capacity">Capaciteit</label>
-                                        <Input type="number" id="capacity" name="capacity" min={1} placeholder="Max aantal spelers" required/>
+                                    <Input className="number" type="number" id="capacity" name="capacity" min={1} placeholder="Max aantal spelers" required />
                                 </div>
                             </div>
                                 <Input className="button button-md" type="submit" id="title" name="title" value="Sessie maken" />
@@ -55,11 +57,11 @@ function Sessions() {
             <p className="subtitle">[x] sessies gepland</p>
 
             <div className="sessions">
-                <a href="./session">
-                    <div className="session-container">
+                <Link to="/session">
+                    <Card hoverable={true} className="session-container">
                         <div className="session-row">
-                            <img className="session-img" src={placeholder}/>
-                            <div className="session-content">
+                            <CardImage height={"250px"} src={placeholder} alt="Sessie afbeelding" />
+                            <CardContent className="session-content">
                                 <div className="session-date">
                                     <p><i className="sessions-icon fa-solid fa-calendar-days"></i>Dag 00 maand</p>
                                     <p><i className="sessions-icon fa-regular fa-clock"></i>hh:mm</p>
@@ -70,15 +72,15 @@ function Sessions() {
                                 <div className="session-player-size">
                                     <p>[x]/[x] spelers</p>
                                 </div>
-                            </div>
+                            </CardContent>
                         </div>
-                    </div>
-                </a>
-                <a href="./session.html">
-                    <div className="session-container">
+                    </Card>
+                </Link>
+                <Link to="/session">
+                    <Card hoverable={true} className="session-container">
                         <div className="session-row">
-                            <img className="session-img" src={placeholder}/>
-                            <div className="session-content">
+                            <CardImage height={"250px"} src={placeholder} alt="Sessie afbeelding" />
+                            <CardContent className="session-content">
                                 <div className="session-date">
                                     <p><i className="sessions-icon fa-solid fa-calendar-days"></i>Dag 00 maand</p>
                                     <p><i className="sessions-icon fa-regular fa-clock"></i>hh:mm</p>
@@ -89,13 +91,13 @@ function Sessions() {
                                 <div className="session-player-size">
                                     <p>[x]/[x] spelers</p>
                                 </div>
-                            </div>
+                            </CardContent>
                         </div>
-                    </div>
-                </a>
+                    </Card>
+                </Link>
             </div>
         </>
-    )};
-
+    );
+}
 
 export default Sessions;
