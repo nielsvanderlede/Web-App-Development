@@ -12,7 +12,7 @@ export default function Navbar() {
                 <ul className="nav-ul">
                     <li className="nav-li">
                         <i className="fa-solid fa-border-all"></i>
-                        <NavLink className="nav-link" to="/"> Dashboard</NavLink>
+                        <NavLink className="nav-link" to="/dashboard"> Dashboard</NavLink>
                     </li>
                     <li className="nav-li">
                         <i className="fa-solid fa-book"></i>

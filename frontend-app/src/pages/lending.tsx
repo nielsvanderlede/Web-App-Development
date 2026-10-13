@@ -5,12 +5,11 @@ import LendingCategory, { type Category } from "../components/features/lending/L
 import { useState } from "react";
 import type { LendingItemProps } from "../components/features/lending/LendingItem";
 import LendingItem from "../components/features/lending/LendingItem";
-import Button from "../components/Button";
 
 function Lending() {
     const [activeCategory, setActiveCategory] = useState<Category>("Alle");
 
-    const [lendingList, setLendingList] = useState<LendingItemProps[]>([
+    const [lendingList] = useState<LendingItemProps[]>([
         {
             id: "1",
             name: "Catan",

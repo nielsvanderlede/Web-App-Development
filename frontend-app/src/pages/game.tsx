@@ -37,7 +37,7 @@ export default function Game() {
                 </div>
 
                 <table className="owners">
-                    <tr className="game-table-row"><th colspan="3">Wie heeft dit spel?</th></tr>
+                    <tr className="game-table-row"><th colSpan={3}>Wie heeft dit spel?</th></tr>
                     <tr className="game-table-row">
                         <td className="dark-row"><b>Eigenaar</b></td>
                         <td className="dark-row"><Button text="Lenen" navigateTo="" size="sm"/></td>
