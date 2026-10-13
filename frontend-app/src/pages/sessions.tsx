@@ -19,6 +19,10 @@ function Sessions() {
                             <h2>Sessie organiseren</h2>
                             <label onClick={() => SetToggle(false)} className="close"><i className="fa-solid fa-xmark"></i></label>
                             <form action="" className="session-form">
+                                <div className="form-group">
+                                    <label htmlFor="title">Titel</label>
+                                    <input type="text" id="title" name="title" placeholder="Naam van de sessie" />
+                                </div>
                                 <div className="form-row">
                                     <div className="form-group">
                                         <label htmlFor="date">Datum</label>
