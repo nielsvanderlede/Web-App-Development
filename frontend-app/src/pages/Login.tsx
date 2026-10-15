@@ -9,10 +9,10 @@ export default function Login() {
                 <form action="">
                     <h1>Log in</h1>
                     <div className="input-box">
-                        <Input type="text" placeholder="Email" required />
+                        <Input className="" type="text" placeholder="Email" required />
                     </div>
                     <div className="input-box">
-                        <Input type="password" placeholder="Wachwoord" required />
+                        <Input className="" type="password" placeholder="Wachwoord" required />
                     </div>
                     <button type="submit" className="btn">
                         <Link to="/dashboard" className="btn-link">

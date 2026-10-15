@@ -9,16 +9,16 @@ export default function Register() {
                 <form action="">
                     <h1>Registreren</h1>
                     <div className="input-box">
-                        <Input type="text" placeholder="Naam" required />
+                        <Input className="" type="text" placeholder="Naam" required />
                     </div>
                     <div className="input-box">
-                        <Input type="text" placeholder="Email" required />
+                        <Input className="" type="text" placeholder="Email" required />
                     </div>
                     <div className="input-box">
-                        <Input type="password" placeholder="Wachwoord" required />
+                        <Input className="" type="password" placeholder="Wachwoord" required />
                     </div>
                     <div className="input-box">
-                        <Input type="password" placeholder="herhaal wachtwoord" required />
+                        <Input className="" type="password" placeholder="herhaal wachtwoord" required />
                     </div>
                     <button type="submit" className="btn">
                         <Link to="/dashboard" className="btn-link">
