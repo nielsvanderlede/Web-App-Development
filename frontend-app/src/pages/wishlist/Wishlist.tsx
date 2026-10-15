@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "../../../public/assets/css/wishlist.css";
 import WishlistForm from "./components/WishlistForm";
 import WishCard from "./components/WishCard";
@@ -14,32 +14,56 @@ type Wish = {
     imageUrl: string;
 };
 
-function WishlistPage() {
-    const [isAddFormOpen, setIsAddFormOpen] = useState(false);
-    const [wishes, setWishes] = useState<Wish[]>([
-        {
-            id: 1,
-            title: "testspel",
-            priority: "high",
-            priorityText: "Hoge prioriteit",
-            condition: "Nieuw",
-            edition: "Nederlands",
-            offers: 2,
-            imageUrl: "/assets/images/games/catan.jpg",
-        },
-        {
-            id: 2,
-            title: "testspel2",
-            priority: "low",
-            priorityText: "Lage prioriteit",
-            condition: "Zo goed als nieuw",
-            edition: "Engels",
-            offers: 1,
-            imageUrl: "/assets/images/games/ticket-to-ride.jpg",
-        },
-    ]);
+type Game = {
+    id: string;
+    title: string;
+    imageUrl: string;
+};
 
-    function addWish(title: string, priority: string, condition: string, edition: string) {
+function WishlistPage() {
+    // State for the form, catalogue games and wishlist cards.
+    const [isAddFormOpen, setIsAddFormOpen] = useState(false);
+    const [games, setGames] = useState<Game[]>([]);
+    const [wishes, setWishes] = useState<Wish[]>([]);
+
+    useEffect(() => {
+        // Load the catalogue once when this page opens.
+        fetch("/games.json")
+            .then((response) => response.json())
+            .then((data: Game[]) => {
+                setGames(data);
+                setWishes([
+                    {
+                        id: 1,
+                        title: data[0].title,
+                        priority: "high",
+                        priorityText: "Hoge prioriteit",
+                        condition: "Nieuw",
+                        edition: "Nederlands",
+                        offers: 2,
+                        imageUrl: data[0].imageUrl,
+                    },
+                    {
+                        id: 3,
+                        title: data[2].title,
+                        priority: "low",
+                        priorityText: "Lage prioriteit",
+                        condition: "Zo goed als nieuw",
+                        edition: "Engels",
+                        offers: 2,
+                        imageUrl: data[2].imageUrl,
+                    },
+                ]);
+            });
+    }, []);
+
+    function addWish(gameId: string, priority: string, condition: string, edition: string) {
+        // The form sends an id, so find the full game here.
+        const game = games.find((item) => item.id === gameId);
+        if (!game) {
+            return;
+        }
+
         const priorityText =
             priority === "high"
                 ? "Hoge prioriteit"
@@ -49,16 +73,13 @@ function WishlistPage() {
 
         const newWish: Wish = {
             id: Date.now(),
-            title,
+            title: game.title,
             priority,
             priorityText,
             condition,
             edition,
             offers: 0,
-            imageUrl:
-                title === "testspel2"
-                    ? "/assets/images/games/ticket-to-ride.jpg"
-                    : "/assets/images/games/catan.jpg",
+            imageUrl: game.imageUrl,
         };
 
         setWishes([...wishes, newWish]);
@@ -81,12 +102,15 @@ function WishlistPage() {
                 </button>
             </header>
 
-            {isAddFormOpen && <WishlistForm onAdd={addWish} />}
+            {isAddFormOpen && (
+                <WishlistForm games={games} onAdd={addWish} />
+            )}
 
             <h2>Mijn wensen</h2>
             <p className="wishlist-count">{wishes.length} open wensen</p>
 
             <div className="wish-grid">
+                {/* rendering of wishcards */}
                 {wishes.map((wish) => (
                     <WishCard key={wish.id} {...wish} />
                 ))}

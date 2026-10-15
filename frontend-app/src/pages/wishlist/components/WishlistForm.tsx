@@ -1,34 +1,46 @@
 import { useState } from "react";
 import type { ChangeEvent } from "react";
 
-type WishlistFormProps = {
-    onAdd: (title: string, priority: string, condition: string, edition: string) => void;
+type Game = {
+    id: string;
+    title: string;
 };
 
-function WishlistForm({ onAdd }: WishlistFormProps) {
-    const [title, setTitle] = useState("");
+type WishlistFormProps = {
+    games: Game[];
+    onAdd: (gameId: string, priority: string, condition: string, edition: string) => void;
+};
+
+function WishlistForm({ games, onAdd }: WishlistFormProps) {
+    const [gameId, setGameId] = useState("");
     const [priority, setPriority] = useState("high");
     const [condition, setCondition] = useState("Nieuw");
     const [edition, setEdition] = useState("Nederlands");
 
     function handleSubmit(event: ChangeEvent) {
+        // Prevents reloading
         event.preventDefault();
-        if (title === "") {
+        if (gameId === "") {
             return;
         }
 
-        onAdd(title, priority, condition, edition);
-        setTitle("");
+        // Send to WishlistPage.
+        onAdd(gameId, priority, condition, edition);
+        setGameId("");
     }
 
     return (
         <form onSubmit={handleSubmit}>
             <label>
                 Spel
-                <select value={title} onChange={(event) => setTitle(event.target.value)}>
+                <select value={gameId} onChange={(event) => setGameId(event.target.value)}>
                     <option value="">Kies een spel uit de catalogus</option>
-                    <option value="testspel">testspel</option>
-                    <option value="testspel2">testspel2</option>
+                    {/* Create one dropdown option for every game. */}
+                    {games.map((game) => (
+                        <option key={game.id} value={game.id}>
+                            {game.title}
+                        </option>
+                    ))}
                 </select>
             </label>
 
