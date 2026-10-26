@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "../../../public/assets/css/wishlist.css";
-import WishlistForm from "./components/WishlistForm";
+import AddGameForm from "../../components/AddGameForm";
+import type { AddGameFormValues } from "../../components/AddGameForm";
 import WishCard from "./components/WishCard";
 
 type Wish = {
@@ -14,8 +15,50 @@ type Wish = {
     imageUrl: string;
 };
 
+const wishlistFields = [
+    {
+        name: "game",
+        label: "Spel",
+        options: [
+            { value: "", label: "Kies een spel uit de catalogus" },
+            { value: "testspel", label: "testspel" },
+            { value: "testspel2", label: "testspel2" },
+        ],
+    },
+    {
+        name: "priority",
+        label: "Prioriteit",
+        options: [
+            { value: "", label: "Kies een prioriteit" },
+            { value: "high", label: "Hoge prioriteit" },
+            { value: "normal", label: "Middelbare prioriteit" },
+            { value: "low", label: "Lage prioriteit" },
+        ],
+    },
+    {
+        name: "condition",
+        label: "Staat",
+        options: [
+            { value: "", label: "Kies een staat" },
+            { value: "Nieuw", label: "Nieuw" },
+            { value: "Zo goed als nieuw", label: "Zo goed als nieuw" },
+            { value: "In slechte staat", label: "In slechte staat" },
+            { value: "Maakt niet uit", label: "Maakt niet uit" },
+        ],
+    },
+    {
+        name: "edition",
+        label: "Editie",
+        options: [
+            { value: "", label: "Kies een editie" },
+            { value: "Nederlands", label: "Nederlands" },
+            { value: "Engels", label: "Engels" },
+            { value: "Maakt niet uit", label: "Maakt niet uit" },
+        ],
+    },
+];
+
 function WishlistPage() {
-    const [isAddFormOpen, setIsAddFormOpen] = useState(false);
     const [wishes, setWishes] = useState<Wish[]>([
         {
             id: 1,
@@ -39,7 +82,8 @@ function WishlistPage() {
         },
     ]);
 
-    function addWish(title: string, priority: string, condition: string, edition: string) {
+    function addWish(values: AddGameFormValues) {
+        const { game: title, priority, condition, edition } = values;
         const priorityText =
             priority === "high"
                 ? "Hoge prioriteit"
@@ -62,26 +106,16 @@ function WishlistPage() {
         };
 
         setWishes([...wishes, newWish]);
-        setIsAddFormOpen(false);
     }
 
     return (
         <section className="wishlist-page">
-            <header className="page-header">
-                <div>
-                    <h1>Mijn verlanglijst</h1>
-                    <p>Laat andere leden weten welke spellen je zoekt.</p>
-                </div>
-                <button
-                    className="primary-button"
-                    type="button"
-                    onClick={() => setIsAddFormOpen(!isAddFormOpen)}
-                >
-                    Spel toevoegen
-                </button>
-            </header>
-
-            {isAddFormOpen && <WishlistForm onAdd={addWish} />}
+            <AddGameForm
+                heading="Mijn verlanglijst"
+                description="Laat andere leden weten welke spellen je zoekt."
+                fields={wishlistFields}
+                onAdd={addWish}
+            />
 
             <h2>Mijn wensen</h2>
             <p className="wishlist-count">{wishes.length} open wensen</p>
