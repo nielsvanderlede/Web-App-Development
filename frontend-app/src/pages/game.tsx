@@ -37,7 +37,13 @@ export default function Game() {
                 setGame(game);
             }
         })
-    }, [id,games])
+    }, [id, games])
+
+    let categories = "";
+    game?.categories.forEach((category: string) => {
+        categories += `${category}, `;
+    })
+    categories = categories.substring(0, categories.length - 2);
 
     if (game === null) {
         return navigate("/404");
@@ -60,7 +66,7 @@ export default function Game() {
                             </tr>
                             <tr className="game-table-row">
                                 <td className="dark-row"><b>Categorie</b></td>
-                                <td className="dark-row">{game?.categories}</td>
+                                <td className="dark-row">{categories}</td>
                             </tr>
                             <tr className="game-table-row">
                                 <td className="light-row"><b>Aantal Spelers</b></td>
