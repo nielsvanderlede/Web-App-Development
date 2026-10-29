@@ -11,6 +11,8 @@ const collectionFields: AddGameFormField[] = [
             { value: "", label: "Kies een spel uit de catalogus" },
             { value: "testspel", label: "testspel" },
             { value: "testspel2", label: "testspel2" },
+        ],
+    },
     {
         name: "shelf",
         label: "Plank",
