@@ -33,7 +33,7 @@ function App() {
                     <Route path="/lending" element={<Lending />} />
                     <Route path="/loans" element={<Loan />} />
                     <Route path="/loan" element={<Loan />} />
-                    <Route path="/game" element={<Game />} />
+                    <Route path="/game/:id" element={<Game />} />
                     <Route path="/sessions" element={<Sessions />} />
                     <Route path="/session" element={<Session />} />
                 </Route>
