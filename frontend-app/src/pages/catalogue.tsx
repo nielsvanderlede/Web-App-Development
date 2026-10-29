@@ -44,7 +44,7 @@ function Catalogue() {
             </header>
             <div className="filter-bar">
                 <div className="search-bar">
-                    <Input type="text" placeholder="Zoek op titel..."/>
+                    <Input className="" type="text" placeholder="Zoek op titel..."/>
                 </div>
             </div>
             <div className="filter-cards">
