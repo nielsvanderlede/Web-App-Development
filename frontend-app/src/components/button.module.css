@@ -19,7 +19,9 @@
     padding: 5px 5px;
 }
 
-button:hover {
+.lg:hover,
+.md:hover,
+.sm:hover {
     background-color: var(--secondary-color);
     cursor: pointer;
     box-shadow: 2px 2px 5px gray;
