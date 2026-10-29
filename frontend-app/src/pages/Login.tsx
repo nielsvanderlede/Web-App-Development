@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "../../public/assets/css/login-register.css";
+import { Input } from "../components/Input/Input";
 
 export default function Login() {
     return (
@@ -8,10 +9,10 @@ export default function Login() {
                 <form action="">
                     <h1>Log in</h1>
                     <div className="input-box">
-                        <input type="text" placeholder="Email" required />
+                        <Input className="" type="text" placeholder="Email" required />
                     </div>
                     <div className="input-box">
-                        <input type="password" placeholder="Wachwoord" required />
+                        <Input className="" type="password" placeholder="Wachwoord" required />
                     </div>
                     <button type="submit" className="btn">
                         <Link to="/dashboard" className="btn-link">

@@ -1,4 +1,5 @@
 import "../../public/assets/css/game.css";
+import Button from "../components/Button";
 
 export default function Game() {
     return (
@@ -30,22 +31,22 @@ export default function Game() {
                                     <td className="dark-row">Tijdsduur</td>
                                 </tr>
                             </table>
-                            <button className="game-button">Toevoegen aan collectie</button>
-                            <button className="game-button">Toevoegen aan verlanglijst</button>
+                            <Button text="Toevoegen aan collectie" navigateTo="" size="lg"/>
+                            <Button text="Toevoegen aan verlanglijst" navigateTo="" size="lg"/>
                         </div>
                 </div>
 
                 <table className="owners">
-                    <tr className="game-table-row"><th colspan="3">Wie heeft dit spel?</th></tr>
+                    <tr className="game-table-row"><th colSpan={3}>Wie heeft dit spel?</th></tr>
                     <tr className="game-table-row">
                         <td className="dark-row"><b>Eigenaar</b></td>
-                        <td className="dark-row"><button className="game-button">Lenen</button></td>
-                        <td className="dark-row"><button className="game-button">Ruilen</button></td>
+                        <td className="dark-row"><Button text="Lenen" navigateTo="" size="sm"/></td>
+                        <td className="dark-row"><Button text="Ruilen" navigateTo="" size="sm"/></td>
                     </tr>
                     <tr className="game-table-row">
                         <td className="light-row"><b>Eigenaar</b></td>
-                        <td className="light-row"><button className="game-button">Lenen</button></td>
-                        <td className="light-row"><button className="game-button">Ruilen</button></td>
+                        <td className="dark-row"><Button text="Lenen" navigateTo="" size="sm"/></td>
+                        <td className="dark-row"><Button text="Ruilen" navigateTo="" size="sm"/></td>
                     </tr>
                 </table>
             </div>

@@ -1,4 +1,9 @@
 import type { TradeOffer } from "../../../types/TradeOffer";
+import Card, {
+    CardHeader,
+    CardContent,
+    CardFooter,
+} from "../../../components/features/card";
 
 type TradeCardProps = {
     offer: TradeOffer;
@@ -8,13 +13,13 @@ function TradeCard({ offer }: TradeCardProps) {
     const isIncoming = offer.direction === "incoming";
 
     return (
-        <article className="trade-card">
-            <header className="trade-card-member">
+        <Card hoverable={true} className="trade-card">
+            <CardHeader className="trade-card-member">
                 <i className="fa-solid fa-circle-user" aria-hidden="true"></i>
                 <strong>{offer.memberName}</strong>
-            </header>
+            </CardHeader>
 
-            <div className="trade-card-exchange">
+            <CardContent className="trade-card-exchange">
                 <div>
                     <small>{isIncoming ? `${offer.memberName} biedt jou` : "Jij biedt"}</small>
                     <strong>{offer.offeredGame}</strong>
@@ -26,9 +31,9 @@ function TradeCard({ offer }: TradeCardProps) {
                     <small>{isIncoming ? `${offer.memberName} vraagt` : "Jij vraagt"}</small>
                     <strong>{offer.requestedGame}</strong>
                 </div>
-            </div>
+            </CardContent>
 
-            <footer className="trade-card-actions">
+            <CardFooter className="trade-card-actions">
                 {isIncoming ? (
                     <>
                         <button type="button" className="trade-button trade-button--primary">Accepteren</button>
@@ -37,8 +42,8 @@ function TradeCard({ offer }: TradeCardProps) {
                 ) : (
                     <button type="button" className="trade-button trade-button--secondary">Annuleren</button>
                 )}
-            </footer>
-        </article>
+            </CardFooter>
+        </Card>
     );
 }
 

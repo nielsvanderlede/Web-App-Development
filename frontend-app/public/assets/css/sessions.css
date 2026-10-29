@@ -9,19 +9,6 @@
     margin: 0px;
 }
 
-.button {
-  background-color: var(--secondary-color);
-  border: none;
-  color: white;
-  padding: 15px 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  cursor: pointer;
-  border-radius: 15px;
-}
-
 .sessions {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -30,8 +17,6 @@
 }
 
 .session-container {
-    border: 1px solid rgb(149, 149, 149);
-    border-radius: 10px;
     overflow: hidden;
     max-width: 100%;
 
@@ -112,20 +97,6 @@
 .form-group input:focus {
     border-color: #86b7fe;
     box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
-}
-
-.submit-button {
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    background-color: rgb(39, 22, 5);
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.submit-button:hover {
-    opacity: 0.9;
 }
 
 @media (max-width: 768px) {

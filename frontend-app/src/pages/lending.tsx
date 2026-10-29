@@ -9,7 +9,7 @@ import LendingItem from "../components/features/lending/LendingItem";
 function Lending() {
     const [activeCategory, setActiveCategory] = useState<Category>("Alle");
 
-    const [lendingList, setLendingList] = useState<LendingItemProps[]>([
+    const [lendingList] = useState<LendingItemProps[]>([
         {
             id: "1",
             name: "Catan",
@@ -61,7 +61,7 @@ function Lending() {
     return (
         <>
             <TitleHeader title="Uitleendienst" subtitle={`${filteredList.length} van ${lendingList.length} exemplaren beschikbaar`}>
-                <Link to="/loans" className="btn-add">Mijn aanvragen</Link>
+                <Link to="/loans" className="button button-md">Mijn aanvragen</Link>
             </TitleHeader>
             <LendingCategory activeCategory={activeCategory} onSelectCategory={setActiveCategory} />
             <div className="lending-list">
