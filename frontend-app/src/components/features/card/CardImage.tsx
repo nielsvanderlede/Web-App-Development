@@ -1,6 +1,6 @@
 import type React from "react";
 import styles from "./Card.module.css";
-
+import Batch from '../../Batch'
 export interface CardImageProps extends React.HTMLAttributes<HTMLDivElement> {
     src: string;
     alt?: string;
@@ -57,7 +57,7 @@ export function CardImage({
     return (
         <div className={containerClasses} style={containerStyle} {...props}>
             <img src={src} alt={alt} className={imageClasses} />
-            {badge && <span className={badgeClasses}>{badge}</span>}
+            {badge && <Batch text="{badge}" color={badgeClasses}/>}
         </div>
     );
 }
