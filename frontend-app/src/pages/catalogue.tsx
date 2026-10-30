@@ -5,10 +5,27 @@ import Card, { CardContent, CardDescription, CardHeader, CardImage, CardTitle } 
 import { useEffect, useState } from "react";
 import Button from "../components/Button";
 import type { Game } from "./game";
+import Tabs from "../components/Tabs";
+
+const CATEGORIES = [
+    "Alle",
+    "Strategie",
+    "Familie",
+    "Engine-building",
+    "Coöperatief",
+    "Kaartdraft",
+    "Abstract",
+    "Worker Placement",
+    "Asymmetrisch",
+] as const;
+
+type Category = (typeof CATEGORIES)[number];
 
 function Catalogue() {
     const navigate = useNavigate();
     const [games, setGames] = useState<Game[]>([]);
+    const [selectedCategory, setSelectedCategory] = useState<Category>("Alle");
+    const [searchQuery, setSearchQuery] = useState("");
 
     useEffect(() => {
         fetch('/games.json')
@@ -17,15 +34,25 @@ function Catalogue() {
     }, []);
 
     function handleRedirect(id: string) {
-        navigate(`/game/${id}`)
+        navigate(`/game/${id}`);
     }
+
+    const filteredGames = games.filter((game) => {
+        const matchesCategory =
+            selectedCategory === "Alle" ||
+            game.categories?.includes(selectedCategory);
+        const matchesSearch =
+            !searchQuery ||
+            game.title.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+    });
 
     return (
         <>
             <header className="title-header">
                 <div className="title-header-left">
                     <h1>Spelcatalogus</h1>
-                    <p>8 spellen in de database</p>
+                    <p>{games.length} spellen in de database</p>
                 </div>
                 <div className="title-header-right">
                     <Button text="+ Spel toevoegen" navigateTo="" size="lg"/>
@@ -33,25 +60,25 @@ function Catalogue() {
             </header>
             <div className="filter-bar">
                 <div className="search-bar">
-                    <Input type="text" placeholder="Zoek op titel..."/>
+                    <Input
+                        type="text"
+                        placeholder="Zoek op titel..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
                 </div>
             </div>
-            <div className="filter-cards">
-                <span className="filter-card-item active">Alle</span>
-                <span className="filter-card-item">Strategie</span>
-                <span className="filter-card-item">Familie</span>
-                <span className="filter-card-item">Engine-building</span>
-                <span className="filter-card-item">Coöperatief</span>
-                <span className="filter-card-item">Kaartdraft</span>
-                <span className="filter-card-item">Abstract</span>
-                <span className="filter-card-item">Worker Placement</span>
-                <span className="filter-card-item">Asymmetrisch</span>
+            <div style={{ margin: "14px 0" }}>
+                <Tabs<Category>
+                    tabs={CATEGORIES}
+                    activeTab={selectedCategory}
+                    onChange={setSelectedCategory}
+                />
             </div>
 
-            <button ></button>
             <main className="game-catalogue-container">
-                {games.map(game => (
-                    <Card hoverable={true} onClick={() => handleRedirect(game.id)}>
+                {filteredGames.map(game => (
+                    <Card key={game.id} hoverable={true} onClick={() => handleRedirect(game.id)}>
                         <CardImage
                             src={game.imageUrl}
                             alt={game.title}
