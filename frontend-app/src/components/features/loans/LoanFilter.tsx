@@ -1,35 +1,40 @@
+import Tabs, { type TabItem } from "../../Tabs";
 import type { LoanItem } from "../../../pages/Loan";
 
+export type LoanFilterType = "all" | "borrowed" | "lent";
+
 interface LoanFilterProps {
-    filter: "all" | "borrowed" | "lent";
-    setFilter: (filter: "all" | "borrowed" | "lent") => void;
+    filter: LoanFilterType;
+    setFilter: (filter: LoanFilterType) => void;
     loans: LoanItem[];
 }
 
 export default function LoanFilter({ filter, setFilter, loans }: LoanFilterProps) {
+    const tabs: TabItem<LoanFilterType>[] = [
+        {
+            value: "all",
+            label: "Alle",
+            count: loans.length,
+        },
+        {
+            value: "borrowed",
+            label: "Ik leen",
+            count: loans.filter((l) => l.type === "borrowed").length,
+        },
+        {
+            value: "lent",
+            label: "Ik leen uit",
+            count: loans.filter((l) => l.type === "lent").length,
+        },
+    ];
+
     return (
         <div className="loan-filter-bar">
-            <button
-                type="button"
-                className={`loan-filter-btn ${filter === "all" ? "active" : ""}`}
-                onClick={() => setFilter("all")}
-            >
-                Alle ({loans.length})
-            </button>
-            <button
-                type="button"
-                className={`loan-filter-btn ${filter === "borrowed" ? "active" : ""}`}
-                onClick={() => setFilter("borrowed")}
-            >
-                Ik leen ({loans.filter((l) => l.type === "borrowed").length})
-            </button>
-            <button
-                type="button"
-                className={`loan-filter-btn ${filter === "lent" ? "active" : ""}`}
-                onClick={() => setFilter("lent")}
-            >
-                Ik leen uit ({loans.filter((l) => l.type === "lent").length})
-            </button>
+            <Tabs<LoanFilterType>
+                tabs={tabs}
+                activeTab={filter}
+                onChange={setFilter}
+            />
         </div>
-    )
+    );
 }
