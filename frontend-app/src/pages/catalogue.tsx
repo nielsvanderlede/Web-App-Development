@@ -4,19 +4,8 @@ import { Input } from "../components/Input/Input";
 import Card, { CardContent, CardDescription, CardHeader, CardImage, CardTitle } from "../components/features/card";
 import { useEffect, useState } from "react";
 import Button from "../components/Button";
+import type { Game } from "./game";
 import Tabs from "../components/Tabs";
-
-type Game = {
-    id: string;
-    title: string;
-    description: string;
-    categories: string[];
-    imageUrl: string;
-    minPlayers: number;
-    maxPlayers: number;
-    playingTime: string;
-    rating: number;
-};
 
 const CATEGORIES = [
     "Alle",
