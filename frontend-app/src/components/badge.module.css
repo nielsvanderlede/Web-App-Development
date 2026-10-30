@@ -1,8 +1,12 @@
-.batch-item {
+.badge-item {
     padding: 4px 8px;
     border-radius: 48px;
     font-size: 0.875rem;
     font-weight: 500;
+}
+
+.badge-icon {
+    margin-right: 5px;
 }
 
 /* Bootstrap-inspired badge colors */
@@ -18,7 +22,7 @@
 
 .success {
     background-color: var(--tertiary-color);
-    color: var(--primary-color);
+    color: #fff;
 }
 
 .danger {

@@ -3,7 +3,7 @@ import "../../public/assets/css/catalogue.css";
 import { Input } from "../components/Input/Input";
 import Card, { CardContent, CardDescription, CardHeader, CardImage, CardTitle } from "../components/features/card";
 import { useEffect, useState } from "react";
-import Batch from '../components/Batch'
+import Badge from '../components/Badge'
 type Game = {
     id: string;
     title: string;
@@ -48,15 +48,15 @@ function Catalogue() {
                 </div>
             </div>
             <div className="filter-cards">
-                <Batch text="Alle" color="success"/>
-                <Batch text="Strategie" color="success"/>
-                <Batch text="Familie" color="success"/>
-                <Batch text="Engine-building" color="success"/>
-                <Batch text="Coöperatief" color="success"/>
-                <Batch text="Kaartdraft" color="success"/>
-                <Batch text="Abstract" color="success"/>
-                <Batch text="Worker Placement" color="success"/>
-                <Batch text="Asymmetrisch" color="success"/>
+                <Badge text="Alle" color="success"/>
+                <Badge text="Strategie" color="success"/>
+                <Badge text="Familie" color="success"/>
+                <Badge text="Engine-building" color="success"/>
+                <Badge text="Coöperatief" color="success"/>
+                <Badge text="Kaartdraft" color="success"/>
+                <Badge text="Abstract" color="success"/>
+                <Badge text="Worker Placement" color="success"/>
+                <Badge text="Asymmetrisch" color="success"/>
             </div>
 
             <button ></button>

@@ -91,28 +91,6 @@
     margin-bottom: 2px;
 }
 
-.type-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    padding: 3px 8px;
-    border-radius: 6px;
-}
-
-.type-borrowed {
-    background-color: #e0f2fe;
-    color: #0369a1;
-}
-
-.type-lent {
-    background-color: #f3e8ff;
-    color: #7e22ce;
-}
-
 .loan-game-title {
     margin: 0;
     font-size: 18px;
