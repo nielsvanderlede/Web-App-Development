@@ -2,57 +2,28 @@ import { Link } from "react-router-dom";
 import "../../public/assets/css/sessions.css";
 import "../../public/assets/css/modal.css";
 import placeholder from '../../public/assets/images/placeholder.png';
-import { Input } from "../components/Input/Input";
+import AddGameForm from "../components/AddGameForm";
+import type { AddGameFormField } from "../components/AddGameForm";
 import Card, { CardContent, CardImage } from "../components/features/card";
-import Button from "../components/Button";
-import { useState } from "react";
+
+const sessionFields: AddGameFormField[] = [
+    { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
+    { name: "date", label: "Datum", inputType: "date" },
+    { name: "time", label: "Tijd", inputType: "time" },
+    { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club + zaal" },
+    { name: "capacity", label: "Capaciteit", inputType: "number", min: 1, placeholder: "Max aantal spelers" },
+];
+
 function Sessions() {
-    const [toggle, SetToggle] = useState<boolean>(false);
     return (
         <>
-            <header className="body-header">
-                <h1>Spelsessies</h1>
-                <Button onClick={() => SetToggle(true)} text="Sessie organiseren" size="lg" />
-                {toggle && (
-                <div className="modal">
-                    <div className="modal-content">
-                        <h2>Sessie organiseren</h2>
-                        <label onClick={() => SetToggle(false)} className="close"><i className="fa-solid fa-xmark"></i></label>
-                        <form action="" className="session-form">
-                            <div className="form-group">
-                                <label htmlFor="title">Titel</label>
-                                <Input className="text" type="text" id="title" name="title" placeholder="Naam van de sessie" required />
-                            </div>
-
-                            <div className="form-row">
-                                <div className="form-group">
-                                    <label htmlFor="date">Datum</label>
-                                    <Input className="text" type="date" id="date" name="date" required/>
-                                </div>
-
-                                <div className="form-group">
-                                    <label htmlFor="time">Tijd</label>
-                                    <Input className="time" type="time" id="time" name="time" required/>
-                                </div>
-                            </div>
-
-                            <div className="form-row">
-                                <div className="form-group">
-                                    <label htmlFor="location">Plaats</label>
-                                    <Input className="text" type="text" id="location" name="location" placeholder="Naam club + zaal" required/>
-                                </div>
-
-                                <div className="form-group">
-                                    <label htmlFor="capacity">Capaciteit</label>
-                                    <Input className="number" type="number" id="capacity" name="capacity" min={1} placeholder="Max aantal spelers" required />
-                                </div>
-                            </div>
-                                <Input className="button button-md" type="submit" id="title" name="title" value="Sessie maken" />
-                        </form>
-                    </div>
-                </div>
-                )}
-            </header>
+            <AddGameForm
+                heading="Spelsessies"
+                fields={sessionFields}
+                buttonLabel="Sessie organiseren"
+                submitLabel="Sessie maken"
+                onAdd={() => undefined}
+            />
 
             <p className="subtitle">[x] sessies gepland</p>
 

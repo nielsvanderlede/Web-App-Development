@@ -7,7 +7,10 @@ export type AddGameFormValues = Record<string, string>;
 export type AddGameFormField = {
     name: string;
     label: string;
-    options: { value: string; label: string }[];
+    options?: { value: string; label: string }[];
+    inputType?: "text" | "date" | "time" | "number";
+    placeholder?: string;
+    min?: number;
 };
 
 type AddGameFormProps = {
@@ -71,18 +74,31 @@ function AddGameForm({
                     {fields.map((field) => (
                         <label key={field.name}>
                             {field.label}
-                            <select
-                                value={values[field.name]}
-                                onChange={(event) =>
-                                    setValues({ ...values, [field.name]: event.target.value })
-                                }
-                            >
-                                {field.options.map((option) => (
-                                    <option key={option.value} value={option.value}>
-                                        {option.label}
-                                    </option>
-                                ))}
-                            </select>
+                            {field.options ? (
+                                <select
+                                    value={values[field.name]}
+                                    onChange={(event) =>
+                                        setValues({ ...values, [field.name]: event.target.value })
+                                    }
+                                >
+                                    {field.options.map((option) => (
+                                        <option key={option.value} value={option.value}>
+                                            {option.label}
+                                        </option>
+                                    ))}
+                                </select>
+                            ) : (
+                                <input
+                                    type={field.inputType ?? "text"}
+                                    value={values[field.name]}
+                                    placeholder={field.placeholder}
+                                    min={field.min}
+                                    required
+                                    onChange={(event) =>
+                                        setValues({ ...values, [field.name]: event.target.value })
+                                    }
+                                />
+                            )}
                         </label>
                     ))}
 

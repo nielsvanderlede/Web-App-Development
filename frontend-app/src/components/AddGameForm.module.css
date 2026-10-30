@@ -44,7 +44,8 @@
     font-weight: 600;
 }
 
-.form select {
+.form select,
+.form input {
     min-height: 40px;
     padding: 8px;
     border: 1px solid #b8d9ba;
