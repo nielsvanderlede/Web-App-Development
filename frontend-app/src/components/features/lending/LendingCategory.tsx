@@ -1,3 +1,5 @@
+import Tabs from "../../Tabs";
+
 export type Category = "Alle" | "Uitgeleend" | "Beschikbaar";
 
 interface LendingCategoryProps {
@@ -5,21 +7,14 @@ interface LendingCategoryProps {
     onSelectCategory: (category: Category) => void;
 }
 
-const categories: Category[] = ["Alle", "Uitgeleend", "Beschikbaar"];
-
+const categories: readonly Category[] = ["Alle", "Uitgeleend", "Beschikbaar"];
 
 export default function LendingCategory({ activeCategory, onSelectCategory }: LendingCategoryProps) {
     return (
-        <div className="category-bar">
-            {categories.map((category) => (
-                <span
-                    key={category}
-                    className={`category-card-item ${activeCategory === category ? "active" : ""}`}
-                    onClick={() => onSelectCategory(category)}
-                >
-                    {category}
-                </span>
-            ))}
-        </div>
+        <Tabs<Category>
+            tabs={categories}
+            activeTab={activeCategory}
+            onChange={onSelectCategory}
+        />
     );
 }

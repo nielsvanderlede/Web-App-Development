@@ -3,23 +3,29 @@ import "../../public/assets/css/catalogue.css";
 import { Input } from "../components/Input/Input";
 import Card, { CardContent, CardDescription, CardHeader, CardImage, CardTitle } from "../components/features/card";
 import { useEffect, useState } from "react";
-import Badge from '../components/Badge'
-type Game = {
-    id: string;
-    title: string;
-    description: string;
-    categories: string[];
-    imageUrl: string;
-    minPlayers: number;
-    maxPlayers: number;
-    playingTime: string;
-    rating: number;
-}
 import Button from "../components/Button";
+import type { Game } from "./game";
+import Tabs from "../components/Tabs";
+
+const CATEGORIES = [
+    "Alle",
+    "Strategie",
+    "Familie",
+    "Engine-building",
+    "Coöperatief",
+    "Kaartdraft",
+    "Abstract",
+    "Worker Placement",
+    "Asymmetrisch",
+] as const;
+
+type Category = (typeof CATEGORIES)[number];
 
 function Catalogue() {
     const navigate = useNavigate();
     const [games, setGames] = useState<Game[]>([]);
+    const [selectedCategory, setSelectedCategory] = useState<Category>("Alle");
+    const [searchQuery, setSearchQuery] = useState("");
 
     useEffect(() => {
         fetch('/games.json')
@@ -28,15 +34,25 @@ function Catalogue() {
     }, []);
 
     function handleRedirect(id: string) {
-        navigate(`/game/${id}`)
+        navigate(`/game/${id}`);
     }
+
+    const filteredGames = games.filter((game) => {
+        const matchesCategory =
+            selectedCategory === "Alle" ||
+            game.categories?.includes(selectedCategory);
+        const matchesSearch =
+            !searchQuery ||
+            game.title.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+    });
 
     return (
         <>
             <header className="title-header">
                 <div className="title-header-left">
                     <h1>Spelcatalogus</h1>
-                    <p>8 spellen in de database</p>
+                    <p>{games.length} spellen in de database</p>
                 </div>
                 <div className="title-header-right">
                     <Button text="+ Spel toevoegen" navigateTo="" size="lg"/>
@@ -44,25 +60,25 @@ function Catalogue() {
             </header>
             <div className="filter-bar">
                 <div className="search-bar">
-                    <Input type="text" placeholder="Zoek op titel..."/>
+                    <Input
+                        type="text"
+                        placeholder="Zoek op titel..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
                 </div>
             </div>
-            <div className="filter-cards">
-                <Badge text="Alle" color="success"/>
-                <Badge text="Strategie" color="success"/>
-                <Badge text="Familie" color="success"/>
-                <Badge text="Engine-building" color="success"/>
-                <Badge text="Coöperatief" color="success"/>
-                <Badge text="Kaartdraft" color="success"/>
-                <Badge text="Abstract" color="success"/>
-                <Badge text="Worker Placement" color="success"/>
-                <Badge text="Asymmetrisch" color="success"/>
+            <div style={{ margin: "14px 0" }}>
+                <Tabs<Category>
+                    tabs={CATEGORIES}
+                    activeTab={selectedCategory}
+                    onChange={setSelectedCategory}
+                />
             </div>
 
-            <button ></button>
             <main className="game-catalogue-container">
-                {games.map(game => (
-                    <Card hoverable={true} onClick={() => handleRedirect(game.id)}>
+                {filteredGames.map(game => (
+                    <Card key={game.id} hoverable={true} onClick={() => handleRedirect(game.id)}>
                         <CardImage
                             src={game.imageUrl}
                             alt={game.title}
