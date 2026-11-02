@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router";
+import { useParams, Navigate } from "react-router-dom";
 import "../../public/assets/css/game.css";
 import Button from "../components/Button";
 import { useState, useEffect } from "react";
@@ -18,7 +18,6 @@ export type Game = {
 }
 
 export default function Game() {
-    const navigate = useNavigate();
     const {id} = useParams();
     const [games, setGames] = useState<Game[]>([]);
     const [game, setGame] = useState<Game>();
@@ -46,7 +45,7 @@ export default function Game() {
     categories = categories.substring(0, categories.length - 2);
 
     if (game === null) {
-        return navigate("/404");
+        return <Navigate to="/404" replace />;
     }
         console.log(game);
         return (
