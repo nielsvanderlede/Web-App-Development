@@ -61,6 +61,7 @@ function Catalogue() {
             <div className="filter-bar">
                 <div className="search-bar">
                     <Input
+                        className=""
                         type="text"
                         placeholder="Zoek op titel..."
                         value={searchQuery}
