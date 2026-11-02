@@ -1,0 +1,205 @@
+using GameShelf.Api.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace GameShelf.Api.Data;
+
+public static class SeedData
+{
+    public static async Task InitializeAsync(WebApplication app)
+    {
+        using var scope = app.Services.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        if (await context.Games.AnyAsync())
+        {
+            return;
+        }
+
+        context.Games.AddRange(
+            new Game
+            {
+                Title = "Catan",
+                Description = "Verzamel grondstoffen, handel met andere spelers en bouw nederzettingen en wegen op het eiland Catan.",
+                Publisher = "999 Games",
+                Year = 1995,
+                Categories = ["Familie", "Strategie"],
+                ImageUrl = "/assets/images/games/catan.jpg",
+                MinPlayers = 3,
+                MaxPlayers = 4,
+                PlayingTime = "60-90 min",
+                Rating = 4
+            },
+            new Game
+            {
+                Title = "Ticket to Ride: Europa",
+                Description = "Bouw treinverbindingen dwars door Europese steden, doorkruis tunnels en voltooi bestemmingskaarten.",
+                Publisher = "Days of Wonder",
+                Year = 2005,
+                Categories = ["Familie", "Strategie"],
+                ImageUrl = "/assets/images/games/ticket-to-ride.jpg",
+                MinPlayers = 2,
+                MaxPlayers = 5,
+                PlayingTime = "30-60 min",
+                Rating = 5
+            },
+            new Game
+            {
+                Title = "Wingspan",
+                Description = "Lok de meest bijzondere vogels naar je natuurreservaat en bouw krachtige kettingreacties met voedsel en eieren.",
+                Publisher = "999 Games",
+                Year = 2019,
+                Categories = ["Engine-building", "Strategie"],
+                ImageUrl = "/assets/images/games/wingspan.jpg",
+                MinPlayers = 1,
+                MaxPlayers = 5,
+                PlayingTime = "40-70 min",
+                Rating = 5
+            },
+            new Game
+            {
+                Title = "Pandemic",
+                Description = "Werk nauw samen als een internationaal team van experts om de uitbraak van vier dodelijke virussen te stoppen.",
+                Publisher = "Z-Man Games",
+                Year = 2008,
+                Categories = ["Coöperatief", "Strategie"],
+                ImageUrl = "/assets/images/games/pandemic.jpg",
+                MinPlayers = 2,
+                MaxPlayers = 4,
+                PlayingTime = "45 min",
+                Rating = 4
+            },
+            new Game
+            {
+                Title = "7 Wonders",
+                Description = "Leid een antieke beschaving, ontwikkel wetenschap, versterk je leger en bouw monumentale wereldwonderen.",
+                Publisher = "Repos Production",
+                Year = 2010,
+                Categories = ["Kaartdraft", "Strategie"],
+                ImageUrl = "/assets/images/games/7-wonders.jpg",
+                MinPlayers = 3,
+                MaxPlayers = 7,
+                PlayingTime = "30 min",
+                Rating = 5
+            },
+            new Game
+            {
+                Title = "Root",
+                Description = "Een asymmetrische strijd om heerschappij in het bos waarin elke speler met totaal verschillende regels speelt.",
+                Publisher = "Leder Games",
+                Year = 2018,
+                Categories = ["Asymmetrisch", "Strategie"],
+                ImageUrl = "/assets/images/games/root.jpg",
+                MinPlayers = 2,
+                MaxPlayers = 4,
+                PlayingTime = "60-90 min",
+                Rating = 5
+            },
+            new Game
+            {
+                Title = "Azul",
+                Description = "Kies tactisch gekleurde keramieken tegels en betegel de muren van het koninklijk paleis van Evora.",
+                Publisher = "Next Move Games",
+                Year = 2017,
+                Categories = ["Abstract", "Familie"],
+                ImageUrl = "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=600&auto=format&fit=crop",
+                MinPlayers = 2,
+                MaxPlayers = 4,
+                PlayingTime = "30-45 min",
+                Rating = 5
+            },
+            new Game
+            {
+                Title = "Everdell",
+                Description = "Plaats werkers en verzamel grondstoffen om een betoverend dorp vol dieren en gebouwen op te bouwen.",
+                Publisher = "Starling Games",
+                Year = 2018,
+                Categories = ["Worker Placement", "Engine-building"],
+                ImageUrl = "https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600&auto=format&fit=crop",
+                MinPlayers = 1,
+                MaxPlayers = 4,
+                PlayingTime = "40-80 min",
+                Rating = 5
+            },
+            new Game
+            {
+                Title = "Terraforming Mars",
+                Description = "Leid een megacorporatie en maak Mars leefbaar door temperatuur, zuurstof en oceanen te reguleren.",
+                Publisher = "FryxGames",
+                Year = 2016,
+                Categories = ["Engine-building", "Strategie"],
+                ImageUrl = "https://images.unsplash.com/photo-1611195974226-a6a9be9dd763?w=600&auto=format&fit=crop",
+                MinPlayers = 1,
+                MaxPlayers = 5,
+                PlayingTime = "90-120 min",
+                Rating = 5
+            },
+            new Game
+            {
+                Title = "Scythe",
+                Description = "Produceer grondstoffen, bouw indrukwekkende mechs en domineer Oost-Europa in een alternatieve jaren '20 realiteit.",
+                Publisher = "Stonemaier Games",
+                Year = 2016,
+                Categories = ["Strategie", "Engine-building"],
+                ImageUrl = "https://images.unsplash.com/photo-1585504198199-20277593c94f?w=600&auto=format&fit=crop",
+                MinPlayers = 1,
+                MaxPlayers = 5,
+                PlayingTime = "90-115 min",
+                Rating = 5
+            },
+            new Game
+            {
+                Title = "Cascadia",
+                Description = "Leg leefgebiedtegels neer en plaats wilde dieren om harmonieuze ecosystemen te vormen in het noordwesten van Amerika.",
+                Publisher = "White Goblin Games",
+                Year = 2021,
+                Categories = ["Abstract", "Familie"],
+                ImageUrl = "https://images.unsplash.com/photo-1632501641765-e568d28b0015?w=600&auto=format&fit=crop",
+                MinPlayers = 1,
+                MaxPlayers = 4,
+                PlayingTime = "30-45 min",
+                Rating = 4
+            },
+            new Game
+            {
+                Title = "Agricola",
+                Description = "Begin met een bescheiden boerderij, breid je weides en akkers uit en zorg voor genoeg voedsel voor je groeiende gezin.",
+                Publisher = "999 Games",
+                Year = 2007,
+                Categories = ["Worker Placement", "Strategie"],
+                ImageUrl = "https://images.unsplash.com/photo-1570303345338-e1f0eddf4946?w=600&auto=format&fit=crop",
+                MinPlayers = 1,
+                MaxPlayers = 4,
+                PlayingTime = "30-120 min",
+                Rating = 4
+            },
+            new Game
+            {
+                Title = "The Crew: Missie Diepzee",
+                Description = "Werk stilzwijgend en efficiënt samen om uitdagende taken en diepzeemissies in dit slagenspel te volbrengen.",
+                Publisher = "999 Games",
+                Year = 2021,
+                Categories = ["Coöperatief", "Kaartdraft"],
+                ImageUrl = "https://images.unsplash.com/photo-1606503153255-59d8b8b82176?w=600&auto=format&fit=crop",
+                MinPlayers = 2,
+                MaxPlayers = 5,
+                PlayingTime = "20 min",
+                Rating = 4
+            },
+            new Game
+            {
+                Title = "Carcassonne",
+                Description = "Plaats tegels om middeleeuwse steden, wegen en kloosters te bouwen en scoor punten met je meeple volgelingen.",
+                Publisher = "999 Games",
+                Year = 2000,
+                Categories = ["Familie", "Strategie"],
+                ImageUrl = "/assets/images/games/catan.jpg",
+                MinPlayers = 2,
+                MaxPlayers = 5,
+                PlayingTime = "35-45 min",
+                Rating = 4
+            }
+        );
+
+        await context.SaveChangesAsync();
+    }
+}
