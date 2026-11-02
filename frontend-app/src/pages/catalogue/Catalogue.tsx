@@ -6,6 +6,7 @@ import Button from "../../components/Button";
 import SearchBar from "./components/SearchBar";
 import Tabs from "../../components/Tabs";
 import GameList from "./components/GameList";
+import AddGameModal from "./components/AddGameModal";
 import styles from "./Catalogue.module.css";
 
 const CATEGORIES = [
@@ -28,6 +29,7 @@ export default function Catalogue() {
     const [games, setGames] = useState<Game[]>([]);
     const [selectedCategory, setSelectedCategory] = useState<Category>("Alle");
     const [searchQuery, setSearchQuery] = useState("");
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const filteredGames = games.filter((game) => {
         const matchesCategory =
@@ -49,13 +51,21 @@ export default function Catalogue() {
         navigate(`/game/${id}`);
     }
 
+    function handleAddGame(newGame: Game) {
+        setGames((prevGames) => [newGame, ...prevGames]);
+    }
+
     return (
         <>
             <TitleHeader
                 title="Spelcatalogus"
                 subtitle={`${games.length} spellen in de database`}
             >
-                <Button text="+ Spel toevoegen" navigateTo="" size="lg" />
+                <Button
+                    text="+ Spel toevoegen"
+                    size="lg"
+                    onClick={() => setIsModalOpen(true)}
+                />
             </TitleHeader>
 
             <SearchBar
@@ -74,6 +84,12 @@ export default function Catalogue() {
                 <GameList filteredGames={filteredGames} handleRedirect={handleRedirect} />
             </main>
 
+            <AddGameModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onAddGame={handleAddGame}
+                categories={CATEGORIES}
+            />
         </>
     );
 }

@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import styles from './button.module.css';
 
-interface ButtonProps extends React.HTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     text: string;
     navigateTo?: string;
     size: string;
