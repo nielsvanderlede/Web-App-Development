@@ -1,0 +1,74 @@
+/* Samenvattingskaart */
+.summaryCard {
+    padding: 20px 20px 10px 20px;
+}
+
+.summaryIcon {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+/* Overzichtspaneel (komende sessies / populaire spellen) */
+.panel {
+    padding: 5px 20px 5px 20px;
+}
+
+/* Twee klassen, zodat dit altijd de standaard padding van CardContent overschrijft */
+.panel .panelContent {
+    padding: 0;
+}
+
+.panelHeader {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+}
+
+.shortcutLink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Lijstitem (sessie of spel) */
+.item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.itemImage {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.itemInfo h5,
+.itemInfo p {
+    margin: 0;
+}
+
+.participantCount {
+    margin: 0;
+    justify-self: end;
+}
+
+.rating {
+    margin: 10px;
+}
+
+/* Snelle acties */
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
