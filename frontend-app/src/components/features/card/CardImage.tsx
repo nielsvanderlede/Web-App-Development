@@ -57,7 +57,11 @@ export function CardImage({
     return (
         <div className={containerClasses} style={containerStyle} {...props}>
             <img src={src} alt={alt} className={imageClasses} />
-            {badge && <Badge text="{badge}" color={badgeClasses}/>}
+            {badge && (
+                <div className={badgeClasses}>
+                    {typeof badge === "string" ? <Badge text={badge} /> : badge}
+                </div>
+            )}
         </div>
     );
 }

@@ -50,7 +50,7 @@ export default function AddGameModal({
             description: description.trim(),
             categories: selectedCategories,
             publisher: publisher.trim() || "Onbekend",
-            year: year || String(new Date().getFullYear()),
+            year: Number(year) || new Date().getFullYear(),
             minPlayers: Number(minPlayers),
             maxPlayers: Number(maxPlayers),
             playingTime: playingTime || "30-60 min",
