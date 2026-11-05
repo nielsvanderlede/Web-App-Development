@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "../../../public/assets/css/wishlist.css";
 import AddGameForm from "../../components/AddGameForm";
 import type { AddGameFormField, AddGameFormValues } from "../../components/AddGameForm";
 import WishCard from "./components/WishCard";
+import { useFetch } from "../../hooks/useFetch";
+import { toGame, type Game, type GameResponse } from "../../types/Game";
 
 type Wish = {
     id: number;
@@ -15,47 +17,40 @@ type Wish = {
     imageUrl: string;
 };
 
-type Game = {
-    id: string;
-    title: string;
-    imageUrl: string;
-};
-
 function WishlistPage() {
-    // State for the form, catalogue games and wishlist cards.
-    const [games, setGames] = useState<Game[]>([]);
-    const [wishes, setWishes] = useState<Wish[]>([]);
+    // The catalogue games, and the wishes added with the form.
+    const { data: games } = useFetch<GameResponse[], Game[]>(
+        "/games.json",
+        (raw) => raw.map(toGame),
+    );
+    const [addedWishes, setAddedWishes] = useState<Wish[]>([]);
 
-    useEffect(() => {
-        // Load the catalogue once when this page opens.
-        fetch("/games.json")
-            .then((response) => response.json())
-            .then((data: Game[]) => {
-                setGames(data);
-                setWishes([
-                    {
-                        id: 1,
-                        title: data[0].title,
-                        priority: "high",
-                        priorityText: "Hoge prioriteit",
-                        condition: "Nieuw",
-                        edition: "Nederlands",
-                        offers: 2,
-                        imageUrl: data[0].imageUrl,
-                    },
-                    {
-                        id: 3,
-                        title: data[2].title,
-                        priority: "low",
-                        priorityText: "Lage prioriteit",
-                        condition: "Zo goed als nieuw",
-                        edition: "Engels",
-                        offers: 2,
-                        imageUrl: data[2].imageUrl,
-                    },
-                ]);
-            });
-    }, []);
+    // Two example wishes built from the catalogue, until wishes come from the backend.
+    const exampleWishes: Wish[] = games
+        ? [
+            {
+                id: 1,
+                title: games[0].title,
+                priority: "high",
+                priorityText: "Hoge prioriteit",
+                condition: "Nieuw",
+                edition: "Nederlands",
+                offers: 2,
+                imageUrl: games[0].imageUrl,
+            },
+            {
+                id: 3,
+                title: games[2].title,
+                priority: "low",
+                priorityText: "Lage prioriteit",
+                condition: "Zo goed als nieuw",
+                edition: "Engels",
+                offers: 2,
+                imageUrl: games[2].imageUrl,
+            },
+        ]
+        : [];
+    const wishes = [...exampleWishes, ...addedWishes];
 
     const wishlistFields: AddGameFormField[] = [
         {
@@ -63,7 +58,7 @@ function WishlistPage() {
             label: "Spel",
             options: [
                 { value: "", label: "Kies een spel uit de catalogus" },
-                ...games.map((game) => ({ value: game.id, label: game.title })),
+                ...(games ?? []).map((game) => ({ value: game.id, label: game.title })),
             ],
         },
         {
@@ -102,7 +97,7 @@ function WishlistPage() {
     function addWish(values: AddGameFormValues) {
         const { gameId, priority, condition, edition } = values;
         // The form sends an id, so find the full game here.
-        const game = games.find((item) => item.id === gameId);
+        const game = (games ?? []).find((item) => item.id === gameId);
         if (!game) {
             return;
         }
@@ -125,7 +120,7 @@ function WishlistPage() {
             imageUrl: game.imageUrl,
         };
 
-        setWishes([...wishes, newWish]);
+        setAddedWishes([...addedWishes, newWish]);
     }
 
     return (

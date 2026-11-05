@@ -1,109 +1,85 @@
-import "../../public/assets/css/dashboard.css";
-import placeholder from '../../public/assets/images/placeholder.png'; // Tell webpack this JS file uses this image
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/features/card";
-import Button from "../components/Button";
+import placeholder from "../../public/assets/images/placeholder.png";
+import TitleHeader from "../components/TitleHeader";
+import {
+    OverviewPanel,
+    PopularGameItem,
+    QuickActions,
+    SessionItem,
+    SummaryCard,
+} from "../components/features/dashboard";
+import type {
+    DashboardSummary,
+    PopularGame,
+    QuickAction,
+    UpcomingSession,
+} from "../types/Dashboard";
+import styles from "./dashboard.module.css";
 
-function Home() {
+// Tijdelijke voorbeelddata totdat het dashboard aan de backend gekoppeld is
+const summaryItems: DashboardSummary[] = [
+    { id: 1, icon: "fa-solid fa-folder-open", title: "Item", description: "Sum van items" },
+    { id: 2, icon: "fa-solid fa-folder-open", title: "Item", description: "Sum van items" },
+    { id: 3, icon: "fa-solid fa-folder-open", title: "Item", description: "Sum van items" },
+    { id: 4, icon: "fa-solid fa-folder-open", title: "Item", description: "Sum van items" },
+];
+
+const upcomingSessions: UpcomingSession[] = [
+    {
+        id: 1,
+        gameTitle: "Titel spel",
+        location: "Locatie",
+        imageUrl: placeholder,
+        participants: 4,
+        maxParticipants: 4,
+    },
+];
+
+const popularGames: PopularGame[] = [
+    {
+        id: 1,
+        title: "Titel spel",
+        imageUrl: placeholder,
+        players: "[x]-[x]",
+        duration: "[x]",
+        rating: 4,
+    },
+];
+
+const quickActions: QuickAction[] = [
+    { text: "+ Spel toevoegen", navigateTo: "/catalogue" },
+    { text: "+ Sessie organiseren", navigateTo: "/sessions" },
+    { text: "Spel uitlenen", navigateTo: "/lending" },
+    { text: "Verlanglijst bekijken", navigateTo: "/wishlist" },
+];
+
+function Dashboard() {
     return (
         <>
-            <header>
-                <h1 className="header-text">Dashboard</h1>
-                <p className="header-text">Welkom terug, [voornaam] - hier is het overzicht</p>
-            </header>
-            <div className="dashboard-summary">
-                <div className="dashboard-summary-row">
-                    <Card hoverable={true} className="dashboard-summary-item">
-                        <CardHeader>
-                            <i className="fa-solid fa-folder-open fa-xl"></i>
-                            <CardTitle>Item</CardTitle>
-                            <CardDescription>Sum van items</CardDescription>
-                        </CardHeader>
-                    </Card>
-                    <Card hoverable={true} className="dashboard-summary-item">
-                        <CardHeader>
-                            <i className="fa-solid fa-folder-open fa-xl"></i>
-                            <CardTitle>Item</CardTitle>
-                            <CardDescription>Sum van items</CardDescription>
-                        </CardHeader>
-                    </Card>
-                </div>
-                <div className="dashboard-summary-row">
-                    <Card hoverable={true} className="dashboard-summary-item">
-                        <CardHeader>
-                            <i className="fa-solid fa-folder-open fa-xl"></i>
-                            <CardTitle>Item</CardTitle>
-                            <CardDescription>Sum van items</CardDescription>
-                        </CardHeader>
-                    </Card>
-                    <Card hoverable={true} className="dashboard-summary-item">
-                        <CardHeader>
-                            <i className="fa-solid fa-folder-open fa-xl"></i>
-                            <CardTitle>Item</CardTitle>
-                            <CardDescription>Sum van items</CardDescription>
-                        </CardHeader>
-                    </Card>
-                </div>
+            <TitleHeader title="Dashboard" subtitle="Welkom terug, [voornaam] - hier is het overzicht" />
+
+            <div className={styles.summaryGrid}>
+                {summaryItems.map((item) => (
+                    <SummaryCard key={item.id} item={item} />
+                ))}
             </div>
-            <div className="dashboard-currents">
-                <Card hoverable={true} className="dashboard-current">
-                    <div className="currents-header">
-                        <CardTitle>Komende sessies</CardTitle>
-                        <a className="shortcut-link" href="./sessions">Alles<i className="fa-solid fa-arrow-right-long fa-l"></i></a>
-                    </div>
-                    <CardContent>
-                        <div className="item">
-                            <img className="dashboard-img" src={placeholder} alt="Boardgame Box" />
 
-                            <div className="item-info">
-                                <h5>Titel spel</h5>
-                                <p>Locatie</p>
-                            </div>
+            <div className={styles.panels}>
+                <OverviewPanel title="Komende sessies" linkText="Alles" linkTo="/sessions">
+                    {upcomingSessions.map((session) => (
+                        <SessionItem key={session.id} session={session} />
+                    ))}
+                </OverviewPanel>
 
-                            <p className="dashboard-participant-count">4/4</p>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card hoverable={true} className="dashboard-current">
-                    <div className="currents-header">
-                        <CardTitle>Populaire spellen</CardTitle>
-                        <a className="shortcut-link" href="./catalogue">Catalogus<i className="fa-solid fa-arrow-right-long fa-l"></i></a>
-                    </div>
-                    <CardContent>
-                        <div className="item">
-                            <img className="dashboard-img" src={placeholder} alt="Boardgame Box" />
-
-                            <div className="item-info">
-                                <h5>Titel spel</h5>
-                                <p>[x]-[x] spelers | [x] min</p>
-                            </div>
-
-                            <p className="participants">
-                                <i className="fa-solid fa-star fa-2xs"></i>
-                                <i className="fa-solid fa-star fa-2xs"></i>
-                                <i className="fa-solid fa-star fa-2xs"></i>
-                                <i className="fa-solid fa-star fa-2xs"></i>
-                                <i className="fa-regular fa-star fa-2xs"></i>
-                            </p>
-                        </div>
-                    </CardContent>
-                </Card>
+                <OverviewPanel title="Populaire spellen" linkText="Catalogus" linkTo="/catalogue">
+                    {popularGames.map((game) => (
+                        <PopularGameItem key={game.id} game={game} />
+                    ))}
+                </OverviewPanel>
             </div>
-            <Card>
-                <CardHeader>
-                    <CardTitle as="h2">Snelle acties</CardTitle>
-                </CardHeader>
-                <CardContent>
-                   <div className="actions">
-                    <Button text="+ Spel toevoegen" navigateTo="/catalogue" size="lg"/>
-                    <Button text="+ Sessie organiseren" navigateTo="/sessions" size="lg"/>
-                    <Button text="Spel uitlenen" navigateTo="/lending" size="lg"/>
-                    <Button text="Verlanglijst bekijken" navigateTo="/wishlist" size="lg"/>
-                  </div>
-                </CardContent>
-            </Card>
+
+            <QuickActions actions={quickActions} />
         </>
     );
 }
 
-export default Home;
+export default Dashboard;

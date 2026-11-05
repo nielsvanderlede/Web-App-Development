@@ -2,10 +2,11 @@ import { useNavigate } from "react-router-dom";
 import "../../public/assets/css/catalogue.css";
 import { Input } from "../components/Input/Input";
 import Card, { CardContent, CardDescription, CardHeader, CardImage, CardTitle } from "../components/features/card";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Button from "../components/Button";
-import type { Game } from "./game";
 import Tabs from "../components/Tabs";
+import { useFetch } from "../hooks/useFetch";
+import { toGame, type Game, type GameResponse } from "../types/Game";
 
 const CATEGORIES = [
     "Alle",
@@ -23,18 +24,23 @@ type Category = (typeof CATEGORIES)[number];
 
 function Catalogue() {
     const navigate = useNavigate();
-    const [games, setGames] = useState<Game[]>([]);
+    const { data: games, loading, error } = useFetch<GameResponse[], Game[]>(
+        "/games.json",
+        (raw) => raw.map(toGame),
+    );
     const [selectedCategory, setSelectedCategory] = useState<Category>("Alle");
     const [searchQuery, setSearchQuery] = useState("");
 
-    useEffect(() => {
-        fetch('/games.json')
-            .then(response => response.json())
-            .then(data => setGames(data));
-    }, []);
-
     function handleRedirect(id: string) {
         navigate(`/game/${id}`);
+    }
+
+    if (loading) {
+        return <p>Spellen laden...</p>;
+    }
+
+    if (error || !games) {
+        return <p>{error ?? "Geen spellen gevonden."}</p>;
     }
 
     const filteredGames = games.filter((game) => {
