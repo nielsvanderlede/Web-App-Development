@@ -138,25 +138,6 @@ header.title-header {
     flex-shrink: 0;
 }
 
-.lending-badge {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-}
-
-.badge-available {
-    background-color: #d4f3e0;
-    color: #1b5e20;
-}
-
-.badge-loaned {
-    background-color: #fee2e2;
-    color: #dc2626;
-}
-
 @media (max-width: 768px) {
     .lending-item {
         flex-direction: column;

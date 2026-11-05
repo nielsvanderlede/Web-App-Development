@@ -3,7 +3,7 @@ import "../../public/assets/css/session.css";
 import placeholder from '../../public/assets/images/placeholder.png';
 import Card, { CardContent, CardHeader, CardTitle } from "../components/features/card";
 import Button from "../components/Button";
-
+import Badge from "../components/Badge";
 function Session() {
     return (
         <>
@@ -54,7 +54,7 @@ function Session() {
                                     <i className="session-icon fa-solid fa-circle-user fa-xl"></i>
                                     <span className="participant-info">
                                         <span>Voornaam Achternaam</span>
-                                        <span className="yellow-badge">Organisator</span>
+                                        <Badge text="Organisator" color="warning"/>
                                     </span>
                                 </p>
                                 <p className="participant"><i className="session-icon fa-solid fa-circle-user fa-xl"></i> Voornaam Achternaam</p>
