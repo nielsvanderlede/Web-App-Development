@@ -1,10 +1,23 @@
 import type React from "react";
 import styles from "./Card.module.css";
-import Badge from '../../Badge'
+import Badge from '../../Badge';
+
+type BadgeColor =
+    | 'primary'
+    | 'secondary'
+    | 'success'
+    | 'danger'
+    | 'warning'
+    | 'info'
+    | 'light'
+    | 'dark'
+    | 'muted';
+
 export interface CardImageProps extends React.HTMLAttributes<HTMLDivElement> {
     src: string;
     alt?: string;
     badge?: React.ReactNode;
+    badgeColor?: BadgeColor;
     aspectRatio?: string;
     height?: string | number;
     className?: string;
@@ -16,6 +29,7 @@ export function CardImage({
     src,
     alt = "",
     badge,
+    badgeColor = "success",
     aspectRatio = "16 / 9",
     height,
     className = "",
@@ -59,7 +73,7 @@ export function CardImage({
             <img src={src} alt={alt} className={imageClasses} />
             {badge && (
                 <div className={badgeClasses}>
-                    {typeof badge === "string" ? <Badge text={badge} /> : badge}
+                    {typeof badge === "string" ? <Badge text={badge} color={badgeColor} /> : badge}
                 </div>
             )}
         </div>
