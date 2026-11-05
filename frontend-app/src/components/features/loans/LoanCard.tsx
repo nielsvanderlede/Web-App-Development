@@ -1,6 +1,6 @@
 import type { LoanItem } from "../../../pages/Loan";
 import Card, { CardTitle, CardContent } from "../card";
-
+import Badge from "../../Badge";
 interface LoanCardProps {
     item: LoanItem;
     handleRequestExtension: (id: number) => void;
@@ -19,13 +19,9 @@ export default function LoanCard({ item, handleRequestExtension, handleEndLoan }
                 <div className="loan-info">
                     <div className="loan-type-tag">
                         {item.type === "borrowed" ? (
-                            <span className="type-badge type-borrowed">
-                                <i className="fa-solid fa-arrow-down-long"></i> Je leent dit spel
-                            </span>
+                            <Badge text="Je leent dit spel" color="secondary" icon="fa-solid fa-arrow-down-long"/>
                         ) : (
-                            <span className="type-badge type-lent">
-                                <i className="fa-solid fa-arrow-up-long"></i> Je leent dit spel uit
-                            </span>
+                            <Badge text="Je leent dit spel uit" color="primary" icon="fa-solid fa-arrow-up-long"/>
                         )}
                     </div>
 
@@ -61,16 +57,13 @@ export default function LoanCard({ item, handleRequestExtension, handleEndLoan }
 
                 <div className="loan-side">
                     <div className="loan-status-container">
-                        <span
-                            className={`loan-badge ${item.status === "active"
-                                ? "badge-approved"
+                        <Badge text={`${item.statusLabel}`}
+                            color={`${item.status === "active"
+                                ? "success"
                                 : item.status === "pending"
-                                    ? "badge-pending"
-                                    : "badge-completed"
-                                }`}
-                        >
-                            {item.statusLabel}
-                        </span>
+                                    ? "warning"
+                                    : "dark"
+                                }`}/>
                     </div>
 
                     {/* Actieknoppen */}

@@ -1,5 +1,5 @@
 import { Card, CardTitle, CardDescription, CardContent } from "../card";
-
+import Badge from '../../Badge'
 export type LendingItemProps = {
     id: string;
     name: string;
@@ -23,9 +23,10 @@ export default function LendingItem({ id, name, image, owner, condition, status 
                     </div>
                 </div>
                 <div className="lending-item-status">
-                    <span className={`lending-badge ${status === "available" ? "badge-available" : "badge-loaned"}`}>
-                        {status === "available" ? "Beschikbaar" : "Uitgeleend"}
-                    </span>
+                <Badge
+                    text={status === "available" ? "Beschikbaar" : "Uitgeleend"}
+                    color={status === "available" ? "success" : "danger"}
+                />
                 </div>
             </CardContent>
         </Card>
