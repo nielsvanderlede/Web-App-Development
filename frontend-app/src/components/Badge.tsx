@@ -2,12 +2,21 @@ import styles from './badge.module.css';
 
 interface BadgeProps {
     text: string;
-    color: string;
+    color?:
+    'primary'
+    | 'secondary'
+    | 'success'
+    | 'danger'
+    | 'warning'
+    | 'info'
+    | 'light'
+    | 'dark'
+    | 'muted';
     icon?: string;
 
 }
 
-function Badge({ text, color, icon }: BadgeProps) {
+function Badge({ text, color = 'primary', icon }: BadgeProps) {
     return (
         <span className={`${styles['badge-item']} ${styles[color]}`}>
             {icon && <i className={`${styles['badge-icon']} fa-solid ${icon}`}></i>}
