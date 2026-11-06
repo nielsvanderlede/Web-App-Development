@@ -61,7 +61,7 @@ function Catalogue() {
                     <p>{games.length} spellen in de database</p>
                 </div>
                 <div className="title-header-right">
-                    <Button text="+ Spel toevoegen" navigateTo="" size="lg"/>
+                    <Button text="+ Spel toevoegen" navigateTo="" size="lg" />
                 </div>
             </header>
             <div className="filter-bar">

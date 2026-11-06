@@ -1,53 +1,31 @@
-header.title-header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.title-header h1 {
-    margin: 0;
-    font-size: 32px;
-    font-weight: 600;
-}
-
-.title-header-left {
-    display: flex;
-    flex-direction: column;
-}
-
-.title-header-left p {
-    margin: 0;
-    font-size: 14px;
-    color: #666;
-}
-
-.title-header-right {
-    display: flex;
-    gap: 10px;
-}
-
-.filter-bar {
+/* Filter and search bar */
+:global(.filter-bar),
+.filterBar {
     width: 100%;
     display: flex;
     flex-direction: row;
     gap: 10px;
 }
 
-.search-bar {
+:global(.search-bar),
+.searchBar {
     width: 100%;
     display: flex;
 }
 
-.search-bar input {
+:global(.search-bar input),
+.searchBar input {
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
 }
 
-.filter-cards {
+.tabsWrapper {
+    margin: 14px 0;
+}
+
+.filterCards {
     display: flex;
     width: 100%;
     flex-wrap: wrap;
@@ -56,7 +34,7 @@ header.title-header {
     margin-bottom: 10px;
 }
 
-.filter-card-item {
+.filterCardItem {
     padding: 4px 8px;
     background-color: var(--tertiary-color);
     border-radius: 48px;
@@ -65,23 +43,25 @@ header.title-header {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.filter-card-item:hover {
+.filterCardItem:hover {
     background-color: var(--secondary-color);
 }
 
-.filter-card-item.active {
+.filterCardItemActive {
     background-color: var(--primary-color);
     color: #fff;
 }
 
-.game-catalogue-container {
+/* Games Grid Container */
+:global(.game-catalogue-container),
+.gameCatalogueContainer {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-top: 30px;
 }
 
-.game-catalogue-item {
+.gameCatalogueItem {
     display: flex;
     flex-direction: column;
     padding-bottom: 8px;
@@ -91,7 +71,7 @@ header.title-header {
     transition: box-shadow 0.2s ease, border 0.2s ease;
 }
 
-.game-catalogue-item:hover {
+.gameCatalogueItem:hover {
     border: 2px solid var(--primary-color);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
     transform: translateY(-4px);
@@ -99,46 +79,52 @@ header.title-header {
 }
 
 @media (max-width: 1024px) {
-    .game-catalogue-container {
+
+    :global(.game-catalogue-container),
+    .gameCatalogueContainer {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 768px) {
-    .game-catalogue-container {
+
+    :global(.game-catalogue-container),
+    .gameCatalogueContainer {
         grid-template-columns: repeat(1, 1fr);
     }
 
-    .game-catalogue-item img {
+    .gameCatalogueItem img {
         object-fit: cover;
         width: 100%;
     }
 
-    .filter-card-item.active {
+    .filterCardItemActive {
         display: none;
     }
 }
 
-.game-catalogue-item img {
+.gameCatalogueItem img {
     border-radius: 12px 12px 0px 0px;
     margin-bottom: 8px;
 }
 
-.game-catalogue-item h3 {
+.gameCatalogueItem h3 {
     margin: 0 0 5px 0;
 }
 
-.game-catalogue-item-image-container {
+.gameCatalogueItemImageContainer {
     position: relative;
 }
 
-.game-catalogue-item-details {
+:global(.game-catalogue-item-details),
+.gameCatalogueItemDetails {
     display: flex;
     flex-direction: row;
     gap: 10px;
 }
 
-.game-catalogue-stars-container {
+:global(.game-catalogue-stars-container),
+.gameCatalogueStarsContainer {
     display: flex;
     margin-left: auto;
     align-items: center;
@@ -146,12 +132,15 @@ header.title-header {
     gap: 10px;
 }
 
-.game-catalogue-item-text-container {
+:global(.game-catalogue-item-text-container),
+.gameCatalogueItemTextContainer {
     padding: 8px 16px;
 }
 
-.game-catalogue-item-players,
-.game-catalogue-playing-time {
+:global(.game-catalogue-players),
+:global(.game-catalogue-playing-time),
+.gameCataloguePlayers,
+.gameCataloguePlayingTime {
     display: flex;
     flex-direction: row;
     gap: 4px;
@@ -160,7 +149,7 @@ header.title-header {
     color: #666;
 }
 
-.btn-add {
+.btnAdd {
     background-color: var(--primary-color);
     border: 0;
     padding: 8px 12px;
@@ -172,6 +161,6 @@ header.title-header {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-add:hover {
+.btnAdd:hover {
     background-color: var(--secondary-color);
 }
