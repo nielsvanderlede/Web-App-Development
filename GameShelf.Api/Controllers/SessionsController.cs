@@ -1,0 +1,28 @@
+using GameShelf.Api.Dtos;
+using GameShelf.Api.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GameShelf.Api.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class SessionsController : ControllerBase
+{
+    private readonly ISessionService _sessions;
+
+    public SessionsController(ISessionService sessions)
+    {
+        _sessions = sessions;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<List<SessionDto>>> GetAll()
+        => Ok(await _sessions.GetAllAsync());
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<SessionDto>> GetById(int id)
+    {
+        var game = await _sessions.GetByIdAsync(id);
+        return game is null ? NotFound() : Ok(game);
+    }
+}
