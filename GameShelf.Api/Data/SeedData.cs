@@ -12,9 +12,23 @@ public static class SeedData
 
         if (await context.Games.AnyAsync())
         {
-            return;
+            
         }
 
+        AddGames(context);
+
+        if (await context.Shelves.AnyAsync())
+        {
+
+        }
+
+        AddShelves(context);
+
+        await context.SaveChangesAsync();
+    }
+
+    public static void AddGames(AppDbContext context)
+    {
         context.Games.AddRange(
             new Game
             {
@@ -199,7 +213,41 @@ public static class SeedData
                 Rating = 4
             }
         );
+    }
 
-        await context.SaveChangesAsync();
+    public static void AddShelves(AppDbContext context)
+    {
+        context.Shelves.AddRange(
+            new Shelf 
+            {
+                Title = "Plank 1",
+                ImageUrl = String.Empty
+            },
+            new Shelf 
+            {
+                Title = "Plank 2",
+                ImageUrl = String.Empty
+            }, 
+            new Shelf 
+            {
+                Title = "Plank 3",
+                ImageUrl = String.Empty
+            },
+            new Shelf 
+            {
+                Title = "Plank 4",
+                ImageUrl = String.Empty
+            }, 
+            new Shelf 
+            {
+                Title = "Plank 5",
+                ImageUrl = String.Empty
+            }, 
+            new Shelf 
+            {
+                Title = "Plank 6",
+                ImageUrl = String.Empty
+            }
+        );
     }
 }
