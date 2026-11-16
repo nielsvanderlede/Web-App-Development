@@ -14,12 +14,14 @@ public static class SeedData
         {
             
         }
-
-        AddGames(context);
+        else
+        {
+            AddGames(context);
+        }
 
         if (await context.Shelves.AnyAsync())
         {
-
+            return;
         }
 
         AddShelves(context);

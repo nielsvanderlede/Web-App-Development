@@ -10,7 +10,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<IGameService, GameService>();
-builder.Services.AddScoped<IshelfService, ShelfService>();
+builder.Services.AddScoped<IShelfService, ShelfService>();
 
 builder.Services.AddControllers();
 

@@ -1,4 +1,4 @@
-namespace Catalog.Api.Dtos;
+namespace GameShelf.Api.Dtos;
 
 public record ShelfDto
 {
