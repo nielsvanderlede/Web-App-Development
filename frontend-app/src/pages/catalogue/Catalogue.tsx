@@ -51,7 +51,7 @@ export default function Catalogue() {
     }
 
     function handleAddGame(newGame: Game) {
-        setData((prevGames) => [newGame, ...prevGames]);
+        setData((prevGames) => [newGame, ...(prevGames ?? [])]);
     }
 
     return (

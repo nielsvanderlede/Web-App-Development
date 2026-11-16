@@ -1,6 +1,6 @@
 // A game the way the app uses it.
 export type Game = {
-    id: number | string;
+    id: string;
     title: string;
     publisher: string;
     year: number;
