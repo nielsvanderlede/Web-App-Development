@@ -22,7 +22,7 @@ public class SessionsController : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<SessionDto>> GetById(int id)
     {
-        var game = await _sessions.GetByIdAsync(id);
-        return game is null ? NotFound() : Ok(game);
+        var session = await _sessions.GetByIdAsync(id);
+        return session is null ? NotFound() : Ok(session);
     }
 }
