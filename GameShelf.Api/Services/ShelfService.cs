@@ -1,0 +1,34 @@
+using GameShelf.Api.Dtos;
+using GameShelf.Api.Models;
+using GameShelf.Api.Repositories;
+
+namespace GameShelf.Api.Services;
+
+public class ShelfService : IShelfService
+{
+    private readonly IRepository<Shelf> _shelves;
+
+    public ShelfService(IRepository<Shelf> shelves)
+    {
+        _shelves = shelves;
+    }
+
+    public async Task<List<ShelfDto>> GetAllAsync()
+    {
+        var shelves = await _shelves.GetAllAsync();
+        return shelves.Select(ToDto).ToList();
+    }
+
+    public async Task<ShelfDto?> GetByIdAsync(int id)
+    {
+        var shelf = await _shelves.GetByIdAsync(id);
+        return shelf is null ? null : ToDto(shelf);
+    }
+
+    private static ShelfDto ToDto(Shelf shelf) => new()
+    {
+        Id = shelf.Id,
+        Title = shelf.Title,
+        ImageUrl = shelf.ImageUrl
+    };
+}
