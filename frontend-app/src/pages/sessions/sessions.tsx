@@ -1,4 +1,3 @@
-import "./sessions.module.css";
 import AddGameForm from "../../components/AddGameForm";
 import type { AddGameFormField } from "../../components/AddGameForm";
 import { useFetch } from "../../hooks/useFetch";

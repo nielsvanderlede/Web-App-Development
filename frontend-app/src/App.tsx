@@ -10,7 +10,7 @@ import Loan from "./pages/Loan";
 import Game from "./pages/game.tsx";
 import Collection from "./pages/collection.tsx";
 import Sessions from "./pages/sessions/sessions.tsx";
-import Session from "./pages/session.tsx";
+import Session from "./pages/sessions/session.tsx";
 import Trading from "./pages/trading/Trading.tsx";
 import Catalogue from "./pages/catalogue/Catalogue.tsx";
 
