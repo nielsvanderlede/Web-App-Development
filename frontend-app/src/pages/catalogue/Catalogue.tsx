@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Game } from "../game";
 import TitleHeader from "../../components/TitleHeader";
@@ -8,6 +8,8 @@ import Tabs from "../../components/Tabs";
 import GameList from "./components/GameList";
 import AddGameModal from "./components/AddGameModal";
 import styles from "./Catalogue.module.css";
+import { useFetch } from "../../hooks/useFetch";
+import { toGame, type GameResponse } from "../../types/Game";
 
 const CATEGORIES = [
     "Alle",
@@ -26,7 +28,10 @@ type Category = (typeof CATEGORIES)[number];
 export default function Catalogue() {
     const navigate = useNavigate();
 
-    const [games, setGames] = useState<Game[]>([]);
+    const { data, loading, error, setData } = useFetch<GameResponse[], Game[]>("http://localhost:5001/api/games", (raw) => raw.map(toGame))
+
+    const games = data ?? [];
+
     const [selectedCategory, setSelectedCategory] = useState<Category>("Alle");
     const [searchQuery, setSearchQuery] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -41,18 +46,12 @@ export default function Catalogue() {
         return matchesCategory && matchesSearch;
     });
 
-    useEffect(() => {
-        fetch("/games.json")
-            .then(res => res.json())
-            .then(data => setGames(data));
-    }, []);
-
     function handleRedirect(id: string) {
         navigate(`/game/${id}`);
     }
 
     function handleAddGame(newGame: Game) {
-        setGames((prevGames) => [newGame, ...prevGames]);
+        setData((prevGames) => [newGame, ...prevGames]);
     }
 
     return (
@@ -81,7 +80,13 @@ export default function Catalogue() {
             </div>
 
             <main className={styles.gameCatalogueContainer}>
-                <GameList filteredGames={filteredGames} handleRedirect={handleRedirect} />
+                {loading ? (
+                    <div className={styles.loading}><i className="fa-solid fa-spinner fa-spin-pulse"></i> Bezig met ophalen van de spellen</div>
+                ) : error ? (
+                    <div className={styles.error}><i className="fa-solid fa-exclamation-triangle"></i> Kon de spellen niet ophalen</div>
+                ) : (
+                    <GameList filteredGames={filteredGames} handleRedirect={handleRedirect} />
+                )}
             </main>
 
             <AddGameModal

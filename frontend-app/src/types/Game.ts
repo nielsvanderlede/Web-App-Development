@@ -1,6 +1,6 @@
 // A game the way the app uses it.
 export type Game = {
-    id: string;
+    id: number | string;
     title: string;
     publisher: string;
     year: number;
@@ -15,7 +15,7 @@ export type Game = {
 
 // A game the way the server sends it (for now: public/games.json).
 export type GameResponse = {
-    id: string;
+    id: number | string;
     title: string;
     publisher: string;
     year: number;
@@ -32,7 +32,7 @@ export type GameResponse = {
 // Every page passes this to useFetch, so no page maps games itself.
 export function toGame(raw: GameResponse): Game {
     return {
-        id: raw.id,
+        id: String(raw.id),
         title: raw.title,
         publisher: raw.publisher,
         year: raw.year,
