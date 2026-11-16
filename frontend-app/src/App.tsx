@@ -9,8 +9,8 @@ import Register from "./pages/Register.tsx";
 import Loan from "./pages/Loan";
 import Game from "./pages/game.tsx";
 import Collection from "./pages/collection.tsx";
-import Sessions from "./pages/sessions.tsx";
-import Session from "./pages/session.tsx";
+import Sessions from "./pages/sessions/sessions.tsx";
+import Session from "./pages/sessions/session.tsx";
 import Trading from "./pages/trading/Trading.tsx";
 import Catalogue from "./pages/catalogue/Catalogue.tsx";
 
@@ -34,7 +34,7 @@ function App() {
                     <Route path="/loan" element={<Loan />} />
                     <Route path="/game/:id" element={<Game />} />
                     <Route path="/sessions" element={<Sessions />} />
-                    <Route path="/session" element={<Session />} />
+                    <Route path="/session/:id" element={<Session />} />
                 </Route>
             </Routes>
         </BrowserRouter>
