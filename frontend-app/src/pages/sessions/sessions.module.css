@@ -1,0 +1,106 @@
+.body-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+}
+
+.subtitle {
+    margin: 0px;
+}
+
+.sessions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.session-container {
+    overflow: hidden;
+    max-width: 100%;
+
+}
+
+.session-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.session-content {
+    padding: 25px;
+    font-size: large;
+}
+
+.session-content i {
+    margin-right: 5px;
+}
+
+.session-date {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.session-date p,
+.session-location p,
+.session-player-size p {
+    margin: 0;
+}
+
+.session-location {
+    margin-top: 15px;
+}
+
+.session-location p {
+    overflow-wrap: break-word;
+}
+
+.session-player-size {
+    text-align: right;
+    margin-top: 15px;
+}
+
+.session-form {
+    width: 100%;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.form-group input {
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    outline: none;
+    width: 100%
+}
+
+.form-group input:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+@media (max-width: 768px) {
+    .sessions {
+        grid-template-columns: minmax(300px, 500px);
+    }
+}
