@@ -13,9 +13,21 @@ builder.Services.AddScoped<IGameService, GameService>();
 
 builder.Services.AddControllers();
 
+// Allow the Vite dev server (frontend-app) to call this API from the browser.
+const string FrontendCorsPolicy = "Frontend";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(FrontendCorsPolicy, policy =>
+        policy.WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
+
 var app = builder.Build();
 
 await SeedData.InitializeAsync(app);
+
+app.UseCors(FrontendCorsPolicy);
 
 app.MapControllers();
 
