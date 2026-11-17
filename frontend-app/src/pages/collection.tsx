@@ -76,7 +76,7 @@ export default function Collection() {
                 {shelves.map(
                     (shelf: Shelf) => (
                         <Card hoverable={true} onClick={() => handleRedirect(shelf.id)} >
-                            <CardImage height={"400px"} src={shelf.imageUrl} alt="Boardgame Box"></CardImage>
+                            <CardImage height={"400px"} src={"../../public/assets/images/placeholder.png"} alt="Boardgame Box"></CardImage>
                             <CardContent>
                                 <h2 className="shelf-title">{shelf.title}</h2>
                             </CardContent>
