@@ -13,6 +13,7 @@ import Sessions from "./pages/sessions.tsx";
 import Session from "./pages/session.tsx";
 import Trading from "./pages/trading/Trading.tsx";
 import Catalogue from "./pages/catalogue/Catalogue.tsx";
+import Shelf from "./pages/shelf.tsx";
 
 function App() {
     return (
@@ -28,6 +29,7 @@ function App() {
 
                     <Route path="/" element={<Dashboard />} />
                     <Route path="/collection" element={<Collection />} />
+                    <Route path="/shelf/:id" element={<Shelf />} />
                     <Route path="/catalogue" element={<Catalogue />} />
                     <Route path="/lending" element={<Lending />} />
                     <Route path="/loans" element={<Loan />} />
