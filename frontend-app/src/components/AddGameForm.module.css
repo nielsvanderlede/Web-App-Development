@@ -1,5 +1,6 @@
 .header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
@@ -25,6 +26,7 @@
 }
 
 .form {
+    min-width: 100%;
     display: grid;
     grid-template-columns: repeat(4, 1fr) auto;
     align-items: end;

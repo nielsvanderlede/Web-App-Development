@@ -2,6 +2,7 @@ import "../../public/assets/css/collection.css";
 import { baseUrl } from "../api/http";
 import AddGameForm from "../components/AddGameForm";
 import type { AddGameFormField } from "../components/AddGameForm";
+import { AddingForms } from "../components/AddingForms/AddingForms";
 import Card, { CardContent, CardImage } from "../components/features/card";
 import { useFetch } from "../hooks/useFetch";
 import { toShelf, type ShelfResponse } from "../types/Shelf";
@@ -66,16 +67,14 @@ export default function Collection() {
 
     return (
         <>
-            <AddGameForm
-                heading="Collectie"
-                fields={collectionFields}
-                onAdd={() => undefined}
-            />
+            <AddingForms heading="Collectie" >
+                <AddGameForm fields={collectionFields} onAdd={() => undefined} />
+            </AddingForms>
 
             <div className="shelves">
                 {shelves.map(
                     (shelf: Shelf) => (
-                        <Card hoverable={true} onClick={() => handleRedirect(shelf.id)} >
+                        <Card key={shelf.id} hoverable={true} onClick={() => handleRedirect(shelf.id)} >
                             <CardImage height={"400px"} src={"../../public/assets/images/placeholder.png"} alt="Boardgame Box"></CardImage>
                             <CardContent>
                                 <h2 className="shelf-title">{shelf.title}</h2>

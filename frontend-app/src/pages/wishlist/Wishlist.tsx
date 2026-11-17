@@ -5,6 +5,7 @@ import type { AddGameFormField, AddGameFormValues } from "../../components/AddGa
 import WishCard from "./components/WishCard";
 import { useFetch } from "../../hooks/useFetch";
 import { toGame, type Game, type GameResponse } from "../../types/Game";
+import { AddingForms } from "../../components/AddingForms/AddingForms";
 
 type Wish = {
     id: number;
@@ -125,12 +126,12 @@ function WishlistPage() {
 
     return (
         <section className="wishlist-page">
-            <AddGameForm
-                heading="Mijn verlanglijst"
-                description="Laat andere leden weten welke spellen je zoekt."
-                fields={wishlistFields}
-                onAdd={addWish}
-            />
+            <AddingForms heading="Mijn verlanglijst" description="Laat andere leden weten welke spellen je zoekt.">
+                <AddGameForm
+                    fields={wishlistFields}
+                    onAdd={addWish}
+                />
+            </AddingForms>
 
             <h2>Mijn wensen</h2>
             <p className="wishlist-count">{wishes.length} open wensen</p>

@@ -14,7 +14,7 @@ export type AddGameFormField = {
 };
 
 type AddGameFormProps = {
-    heading: string;
+    heading?: string;
     description?: string;
     fields: AddGameFormField[];
     onAdd: (values: AddGameFormValues) => void;
@@ -30,8 +30,6 @@ function getInitialValues(fields: AddGameFormField[]) {
 }
 
 function AddGameForm({
-    heading,
-    description,
     fields,
     onAdd,
     buttonLabel = "Spel toevoegen",
@@ -54,20 +52,14 @@ function AddGameForm({
 
     return (
         <>
-            <header className={styles.header}>
-                <div>
-                    <h1>{heading}</h1>
-                    {description && <p>{description}</p>}
-                </div>
-                <button
-                    className={styles.primaryButton}
-                    type="button"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-expanded={isOpen}
-                >
-                    {buttonLabel}
-                </button>
-            </header>
+            <button
+                className={styles.primaryButton}
+                type="button"
+                onClick={() => setIsOpen(!isOpen)}
+                aria-expanded={isOpen}
+            >
+                {buttonLabel}
+            </button>
 
             {isOpen && (
                 <form className={styles.form} onSubmit={handleSubmit}>

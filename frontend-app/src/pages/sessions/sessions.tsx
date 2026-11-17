@@ -1,5 +1,6 @@
 import AddGameForm from "../../components/AddGameForm";
 import type { AddGameFormField } from "../../components/AddGameForm";
+import { AddingForms } from "../../components/AddingForms/AddingForms";
 import { useFetch } from "../../hooks/useFetch";
 import { toSession } from "../../types/Session";
 import type { Session, SessionResponse } from "../../types/Session";
@@ -28,13 +29,14 @@ function Sessions() {
 
     return (
         <>
-            <AddGameForm
-                heading="Spelsessies"
-                fields={sessionFields}
-                buttonLabel="Sessie organiseren"
-                submitLabel="Sessie maken"
-                onAdd={() => undefined}
-            />
+            <AddingForms heading="Spelsessies">
+                <AddGameForm
+                    fields={sessionFields}
+                    buttonLabel="Sessie organiseren"
+                    submitLabel="Sessie maken"
+                    onAdd={() => undefined}
+                />
+            </AddingForms>
 
             {loading && <p className="subtitle">Laden...</p>}
             {error && <p className="subtitle">{error}</p>}
