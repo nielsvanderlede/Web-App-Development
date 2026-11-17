@@ -145,8 +145,8 @@ export default function Collection() {
             <div className="shelves">
                 {shelves.map(
                     (shelf: Shelf) => (
-                        <Card key={shelf.id} hoverable={true} onClick={() => handleRedirect(shelf.id)}>
-                            <CardImage height={"400px"} src={"../../public/assets/images/placeholder.png"} alt="Image on shelf" />
+                        <Card key={shelf.id} hoverable={true}>
+                            <CardImage height={"400px"} src={"../../public/assets/images/placeholder.png"} alt="Image on shelf" onClick={() => handleRedirect(shelf.id)} />
                             <CardContent>
                                 <h2 className="shelf-title">{shelf.title}</h2>
                                 <button
