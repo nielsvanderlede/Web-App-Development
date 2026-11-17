@@ -60,16 +60,63 @@ export default function Collection() {
         setData: setShelves,
     } = useFetch(shelvesApi.getAll, []);
 
+    const [editingShelf, setEditingShelf] = useState<Shelf | null>(null);
+    const [saveError, setSaveError] = useState<string | null>(null);
+
+    async function addShelf(title: string, imageUrl: string) {
+        try {
+            const created = await shelvesApi.create({ title, imageUrl });
+            setShelves([...(shelves ?? []), created]);
+            setSaveError(null);
+        } catch (err) {
+            setSaveError(
+                err instanceof Error ? err.message : "De plank kon niet opgeslagen worden",
+            );
+        }
+    }
+
+    async function updateShelf(updated: Shelf) {
+        try {
+            const saved = await shelvesApi.update(updated.id, {
+                title: updated.title,
+                imageUrl: updated.imageUrl,
+            });
+            setShelves((shelves ?? []).map((p) => (p.id === saved.id ? saved : p)));
+            setEditingShelf(null);
+            setSaveError(null);
+        } catch (err) {
+            setSaveError(
+                err instanceof Error ? err.message : "De plank kon niet opgeslagen worden",
+            );
+        }
+    }
+
+    async function deleteShelf(id: number) {
+        try {
+            await shelvesApi.remove(id);
+            setShelves((shelves ?? []).filter((p) => p.id !== id));
+            setSaveError(null);
+        } catch (err) {
+            setSaveError(
+                err instanceof Error ? err.message : "De plank kon niet verwijderd worden",
+            );
+        }
+    }
+
+    function startEditing(shelf: Shelf) {
+        setEditingShelf(shelf);
+    }
+
+    function cancelEdit() {
+        setEditingShelf(null);
+    }
+
     if (loading) {
         return <p>Planken laden...</p>;
     }
 
-    if (error) {
-        return <p>{error ?? "Plank niet gevonden."}</p>;
-    }
-
-    if (shelves == null) {
-        return <p>Planken niet gevonden</p>;
+    if (error || !shelves) {
+        return <p>{error ?? "Planken niet gevonden."}</p>;
     }
 
     return (
@@ -90,8 +137,10 @@ export default function Collection() {
                 </div>
 
                 <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined} />
-                <AddShelfForm isOpen={addShelfIsOpen} onAdd={() => undefined} />
+                <AddShelfForm isOpen={addShelfIsOpen} onAdd={addShelf} />
             </AddingForms>
+
+            {saveError && <p>{saveError}</p>}
 
             <div className="shelves">
                 {shelves.map(

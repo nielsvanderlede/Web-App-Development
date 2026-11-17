@@ -5,7 +5,7 @@ import { Input } from "../Input/Input";
 
 type AddShelfFormProps = {
     isOpen: boolean,
-    onAdd: (value: string) => void;
+    onAdd: (title: string, imageUrl: string) => Promise<void>;
     buttonLabel?: string;
     submitLabel?: string;
 };
@@ -24,7 +24,7 @@ export function AddShelfForm({
             return;
         }
 
-        onAdd(value);
+        onAdd(value, "");
         setValue("");
     }
 
