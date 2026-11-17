@@ -6,6 +6,7 @@ import Card, { CardContent, CardImage } from "../components/features/card";
 import { useFetch } from "../hooks/useFetch";
 import { toShelf, type ShelfResponse } from "../types/Shelf";
 import type { Shelf } from "./shelf";
+import { useNavigate } from "react-router-dom";
 
 const collectionFields: AddGameFormField[] = [
     {
@@ -40,6 +41,12 @@ const collectionFields: AddGameFormField[] = [
 ];
 
 export default function Collection() {
+    function handleRedirect(id: number) {
+        navigate(`/shelf/${id}`)
+    }
+
+    const navigate = useNavigate();
+
     const { data: shelves, loading, error } = useFetch<ShelfResponse[], Shelf[]>(
         `${baseUrl}/api/shelves`,
         (raw) => raw.map(toShelf)
@@ -68,7 +75,7 @@ export default function Collection() {
             <div className="shelves">
                 {shelves.map(
                     (shelf: Shelf) => (
-                        <Card hoverable={true}>
+                        <Card hoverable={true} onClick={() => handleRedirect(shelf.id)} >
                             <CardImage height={"400px"} src={shelf.imageUrl} alt="Boardgame Box"></CardImage>
                             <CardContent>
                                 <h2 className="shelf-title">{shelf.title}</h2>
