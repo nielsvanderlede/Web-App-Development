@@ -11,6 +11,7 @@ import type { Shelf } from "./shelf";
 import { useNavigate } from "react-router-dom";
 import styles from "../components/AddGameForm.module.css";
 import { useState } from "react";
+import * as shelvesApi from "../api/shelves";
 
 const collectionFields: AddGameFormField[] = [
     {
@@ -54,10 +55,12 @@ export default function Collection() {
 
     const navigate = useNavigate();
 
-    const { data: shelves, loading, error } = useFetch<ShelfResponse[], Shelf[]>(
-        `${baseUrl}/api/shelves`,
-        (raw) => raw.map(toShelf)
-    );
+    const {
+        data: shelves,
+        loading,
+        error,
+        setData: setShelves,
+    } = useFetch(shelvesApi.getAll, []);
 
     if (loading) {
         return <p>Planken laden...</p>;

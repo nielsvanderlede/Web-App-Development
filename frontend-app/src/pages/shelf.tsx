@@ -1,15 +1,16 @@
 import "../../public/assets/css/game.css";
 import { useFetch } from "../hooks/useFetch";
-import { toGame, type Game, type GameResponse } from "../types/Game";
 import { baseUrl } from "../api/http";
 import GameList from "./catalogue/components/GameList";
 import catalogueStyles from "./catalogue/Catalogue.module.css";
 import styles from "../components/AddGameForm.module.css"
 import { useParams } from "react-router-dom";
-import { toShelf, type ShelfResponse, type Shelf } from "../types/Shelf";
+import { type Shelf } from "../types/Shelf";
 import { useState } from "react";
 import AddGameForm, { type AddGameFormField } from "../components/AddGameForm";
 import { AddingForms } from "../components/AddingForms/AddingForms";
+import * as gamesApi from "../api/games.tsx";
+import * as shelvesApi from "../api/shelves.tsx";
 
 const collectionFields: AddGameFormField[] = [
     {
@@ -39,38 +40,33 @@ export default function Shelf() {
     const { id } = useParams();
     const [addGameIsOpen, setAddGameIsOpen] = useState(false);
 
-    const { data: games, loading: loadingGames, error: gamesError } = useFetch<GameResponse[], Game[]>(
-        `${baseUrl}/api/games`,
-        (raw) => raw.map(toGame),
-    );
+    const {
+        data: games,
+        loading: loadingGames,
+        error: gamesError,
+        setData: setGames,
+    } = useFetch(gamesApi.getAll, []);
 
-    const { data: shelf, loading: loadingShelf, error: shelfError } = useFetch<ShelfResponse, Shelf>(
-        `${baseUrl}/api/shelves/${id}`,
-        toShelf
-    );
+    const {
+        data: shelf,
+        loading: loadingShelf,
+        error: shelfError,
+    } = useFetch(() => shelvesApi.getById(Number(id)), []);
 
     if (loadingShelf) {
         return <p>Plank laden...</p>
     }
 
-    if (shelfError) {
+    if (shelfError || !shelf) {
         return <p>{shelfError ?? "Plank niet gevonden."}</p>;
-    }
-
-    if (shelf == null) {
-        return <p>Plank niet gevonden</p>
     }
 
     if (loadingGames) {
         return <p>Spellen laden...</p>;
     }
 
-    if (gamesError) {
+    if (gamesError || !games) {
         return <p>{gamesError ?? "Spellen niet gevonden."}</p>;
-    }
-
-    if (games == null) {
-        return <p>Spellen niet gevonden</p>
     }
 
     return (
@@ -84,6 +80,7 @@ export default function Shelf() {
 
                 <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined} />
             </AddingForms>
+
             <main className={catalogueStyles.gameCatalogueContainer}>
                 {loadingGames ? (
                     <div className={catalogueStyles.loading}><i className="fa-solid fa-spinner fa-spin-pulse"></i> Bezig met ophalen van de spellen</div>

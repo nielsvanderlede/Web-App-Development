@@ -25,4 +25,11 @@ public class ShelvesController : ControllerBase
         var shelf = await _shelves.GetByIdAsync(id);
         return shelf is null ? NotFound() : Ok(shelf);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<ShelfDto>> Create(CreateShelfDto dto)
+    {
+        var created = await _shelves.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
 }
