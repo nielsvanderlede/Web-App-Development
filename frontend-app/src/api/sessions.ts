@@ -50,3 +50,12 @@ export async function getAll(search?: string): Promise<Session[]> {
   const raw: SessionResponse[] = await response.json();
   return raw.map(toSession);
 }
+
+export async function getById(id: number): Promise<Session> {
+    const response = await fetch(`${baseUrl}/api/sessions/${id}`);
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+    const raw: SessionResponse = await response.json();
+    return toSession(raw);
+}

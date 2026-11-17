@@ -4,9 +4,10 @@ import AddGameForm from "../../components/AddGameForm";
 import type { AddGameFormField, AddGameFormValues } from "../../components/AddGameForm";
 import WishCard from "./components/WishCard";
 import { useFetch } from "../../hooks/useFetch";
-import { toGame, type Game, type GameResponse } from "../../types/Game";
+import { type Game } from "../../types/Game";
 import { AddingForms } from "../../components/AddingForms/AddingForms";
 import styles from "../../components/AddGameForm.module.css";
+import * as gamesApi from "../../api/games.tsx";
 
 type Wish = {
     id: number;
@@ -23,10 +24,8 @@ function WishlistPage() {
     const [addGameIsOpen, setAddGameIsOpen] = useState(false);
 
     // The catalogue games, and the wishes added with the form.
-    const { data: games } = useFetch<GameResponse[], Game[]>(
-        "/games.json",
-        (raw) => raw.map(toGame),
-    );
+    const { data: games } = useFetch<Game[]>(
+        gamesApi.getAll, []);
     const [addedWishes, setAddedWishes] = useState<Wish[]>([]);
 
     // Two example wishes built from the catalogue, until wishes come from the backend.

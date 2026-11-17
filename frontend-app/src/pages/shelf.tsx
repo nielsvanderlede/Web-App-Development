@@ -1,6 +1,5 @@
 import "../../public/assets/css/game.css";
 import { useFetch } from "../hooks/useFetch";
-import { baseUrl } from "../api/http";
 import GameList from "./catalogue/components/GameList";
 import catalogueStyles from "./catalogue/Catalogue.module.css";
 import styles from "../components/AddGameForm.module.css"

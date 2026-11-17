@@ -2,11 +2,11 @@ import AddGameForm from "../../components/AddGameForm";
 import type { AddGameFormField } from "../../components/AddGameForm";
 import { AddingForms } from "../../components/AddingForms/AddingForms";
 import { useFetch } from "../../hooks/useFetch";
-import { toSession } from "../../types/Session";
-import type { Session, SessionResponse } from "../../types/Session";
+import type { Session } from "../../types/Session";
 import SessionCard from "./components/SessionCard";
 import styles from "../../components/AddGameForm.module.css";
 import { useState } from "react";
+import * as sessionsApi from "../../api/sessions.ts";
 
 const sessionFields: AddGameFormField[] = [
     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
@@ -16,8 +16,6 @@ const sessionFields: AddGameFormField[] = [
     { name: "capacity", label: "Capaciteit", inputType: "number", min: 1, placeholder: "Max aantal spelers" },
 ];
 
-const API_URL = import.meta.env.VITE_API_URL;
-
 function Sessions() {
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
 
@@ -26,10 +24,8 @@ function Sessions() {
         loading,
         error,
         setData: setSessions,
-    } = useFetch<SessionResponse[], Session[]>(
-        `${API_URL}/api/sessions/`,
-        (raw) => raw.map(toSession),
-    );
+    } = useFetch<Session[]>(
+        sessionsApi.getAll, []);
 
     return (
         <>

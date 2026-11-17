@@ -1,12 +1,10 @@
 import "../../public/assets/css/collection.css";
-import { baseUrl } from "../api/http";
 import AddGameForm from "../components/AddGameForm";
 import type { AddGameFormField } from "../components/AddGameForm";
 import { AddingForms } from "../components/AddingForms/AddingForms";
 import { AddShelfForm } from "../components/AddingForms/AddShelfForm";
 import Card, { CardContent, CardImage } from "../components/features/card";
 import { useFetch } from "../hooks/useFetch";
-import { toShelf, type ShelfResponse } from "../types/Shelf";
 import type { Shelf } from "./shelf";
 import { useNavigate } from "react-router-dom";
 import styles from "../components/AddGameForm.module.css";
