@@ -45,4 +45,15 @@ public class ShelfService : IShelfService
         Title = shelf.Title,
         ImageUrl = shelf.ImageUrl
     };
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var shelf = await _shelves.GetByIdAsync(id);
+        if (shelf is null) return false;
+
+        _shelves.Delete(shelf);
+        await _shelves.SaveChangesAsync();
+
+        return true;
+    }
 }

@@ -32,4 +32,11 @@ public class ShelvesController : ControllerBase
         var created = await _shelves.CreateAsync(dto);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _shelves.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
+    }
 }

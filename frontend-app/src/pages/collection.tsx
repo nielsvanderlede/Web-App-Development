@@ -145,10 +145,15 @@ export default function Collection() {
             <div className="shelves">
                 {shelves.map(
                     (shelf: Shelf) => (
-                        <Card key={shelf.id} hoverable={true} onClick={() => handleRedirect(shelf.id)} >
-                            <CardImage height={"400px"} src={"../../public/assets/images/placeholder.png"} alt="Boardgame Box"></CardImage>
+                        <Card key={shelf.id} hoverable={true} onClick={() => handleRedirect(shelf.id)}>
+                            <CardImage height={"400px"} src={"../../public/assets/images/placeholder.png"} alt="Image on shelf" />
                             <CardContent>
                                 <h2 className="shelf-title">{shelf.title}</h2>
+                                <button
+                                    className={styles.primaryButton}
+                                    type="button"
+                                    onClick={() => deleteShelf(shelf.id)}
+                                >Verwijder</button>
                             </CardContent>
                         </Card>
                     )
