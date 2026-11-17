@@ -113,6 +113,25 @@ namespace GameShelf.Api.Migrations
 
                     b.ToTable("Sessions");
                 });
+
+            modelBuilder.Entity("GameShelf.Api.Models.Shelf", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Shelves");
+                });
 #pragma warning restore 612, 618
         }
     }

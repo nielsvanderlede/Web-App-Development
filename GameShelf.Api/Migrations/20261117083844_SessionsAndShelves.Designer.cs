@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GameShelf.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261116140034_sessionStatusAdd")]
-    partial class sessionStatusAdd
+    [Migration("20261117083844_SessionsAndShelves")]
+    partial class SessionsAndShelves
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -102,9 +102,8 @@ namespace GameShelf.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
 
                     b.Property<TimeOnly>("Time")
                         .HasColumnType("TEXT");
@@ -116,6 +115,25 @@ namespace GameShelf.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Sessions");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.Shelf", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Shelves");
                 });
 #pragma warning restore 612, 618
         }

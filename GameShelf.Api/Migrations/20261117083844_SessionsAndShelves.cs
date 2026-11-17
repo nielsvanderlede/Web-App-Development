@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace GameShelf.Api.Migrations
 {
     /// <inheritdoc />
-    public partial class SessionsAdd : Migration
+    public partial class SessionsAndShelves : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -26,11 +26,26 @@ namespace GameShelf.Api.Migrations
                     ImageUrl = table.Column<string>(type: "TEXT", nullable: false),
                     MinPlayers = table.Column<int>(type: "INTEGER", nullable: false),
                     MaxPlayers = table.Column<int>(type: "INTEGER", nullable: false),
-                    Organisator = table.Column<string>(type: "TEXT", nullable: false)
+                    Organisator = table.Column<string>(type: "TEXT", nullable: false),
+                    Status = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Sessions", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Shelves",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Title = table.Column<string>(type: "TEXT", nullable: false),
+                    ImageUrl = table.Column<string>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Shelves", x => x.Id);
                 });
         }
 
@@ -39,6 +54,9 @@ namespace GameShelf.Api.Migrations
         {
             migrationBuilder.DropTable(
                 name: "Sessions");
+
+            migrationBuilder.DropTable(
+                name: "Shelves");
         }
     }
 }

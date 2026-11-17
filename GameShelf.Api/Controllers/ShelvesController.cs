@@ -1,0 +1,28 @@
+using GameShelf.Api.Dtos;
+using GameShelf.Api.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GameShelf.Api.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class ShelvesController : ControllerBase
+{
+    private readonly IShelfService _shelves;
+
+    public ShelvesController(IShelfService shelves)
+    {
+        _shelves = shelves;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<List<ShelfDto>>> GetAll()
+        => Ok(await _shelves.GetAllAsync());
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<ShelfDto>> GetById(int id)
+    {
+        var shelf = await _shelves.GetByIdAsync(id);
+        return shelf is null ? NotFound() : Ok(shelf);
+    }
+}

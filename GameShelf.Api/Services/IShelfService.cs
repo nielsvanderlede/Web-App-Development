@@ -1,0 +1,9 @@
+using GameShelf.Api.Dtos;
+
+namespace GameShelf.Api.Services;
+
+public interface IShelfService
+{
+    Task<List<ShelfDto>> GetAllAsync();
+    Task<ShelfDto?> GetByIdAsync(int id);
+}
