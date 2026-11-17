@@ -3,11 +3,14 @@ import { baseUrl } from "../api/http";
 import AddGameForm from "../components/AddGameForm";
 import type { AddGameFormField } from "../components/AddGameForm";
 import { AddingForms } from "../components/AddingForms/AddingForms";
+import { AddShelfForm } from "../components/AddingForms/AddShelfForm";
 import Card, { CardContent, CardImage } from "../components/features/card";
 import { useFetch } from "../hooks/useFetch";
 import { toShelf, type ShelfResponse } from "../types/Shelf";
 import type { Shelf } from "./shelf";
 import { useNavigate } from "react-router-dom";
+import styles from "../components/AddGameForm.module.css";
+import { useState } from "react";
 
 const collectionFields: AddGameFormField[] = [
     {
@@ -42,6 +45,9 @@ const collectionFields: AddGameFormField[] = [
 ];
 
 export default function Collection() {
+    const [addGameIsOpen, setAddGameIsOpen] = useState(false);
+    const [addShelfIsOpen, setAddShelfIsOpen] = useState(false);
+    
     function handleRedirect(id: number) {
         navigate(`/shelf/${id}`)
     }
@@ -68,7 +74,24 @@ export default function Collection() {
     return (
         <>
             <AddingForms heading="Collectie" >
-                <AddGameForm fields={collectionFields} onAdd={() => undefined} />
+                <button
+                    className={styles.primaryButton}
+                    type="button"
+                    onClick={() => { setAddGameIsOpen(!addGameIsOpen); setAddShelfIsOpen(false); }}
+                    aria-expanded={addGameIsOpen}
+                >
+                    Voeg spel toe
+                </button>
+                <button
+                    className={styles.primaryButton}
+                    type="button"
+                    onClick={() => { setAddShelfIsOpen(!addShelfIsOpen); setAddGameIsOpen(false); }}
+                    aria-expanded={addShelfIsOpen}
+                >
+                    Voeg plank toe
+                </button>
+                <AddGameForm fields={collectionFields} initialIsOpen={addGameIsOpen} onAdd={() => undefined} />
+                <AddShelfForm initialIsOpen={addShelfIsOpen} onAdd={() => undefined} />
             </AddingForms>
 
             <div className="shelves">
