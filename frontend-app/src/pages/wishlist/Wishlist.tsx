@@ -6,6 +6,7 @@ import WishCard from "./components/WishCard";
 import { useFetch } from "../../hooks/useFetch";
 import { toGame, type Game, type GameResponse } from "../../types/Game";
 import { AddingForms } from "../../components/AddingForms/AddingForms";
+import styles from "../../components/AddGameForm.module.css";
 
 type Wish = {
     id: number;
@@ -19,6 +20,8 @@ type Wish = {
 };
 
 function WishlistPage() {
+    const [addGameIsOpen, setAddGameIsOpen] = useState(false);
+
     // The catalogue games, and the wishes added with the form.
     const { data: games } = useFetch<GameResponse[], Game[]>(
         "/games.json",
@@ -127,8 +130,17 @@ function WishlistPage() {
     return (
         <section className="wishlist-page">
             <AddingForms heading="Mijn verlanglijst" description="Laat andere leden weten welke spellen je zoekt.">
+                <button
+                    className={styles.primaryButton}
+                    type="button"
+                    onClick={() => { setAddGameIsOpen(!addGameIsOpen); }}
+                    aria-expanded={addGameIsOpen}
+                >
+                    Voeg spel toe
+                </button>
                 <AddGameForm
                     fields={wishlistFields}
+                    isOpen={addGameIsOpen}
                     onAdd={addWish}
                 />
             </AddingForms>

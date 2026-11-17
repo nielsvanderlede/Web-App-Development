@@ -5,6 +5,8 @@ import { useFetch } from "../../hooks/useFetch";
 import { toSession } from "../../types/Session";
 import type { Session, SessionResponse } from "../../types/Session";
 import SessionCard from "./components/SessionCard";
+import styles from "../../components/AddGameForm.module.css";
+import { useState } from "react";
 
 const sessionFields: AddGameFormField[] = [
     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
@@ -17,6 +19,8 @@ const sessionFields: AddGameFormField[] = [
 const API_URL = import.meta.env.VITE_API_URL;
 
 function Sessions() {
+    const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
+
     const {
         data: sessions,
         loading,
@@ -30,8 +34,16 @@ function Sessions() {
     return (
         <>
             <AddingForms heading="Spelsessies">
+                <button
+                    className={styles.primaryButton}
+                    type="button"
+                    onClick={() => setAddSessionIsOpen(!addSessionIsOpen) }
+                >
+                Voeg spel toe
+                </button>
                 <AddGameForm
                     fields={sessionFields}
+                    isOpen={addSessionIsOpen}
                     buttonLabel="Sessie organiseren"
                     submitLabel="Sessie maken"
                     onAdd={() => undefined}

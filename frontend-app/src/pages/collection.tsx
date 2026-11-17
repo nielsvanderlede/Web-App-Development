@@ -78,7 +78,6 @@ export default function Collection() {
                     className={styles.primaryButton}
                     type="button"
                     onClick={() => { setAddGameIsOpen(!addGameIsOpen); setAddShelfIsOpen(false); }}
-                    aria-expanded={addGameIsOpen}
                 >
                     Voeg spel toe
                 </button>
@@ -86,12 +85,11 @@ export default function Collection() {
                     className={styles.primaryButton}
                     type="button"
                     onClick={() => { setAddShelfIsOpen(!addShelfIsOpen); setAddGameIsOpen(false); }}
-                    aria-expanded={addShelfIsOpen}
                 >
                     Voeg plank toe
                 </button>
-                <AddGameForm fields={collectionFields} initialIsOpen={addGameIsOpen} onAdd={() => undefined} />
-                <AddShelfForm initialIsOpen={addShelfIsOpen} onAdd={() => undefined} />
+                <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined} />
+                <AddShelfForm isOpen={addShelfIsOpen} onAdd={() => undefined} />
             </AddingForms>
 
             <div className="shelves">
@@ -104,7 +102,7 @@ export default function Collection() {
                             </CardContent>
                         </Card>
                     )
-                )};
+                )}
             </div>
         </>
     );

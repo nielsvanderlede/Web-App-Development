@@ -15,7 +15,7 @@ export type AddGameFormField = {
 
 type AddGameFormProps = {
     fields: AddGameFormField[];
-    initialIsOpen: boolean,
+    isOpen: boolean,
     onAdd: (values: AddGameFormValues) => void;
     buttonLabel?: string;
     submitLabel?: string;
@@ -30,7 +30,7 @@ function getInitialValues(fields: AddGameFormField[]) {
 
 function AddGameForm({
     fields,
-    initialIsOpen,
+    isOpen,
     onAdd,
     submitLabel = "Toevoegen",
 }: AddGameFormProps) {
@@ -49,7 +49,7 @@ function AddGameForm({
 
     return (
         <>
-            {initialIsOpen && (
+            {isOpen && (
                 <form className={styles.form} onSubmit={handleSubmit}>
                     {fields.map((field) => (
                         <label key={field.name}>

@@ -4,14 +4,14 @@ import styles from "../AddGameForm.module.css";
 import { Input } from "../Input/Input";
 
 type AddShelfFormProps = {
-    initialIsOpen: boolean,
+    isOpen: boolean,
     onAdd: (value: string) => void;
     buttonLabel?: string;
     submitLabel?: string;
 };
 
 export function AddShelfForm({
-    initialIsOpen,
+    isOpen,
     onAdd,
     submitLabel = "Toevoegen",
 }: AddShelfFormProps) {
@@ -28,18 +28,18 @@ export function AddShelfForm({
         setValue("");
     }
 
-    if (initialIsOpen) {
-        return (
-            <>
+    return (
+        <>
+            {isOpen && (
                 <form className={styles.form} onSubmit={handleSubmit}>
                     <Input type="text" placeholder="Naam" required={true} onChange={(event) => setValue(event.target.value)} />
                     <button type="submit" className={styles.primaryButton}>
                         {submitLabel}
                     </button>
                 </form>
-            </>
-        );
-    }
+            )}
+        </>
+    );
 }
 
 export default AddShelfForm;
