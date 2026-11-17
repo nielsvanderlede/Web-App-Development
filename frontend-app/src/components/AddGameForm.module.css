@@ -17,6 +17,7 @@
 
 .primaryButton {
     padding: 10px 14px;
+    margin: 5px;
     color: white;
     font-weight: 600;
     cursor: pointer;
