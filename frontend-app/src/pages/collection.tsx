@@ -78,16 +78,14 @@ export default function Collection() {
                     className={styles.primaryButton}
                     type="button"
                     onClick={() => { setAddGameIsOpen(!addGameIsOpen); setAddShelfIsOpen(false); }}
-                >
-                    Voeg spel toe
-                </button>
+                >Voeg spel toe</button>
+
                 <button
                     className={styles.primaryButton}
                     type="button"
                     onClick={() => { setAddShelfIsOpen(!addShelfIsOpen); setAddGameIsOpen(false); }}
-                >
-                    Voeg plank toe
-                </button>
+                >Voeg plank toe</button>
+
                 <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined} />
                 <AddShelfForm isOpen={addShelfIsOpen} onAdd={() => undefined} />
             </AddingForms>

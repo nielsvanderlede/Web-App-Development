@@ -38,9 +38,7 @@ function Sessions() {
                     className={styles.primaryButton}
                     type="button"
                     onClick={() => setAddSessionIsOpen(!addSessionIsOpen) }
-                >
-                Voeg spel toe
-                </button>
+                >Voeg sessie toe</button>
                 <AddGameForm
                     fields={sessionFields}
                     isOpen={addSessionIsOpen}
