@@ -74,7 +74,7 @@ export default function Collection() {
     return (
         <>
             <AddingForms heading="Collectie" >
-                <div className="buttons">
+                <div className="forms-buttons">
                     <button
                         className={styles.primaryButton}
                         type="button"
