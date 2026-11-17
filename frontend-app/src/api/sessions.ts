@@ -6,7 +6,7 @@ export type SessionStatus = "ACTIVE" | "INACTIVE" | "ARCHIVED";
 // A session the way the server sends it.
 // DateOnly and TimeOnly are serialized as strings by System.Text.Json.
 export type SessionResponse = {
-    id: number;
+    id: string;
     title: string;
     date: string;
     time: string;

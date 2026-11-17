@@ -1,7 +1,11 @@
 import "../../public/assets/css/collection.css";
+import { baseUrl } from "../api/http";
 import AddGameForm from "../components/AddGameForm";
 import type { AddGameFormField } from "../components/AddGameForm";
 import Card, { CardContent, CardImage } from "../components/features/card";
+import { useFetch } from "../hooks/useFetch";
+import { toShelf, type ShelfResponse } from "../types/Shelf";
+import type { Shelf } from "./shelf";
 
 const collectionFields: AddGameFormField[] = [
     {
@@ -36,6 +40,23 @@ const collectionFields: AddGameFormField[] = [
 ];
 
 export default function Collection() {
+    const { data: shelves, loading, error } = useFetch<ShelfResponse[], Shelf[]>(
+        `${baseUrl}/api/shelves`,
+        (raw) => raw.map(toShelf)
+    );
+
+    if (loading) {
+        return <p>Planken laden...</p>;
+    }
+
+    if (error) {
+        return <p>{error ?? "Plank niet gevonden."}</p>;
+    }
+
+    if (shelves == null) {
+        return <p>Planken niet gevonden</p>;
+    }
+
     return (
         <>
             <AddGameForm
@@ -43,25 +64,18 @@ export default function Collection() {
                 fields={collectionFields}
                 onAdd={() => undefined}
             />
+
             <div className="shelves">
-                <Card hoverable={true}>
-                    <CardImage height={"400px"} src={"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.oD4XDWvYQ4xiIuehCuNlBwHaGJ%3Fr%3D0%26pid%3DApi&f=1&ipt=88e296e4ed09acee75f52b6f4044036d1478177722e855c9ffc00416eaa153bc&ipo=images"} alt="Boardgame Box"></CardImage>
-                    <CardContent>
-                        <h2 className="shelf-title">Plank 1</h2>
-                    </CardContent>
-                </Card>
-                <Card hoverable={true}>
-                    <CardImage height={"400px"} src={"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.oD4XDWvYQ4xiIuehCuNlBwHaGJ%3Fr%3D0%26pid%3DApi&f=1&ipt=88e296e4ed09acee75f52b6f4044036d1478177722e855c9ffc00416eaa153bc&ipo=images"} alt="Boardgame Box"></CardImage>
-                    <CardContent>
-                        <h2 className="shelf-title">Plank 1</h2>
-                    </CardContent>
-                </Card>
-                <Card hoverable={true}>
-                    <CardImage height={"400px"} src={"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.oD4XDWvYQ4xiIuehCuNlBwHaGJ%3Fr%3D0%26pid%3DApi&f=1&ipt=88e296e4ed09acee75f52b6f4044036d1478177722e855c9ffc00416eaa153bc&ipo=images"} alt="Boardgame Box"></CardImage>
-                    <CardContent>
-                        <h2 className="shelf-title">Plank 1</h2>
-                    </CardContent>
-                </Card>
+                {shelves.map(
+                    (shelf: Shelf) => (
+                        <Card hoverable={true}>
+                            <CardImage height={"400px"} src={shelf.imageUrl} alt="Boardgame Box"></CardImage>
+                            <CardContent>
+                                <h2 className="shelf-title">{shelf.title}</h2>
+                            </CardContent>
+                        </Card>
+                    )
+                )};
             </div>
         </>
     );
