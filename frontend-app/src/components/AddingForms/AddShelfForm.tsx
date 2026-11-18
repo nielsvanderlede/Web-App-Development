@@ -2,29 +2,37 @@ import { useState } from "react";
 import type { ChangeEvent } from "react";
 import styles from "../AddGameForm.module.css";
 import { Input } from "../Input/Input";
+import type { Shelf } from "../../types/Shelf";
 
 type AddShelfFormProps = {
     isOpen: boolean,
-    onAdd: (title: string, imageUrl: string) => Promise<void>;
-    buttonLabel?: string;
-    submitLabel?: string;
+    editingShelf: Shelf | null,
+    onAdd: (title: string, imageUrl: string) => Promise<void>,
+    onUpdate: (shelf: Shelf) => Promise<void>,
+    onCancel: () => void
 };
 
 export function AddShelfForm({
     isOpen,
+    editingShelf,
     onAdd,
-    submitLabel = "Toevoegen",
+    onUpdate,
+    onCancel
 }: AddShelfFormProps) {
-    const [value, setValue] = useState("");
+    const [value, setValue] = useState(editingShelf?.title ?? "");
 
     function handleSubmit(event: ChangeEvent) {
         event.preventDefault();
 
-        if (value === "") {
+        if (value.trim() === "" || value == null) {
             return;
         }
-
-        onAdd(value, "");
+        if (editingShelf) {
+            onUpdate(editingShelf, value);
+        }
+        else {
+            onAdd(value, "");
+        }
         setValue("");
     }
 
@@ -32,10 +40,13 @@ export function AddShelfForm({
         <>
             {isOpen && (
                 <form className={styles.form} onSubmit={handleSubmit}>
-                    <Input type="text" placeholder="Naam" required={true} onChange={(event) => setValue(event.target.value)} />
-                    <button type="submit" className={styles.primaryButton}>
-                        {submitLabel}
+                    <Input type="text" placeholder="Naam" required={true} value={value} onChange={(event) => setValue(event.target.value)} />
+                    <button type="submit" className={styles.primaryButton} onSubmit={handleSubmit} >
+                        {editingShelf ? "Aanpassen" : "Toevoegen"}
                     </button>
+                    {editingShelf && (
+                        <button type="button" className={styles.primaryButton} onClick={onCancel}>Cancel</button>
+                    )}
                 </form>
             )}
         </>

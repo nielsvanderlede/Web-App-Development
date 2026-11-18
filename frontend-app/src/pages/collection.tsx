@@ -44,8 +44,8 @@ const collectionFields: AddGameFormField[] = [
 ];
 
 export default function Collection() {
-    const [addGameIsOpen, setAddGameIsOpen] = useState(false);
-    const [addShelfIsOpen, setAddShelfIsOpen] = useState(false);
+    const [addGameIsOpen, setAddGameIsOpen] = useState<boolean>(false);
+    const [addShelfIsOpen, setAddShelfIsOpen] = useState<boolean>(false);
     
     function handleRedirect(id: number) {
         navigate(`/shelf/${id}`)
@@ -75,10 +75,10 @@ export default function Collection() {
         }
     }
 
-    async function updateShelf(updated: Shelf) {
+    async function updateShelf(updated: Shelf, value: string) {
         try {
             const saved = await shelvesApi.update(updated.id, {
-                title: updated.title,
+                title: value,
                 imageUrl: updated.imageUrl,
             });
             setShelves((shelves ?? []).map((p) => (p.id === saved.id ? saved : p)));
@@ -105,10 +105,12 @@ export default function Collection() {
 
     function startEditing(shelf: Shelf) {
         setEditingShelf(shelf);
+        setAddShelfIsOpen(true);
     }
 
     function cancelEdit() {
         setEditingShelf(null);
+        setAddShelfIsOpen(false);
     }
 
     if (loading) {
@@ -132,12 +134,22 @@ export default function Collection() {
                     <button
                         className={styles.primaryButton}
                         type="button"
-                        onClick={() => { setAddShelfIsOpen(!addShelfIsOpen); setAddGameIsOpen(false); }}
+                        onClick={() => {
+                            setAddGameIsOpen(false);
+
+                            if (editingShelf) {
+                                cancelEdit();
+                                setAddShelfIsOpen(true);
+                            }
+                            else {
+                                setAddShelfIsOpen(!addShelfIsOpen);
+                            }
+                        }}
                     >Voeg plank toe</button>
                 </div>
 
                 <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined} />
-                <AddShelfForm isOpen={addShelfIsOpen} onAdd={addShelf} />
+                <AddShelfForm isOpen={addShelfIsOpen} editingShelf={editingShelf} onAdd={addShelf} onUpdate={updateShelf} onCancel={cancelEdit} />
             </AddingForms>
 
             {saveError && <p>{saveError}</p>}
@@ -149,6 +161,20 @@ export default function Collection() {
                             <CardImage height={"400px"} src={"../../public/assets/images/placeholder.png"} alt="Image on shelf" onClick={() => handleRedirect(shelf.id)} />
                             <CardContent>
                                 <h2 className="shelf-title">{shelf.title}</h2>
+                                <button
+                                    className={styles.primaryButton}
+                                    type="button"
+                                    onClick={() => {
+                                        setAddGameIsOpen(false);
+
+                                        if (editingShelf) {
+                                            cancelEdit();
+                                        }
+                                        else {
+                                            startEditing(shelf)
+                                        }
+                                    }}
+                                >Pas aan</button>
                                 <button
                                     className={styles.primaryButton}
                                     type="button"

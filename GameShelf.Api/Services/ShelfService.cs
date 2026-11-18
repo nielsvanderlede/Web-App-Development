@@ -39,6 +39,17 @@ public class ShelfService : IShelfService
         return ToDto(shelf);
     }
 
+    public async Task<ShelfDto?> UpdateAsync(int id, UpdateShelfDto dto)
+    {
+        var shelf = await _shelves.GetByIdAsync(id);
+        if (shelf is null) return null;
+
+        shelf.Title = dto.Title;
+        shelf.ImageUrl = dto.ImageUrl;
+        await _shelves.SaveChangesAsync();
+        return ToDto(shelf);
+    }
+
     private static ShelfDto ToDto(Shelf shelf) => new()
     {
         Id = shelf.Id,
