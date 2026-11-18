@@ -76,6 +76,8 @@ export default function Collection() {
     }
 
     async function updateShelf(updated: Shelf, value: string) {
+        setAddShelfIsOpen(false);
+
         try {
             const saved = await shelvesApi.update(updated.id, {
                 title: value,

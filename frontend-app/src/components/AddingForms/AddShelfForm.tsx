@@ -8,7 +8,7 @@ type AddShelfFormProps = {
     isOpen: boolean,
     editingShelf: Shelf | null,
     onAdd: (title: string, imageUrl: string) => Promise<void>,
-    onUpdate: (shelf: Shelf) => Promise<void>,
+    onUpdate: (shelf: Shelf, title: string) => Promise<void>,
     onCancel: () => void
 };
 
