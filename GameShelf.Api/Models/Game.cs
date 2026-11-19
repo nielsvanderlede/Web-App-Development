@@ -12,5 +12,5 @@ public class Game : IEntity
     public int MinPlayers { get; set; }
     public int MaxPlayers { get; set; }
     public string PlayingTime { get; set; } = string.Empty;
-    public int Rating { get; set; }
+    public int Rating { get; set; } = 0;
 }
