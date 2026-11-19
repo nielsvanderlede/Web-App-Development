@@ -6,7 +6,7 @@ export type SessionStatus = "ACTIVE" | "INACTIVE" | "ARCHIVED";
 // A session the way the server sends it.
 // DateOnly and TimeOnly are serialized as strings by System.Text.Json.
 export type SessionResponse = {
-    id: number;
+    id: string;
     title: string;
     date: string;
     time: string;
@@ -49,4 +49,13 @@ export async function getAll(search?: string): Promise<Session[]> {
   }
   const raw: SessionResponse[] = await response.json();
   return raw.map(toSession);
+}
+
+export async function getById(id: number): Promise<Session> {
+    const response = await fetch(`${baseUrl}/api/sessions/${id}`);
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+    const raw: SessionResponse = await response.json();
+    return toSession(raw);
 }

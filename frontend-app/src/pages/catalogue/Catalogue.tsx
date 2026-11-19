@@ -9,7 +9,7 @@ import GameList from "./components/GameList";
 import AddGameModal from "./components/AddGameModal";
 import styles from "./Catalogue.module.css";
 import { useFetch } from "../../hooks/useFetch";
-import { toGame, type GameResponse } from "../../types/Game";
+import * as gamesApi from "../../api/games.tsx";
 
 const CATEGORIES = [
     "Alle",
@@ -28,7 +28,7 @@ type Category = (typeof CATEGORIES)[number];
 export default function Catalogue() {
     const navigate = useNavigate();
 
-    const { data, loading, error, setData } = useFetch<GameResponse[], Game[]>("http://localhost:5001/api/games", (raw) => raw.map(toGame))
+    const { data, loading, error, setData } = useFetch<Game[]>(gamesApi.getAll, []);
 
     const games = data ?? [];
 

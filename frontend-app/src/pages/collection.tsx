@@ -1,7 +1,15 @@
 import "../../public/assets/css/collection.css";
 import AddGameForm from "../components/AddGameForm";
 import type { AddGameFormField } from "../components/AddGameForm";
+import { AddingForms } from "../components/AddingForms/AddingForms";
+import { AddShelfForm } from "../components/AddingForms/AddShelfForm";
 import Card, { CardContent, CardImage } from "../components/features/card";
+import { useFetch } from "../hooks/useFetch";
+import type { Shelf } from "./shelf";
+import { useNavigate } from "react-router-dom";
+import styles from "../components/AddGameForm.module.css";
+import { useState } from "react";
+import * as shelvesApi from "../api/shelves";
 
 const collectionFields: AddGameFormField[] = [
     {
@@ -36,32 +44,148 @@ const collectionFields: AddGameFormField[] = [
 ];
 
 export default function Collection() {
+    const [addGameIsOpen, setAddGameIsOpen] = useState<boolean>(false);
+    const [addShelfIsOpen, setAddShelfIsOpen] = useState<boolean>(false);
+    
+    function handleRedirect(id: number) {
+        navigate(`/shelf/${id}`)
+    }
+
+    const navigate = useNavigate();
+
+    const {
+        data: shelves,
+        loading,
+        error,
+        setData: setShelves,
+    } = useFetch(shelvesApi.getAll, []);
+
+    const [editingShelf, setEditingShelf] = useState<Shelf | null>(null);
+    const [saveError, setSaveError] = useState<string | null>(null);
+
+    async function addShelf(title: string, imageUrl: string) {
+        try {
+            const created = await shelvesApi.create({ title, imageUrl });
+            setShelves([...(shelves ?? []), created]);
+            setSaveError(null);
+        } catch (err) {
+            setSaveError(
+                err instanceof Error ? err.message : "De plank kon niet opgeslagen worden",
+            );
+        }
+    }
+
+    async function updateShelf(updated: Shelf, value: string) {
+        setAddShelfIsOpen(false);
+
+        try {
+            const saved = await shelvesApi.update(updated.id, {
+                title: value,
+                imageUrl: updated.imageUrl,
+            });
+            setShelves((shelves ?? []).map((p) => (p.id === saved.id ? saved : p)));
+            setEditingShelf(null);
+            setSaveError(null);
+        } catch (err) {
+            setSaveError(
+                err instanceof Error ? err.message : "De plank kon niet opgeslagen worden",
+            );
+        }
+    }
+
+    async function deleteShelf(id: number) {
+        try {
+            await shelvesApi.remove(id);
+            setShelves((shelves ?? []).filter((p) => p.id !== id));
+            setSaveError(null);
+        } catch (err) {
+            setSaveError(
+                err instanceof Error ? err.message : "De plank kon niet verwijderd worden",
+            );
+        }
+    }
+
+    function startEditing(shelf: Shelf) {
+        setEditingShelf(shelf);
+        setAddShelfIsOpen(true);
+    }
+
+    function cancelEdit() {
+        setEditingShelf(null);
+        setAddShelfIsOpen(false);
+    }
+
+    if (loading) {
+        return <p>Planken laden...</p>;
+    }
+
+    if (error || !shelves) {
+        return <p>{error ?? "Planken niet gevonden."}</p>;
+    }
+
     return (
         <>
-            <AddGameForm
-                heading="Collectie"
-                fields={collectionFields}
-                onAdd={() => undefined}
-            />
+            <AddingForms heading="Collectie" >
+                <div className="forms-buttons">
+                    <button
+                        className={styles.primaryButton}
+                        type="button"
+                        onClick={() => { setAddGameIsOpen(!addGameIsOpen); setAddShelfIsOpen(false); }}
+                    >Voeg spel toe</button>
+
+                    <button
+                        className={styles.primaryButton}
+                        type="button"
+                        onClick={() => {
+                            setAddGameIsOpen(false);
+
+                            if (editingShelf) {
+                                cancelEdit();
+                                setAddShelfIsOpen(true);
+                            }
+                            else {
+                                setAddShelfIsOpen(!addShelfIsOpen);
+                            }
+                        }}
+                    >Voeg plank toe</button>
+                </div>
+
+                <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined} />
+                <AddShelfForm isOpen={addShelfIsOpen} editingShelf={editingShelf} onAdd={addShelf} onUpdate={updateShelf} onCancel={cancelEdit} />
+            </AddingForms>
+
+            {saveError && <p>{saveError}</p>}
+
             <div className="shelves">
-                <Card hoverable={true}>
-                    <CardImage height={"400px"} src={"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.oD4XDWvYQ4xiIuehCuNlBwHaGJ%3Fr%3D0%26pid%3DApi&f=1&ipt=88e296e4ed09acee75f52b6f4044036d1478177722e855c9ffc00416eaa153bc&ipo=images"} alt="Boardgame Box"></CardImage>
-                    <CardContent>
-                        <h2 className="shelf-title">Plank 1</h2>
-                    </CardContent>
-                </Card>
-                <Card hoverable={true}>
-                    <CardImage height={"400px"} src={"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.oD4XDWvYQ4xiIuehCuNlBwHaGJ%3Fr%3D0%26pid%3DApi&f=1&ipt=88e296e4ed09acee75f52b6f4044036d1478177722e855c9ffc00416eaa153bc&ipo=images"} alt="Boardgame Box"></CardImage>
-                    <CardContent>
-                        <h2 className="shelf-title">Plank 1</h2>
-                    </CardContent>
-                </Card>
-                <Card hoverable={true}>
-                    <CardImage height={"400px"} src={"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.oD4XDWvYQ4xiIuehCuNlBwHaGJ%3Fr%3D0%26pid%3DApi&f=1&ipt=88e296e4ed09acee75f52b6f4044036d1478177722e855c9ffc00416eaa153bc&ipo=images"} alt="Boardgame Box"></CardImage>
-                    <CardContent>
-                        <h2 className="shelf-title">Plank 1</h2>
-                    </CardContent>
-                </Card>
+                {shelves.map(
+                    (shelf: Shelf) => (
+                        <Card key={shelf.id} hoverable={true}>
+                            <CardImage height={"400px"} src={"../../public/assets/images/placeholder.png"} alt="Image on shelf" onClick={() => handleRedirect(shelf.id)} />
+                            <CardContent>
+                                <h2 className="shelf-title">{shelf.title}</h2>
+                                <button
+                                    className={styles.primaryButton}
+                                    type="button"
+                                    onClick={() => {
+                                        setAddGameIsOpen(false);
+
+                                        if (editingShelf) {
+                                            cancelEdit();
+                                        }
+                                        else {
+                                            startEditing(shelf)
+                                        }
+                                    }}
+                                >Pas aan</button>
+                                <button
+                                    className={styles.primaryButton}
+                                    type="button"
+                                    onClick={() => deleteShelf(shelf.id)}
+                                >Verwijder</button>
+                            </CardContent>
+                        </Card>
+                    )
+                )}
             </div>
         </>
     );

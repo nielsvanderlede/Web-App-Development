@@ -6,7 +6,8 @@ import { useState } from "react";
 import Button from "../components/Button";
 import Tabs from "../components/Tabs";
 import { useFetch } from "../hooks/useFetch";
-import { toGame, type Game, type GameResponse } from "../types/Game";
+import { type Game } from "../types/Game";
+import * as gamesApi from "../api/games.tsx";
 
 const CATEGORIES = [
     "Alle",
@@ -24,10 +25,9 @@ type Category = (typeof CATEGORIES)[number];
 
 function Catalogue() {
     const navigate = useNavigate();
-    const { data: games, loading, error } = useFetch<GameResponse[], Game[]>(
-        "/games.json",
-        (raw) => raw.map(toGame),
-    );
+    const { data: games, loading, error } = useFetch<Game[]>(
+        () => gamesApi.getAll(), []);
+
     const [selectedCategory, setSelectedCategory] = useState<Category>("Alle");
     const [searchQuery, setSearchQuery] = useState("");
 

@@ -2,17 +2,16 @@ import { useParams } from "react-router-dom";
 import "../../public/assets/css/game.css";
 import Button from "../components/Button";
 import { useFetch } from "../hooks/useFetch";
-import { toGame, type Game, type GameResponse } from "../types/Game";
+import { type Game } from "../types/Game";
+import * as gamesApi from "../api/games.tsx";
 
 export type { Game };
 
 export default function Game() {
     const { id } = useParams();
 
-    const { data: games, loading, error } = useFetch<GameResponse[], Game[]>(
-        "/games.json",
-        (raw) => raw.map(toGame),
-    );
+    const { data: games, loading, error } = useFetch<Game[]>(
+        gamesApi.getAll, []);
 
     if (loading) {
         return <p>Spel laden...</p>;

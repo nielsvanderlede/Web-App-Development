@@ -4,7 +4,10 @@ import AddGameForm from "../../components/AddGameForm";
 import type { AddGameFormField, AddGameFormValues } from "../../components/AddGameForm";
 import WishCard from "./components/WishCard";
 import { useFetch } from "../../hooks/useFetch";
-import { toGame, type Game, type GameResponse } from "../../types/Game";
+import { type Game } from "../../types/Game";
+import { AddingForms } from "../../components/AddingForms/AddingForms";
+import styles from "../../components/AddGameForm.module.css";
+import * as gamesApi from "../../api/games.tsx";
 
 type Wish = {
     id: number;
@@ -18,11 +21,11 @@ type Wish = {
 };
 
 function WishlistPage() {
+    const [addGameIsOpen, setAddGameIsOpen] = useState(false);
+
     // The catalogue games, and the wishes added with the form.
-    const { data: games } = useFetch<GameResponse[], Game[]>(
-        "/games.json",
-        (raw) => raw.map(toGame),
-    );
+    const { data: games } = useFetch<Game[]>(
+        gamesApi.getAll, []);
     const [addedWishes, setAddedWishes] = useState<Wish[]>([]);
 
     // Two example wishes built from the catalogue, until wishes come from the backend.
@@ -125,12 +128,21 @@ function WishlistPage() {
 
     return (
         <section className="wishlist-page">
-            <AddGameForm
-                heading="Mijn verlanglijst"
-                description="Laat andere leden weten welke spellen je zoekt."
-                fields={wishlistFields}
-                onAdd={addWish}
-            />
+            <AddingForms heading="Mijn verlanglijst" description="Laat andere leden weten welke spellen je zoekt.">
+                <button
+                    className={styles.primaryButton}
+                    type="button"
+                    onClick={() => { setAddGameIsOpen(!addGameIsOpen); }}
+                    aria-expanded={addGameIsOpen}
+                >
+                    Voeg spel toe
+                </button>
+                <AddGameForm
+                    fields={wishlistFields}
+                    isOpen={addGameIsOpen}
+                    onAdd={addWish}
+                />
+            </AddingForms>
 
             <h2>Mijn wensen</h2>
             <p className="wishlist-count">{wishes.length} open wensen</p>

@@ -14,9 +14,8 @@ export type AddGameFormField = {
 };
 
 type AddGameFormProps = {
-    heading: string;
-    description?: string;
     fields: AddGameFormField[];
+    isOpen: boolean,
     onAdd: (values: AddGameFormValues) => void;
     buttonLabel?: string;
     submitLabel?: string;
@@ -30,14 +29,11 @@ function getInitialValues(fields: AddGameFormField[]) {
 }
 
 function AddGameForm({
-    heading,
-    description,
     fields,
+    isOpen,
     onAdd,
-    buttonLabel = "Spel toevoegen",
     submitLabel = "Toevoegen",
 }: AddGameFormProps) {
-    const [isOpen, setIsOpen] = useState(false);
     const [values, setValues] = useState(() => getInitialValues(fields));
 
     function handleSubmit(event: ChangeEvent) {
@@ -49,26 +45,10 @@ function AddGameForm({
 
         onAdd(values);
         setValues(getInitialValues(fields));
-        setIsOpen(false);
     }
 
     return (
         <>
-            <header className={styles.header}>
-                <div>
-                    <h1>{heading}</h1>
-                    {description && <p>{description}</p>}
-                </div>
-                <button
-                    className={styles.primaryButton}
-                    type="button"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-expanded={isOpen}
-                >
-                    {buttonLabel}
-                </button>
-            </header>
-
             {isOpen && (
                 <form className={styles.form} onSubmit={handleSubmit}>
                     {fields.map((field) => (

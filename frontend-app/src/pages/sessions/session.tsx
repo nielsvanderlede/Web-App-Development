@@ -2,23 +2,19 @@ import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import styles from "./session.module.css";
 import { useFetch } from "../../hooks/useFetch";
-import { toSession } from "../../types/Session";
-import type { Session, SessionResponse } from "../../types/Session";
 import SessionInfo from "./components/SessionInfo";
 import SessionParticipants from "./components/SessionParticipants";
 import SessionRegister from "./components/SessionRegister";
+import { type Session } from "../../types/Session.ts";
+import * as sessionsApi from "../../api/sessions.ts";
 
 export type { Session };
-
-const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Session() {
     const { id } = useParams();
 
-    const { data: session, loading, error } = useFetch<SessionResponse, Session>(
-        `${API_URL}/api/sessions/${id}`,
-        toSession,
-    );
+    const { data: session, loading, error } = useFetch<Session>(
+        () => sessionsApi.getById(Number(id)), []);
 
     return (
         <>
