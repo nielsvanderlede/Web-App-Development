@@ -50,8 +50,11 @@ export default function Catalogue() {
         navigate(`/game/${id}`);
     }
 
-    function handleAddGame(newGame: Game) {
-        setData((prevGames) => [newGame, ...(prevGames ?? [])]);
+    // Errors are rethrown on purpose: AddGameModal shows them next to the fields.
+    async function handleAddGame(newGame: Game) {
+        const created = await gamesApi.create(newGame);
+        setData((prev) => [...(prev ?? []), created]);
+        return created;
     }
 
     return (

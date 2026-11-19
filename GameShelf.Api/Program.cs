@@ -13,7 +13,8 @@ builder.Services.AddScoped<IGameService, GameService>();
 builder.Services.AddScoped<IShelfService, ShelfService>();
 builder.Services.AddScoped<ISessionService, SessionService>();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+    options.Filters.Add<GameShelf.Api.Filters.ApiExceptionFilter>());
 
 // Allow the Vite dev server (frontend-app) to call this API from the browser.
 const string FrontendCorsPolicy = "Frontend";

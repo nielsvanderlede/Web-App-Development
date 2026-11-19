@@ -25,4 +25,25 @@ public class GamesController : ControllerBase
         var game = await _games.GetByIdAsync(id);
         return game is null ? NotFound() : Ok(game);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<GameDto>> Create(CreateGameDto createGameDto)
+    {
+        var game = await _games.CreateAsync(createGameDto);
+        return CreatedAtAction(nameof(GetById), new { id = game.Id }, game);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _games.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, UpdateGameDto updateGameDto)
+    {
+        var updated = await _games.UpdateAsync(id, updateGameDto);
+        return updated ? NoContent() : NotFound();
+    }
 }
