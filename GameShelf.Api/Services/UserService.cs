@@ -7,10 +7,10 @@ namespace GameShelf.Api.Services;
 
 public class UserService : IUserService
 {
-    private readonly IUserRepository<User> _users;
+    private readonly IUserRepository _users;
     private readonly IPasswordHasher<User> _hasher;
 
-    public UserService(IUserRepository<User> users, IPasswordHasher<User> hasher)
+    public UserService(IUserRepository users, IPasswordHasher<User> hasher)
     {
         _users = users;
         _hasher = hasher;
@@ -32,13 +32,13 @@ public class UserService : IUserService
     {
         var email = NormalizeEmail(dto.Email);
 
-        if (await _users.Get(email) is not null)
+        if (await _users.GetByEmailAsync(email) is not null)
             throw new InvalidOperationException("Dit e-mailadres is al in gebruik.");
 
         var user = new User
         {
             Name = dto.Name,
-            Email = dto.Email
+            Email = email
         };
         user.Password = _hasher.HashPassword(user, dto.Password);
 
@@ -63,7 +63,7 @@ public class UserService : IUserService
 
         // Alleen het wachtwoord wijzigen als er een nieuw is meegegeven
         if (!string.IsNullOrEmpty(dto.Password))
-            user.Password = _passwordHasher.HashPassword(user, dto.Password);
+            user.Password = _hasher.HashPassword(user, dto.Password);
 
         _users.Update(user);
         await _users.SaveChangesAsync();
@@ -87,8 +87,6 @@ public class UserService : IUserService
 
         var result = _hasher.VerifyHashedPassword(user, user.Password, password);
         if (result == PasswordVerificationResult.Failed) return null;
-        user.Name = user.Name;
-        user.Email = user.Email;
 
         if (result == PasswordVerificationResult.SuccessRehashNeeded)
         {
