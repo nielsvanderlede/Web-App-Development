@@ -30,7 +30,6 @@ public class UserService : IUserService
         Id = user.Id,
         Name = user.Name,
         Email = user.Email,
-        Password = user.Password
     };
 
     public async Task<UserDto> CreateAsync(CreateUserDto dto)
@@ -61,7 +60,6 @@ public class UserService : IUserService
     {
         var user = await _users.GetByIdAsync(id);
         if (user is null) return false;
-
 
         user.Name = dto.Name;
         user.Email = dto.Email;
