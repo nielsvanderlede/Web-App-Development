@@ -1,16 +1,19 @@
 using GameShelf.Api.Dtos;
 using GameShelf.Api.Models;
 using GameShelf.Api.Repositories;
+using Microsoft.AspNetCore.Identity;
 
 namespace GameShelf.Api.Services;
 
 public class UserService : IUserService
 {
-    private readonly IRepository<User> _users;
+    private readonly IUserRepository _users;
+    private readonly IPasswordHasher<User> _passwordHasher;
 
-    public UserService(IRepository<User> users)
+    public UserService(IUserRepository users, IPasswordHasher<User> passwordHasher)
     {
         _users = users;
+        _passwordHasher = passwordHasher;
     }
 
     public async Task<List<UserDto>> GetAllAsync()
@@ -25,25 +28,46 @@ public class UserService : IUserService
         return user is null ? null : ToDto(user);
     }
 
-    private static UserDto ToDto(User user) => new()
-    {
-        Id = user.Id,
-        Name = user.Name,
-        Email = user.Email,
-    };
-
     public async Task<UserDto> CreateAsync(CreateUserDto dto)
     {
+        var email = NormalizeEmail(dto.Email);
+
+        if (await _users.GetByEmailAsync(email) is not null)
+            throw new InvalidOperationException("Dit e-mailadres is al in gebruik.");
+
         var user = new User
         {
             Name = dto.Name,
-            Email = dto.Email,
-            Password = dto.Password
+            Email = email
         };
+        user.Password = _passwordHasher.HashPassword(user, dto.Password);
 
         _users.Add(user);
         await _users.SaveChangesAsync();
         return ToDto(user);
+    }
+
+    public async Task<bool> UpdateAsync(int id, UpdateUserDto dto)
+    {
+        var user = await _users.GetByIdAsync(id);
+        if (user is null) return false;
+
+        var email = NormalizeEmail(dto.Email);
+
+        var existing = await _users.GetByEmailAsync(email);
+        if (existing is not null && existing.Id != id)
+            throw new InvalidOperationException("Dit e-mailadres is al in gebruik.");
+
+        user.Name = dto.Name;
+        user.Email = email;
+
+        // Alleen het wachtwoord wijzigen als er een nieuw is meegegeven
+        if (!string.IsNullOrEmpty(dto.Password))
+            user.Password = _passwordHasher.HashPassword(user, dto.Password);
+
+        _users.Update(user);
+        await _users.SaveChangesAsync();
+        return true;
     }
 
     public async Task<bool> DeleteAsync(int id)
@@ -56,17 +80,30 @@ public class UserService : IUserService
         return true;
     }
 
-    public async Task<bool> UpdateAsync(int id, UpdateUserDto dto)
+    public async Task<UserDto?> LoginAsync(string email, string password)
     {
-        var user = await _users.GetByIdAsync(id);
-        if (user is null) return false;
+        var user = await _users.GetByEmailAsync(NormalizeEmail(email));
+        if (user is null) return null;
 
-        user.Name = dto.Name;
-        user.Email = dto.Email;
-        user.Password = dto.Password;
+        var result = _passwordHasher.VerifyHashedPassword(user, user.Password, password);
+        if (result == PasswordVerificationResult.Failed) return null;
 
-        _users.Update(user);
-        await _users.SaveChangesAsync();
-        return true;
+        if (result == PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            user.Password = _passwordHasher.HashPassword(user, password);
+            _users.Update(user);
+            await _users.SaveChangesAsync();
+        }
+
+        return ToDto(user);
     }
+
+    private static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
+
+    private static UserDto ToDto(User user) => new()
+    {
+        Id = user.Id,
+        Name = user.Name,
+        Email = user.Email
+    };
 }

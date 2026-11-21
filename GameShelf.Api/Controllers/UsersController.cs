@@ -39,4 +39,14 @@ public class UsersController : ControllerBase
         var updated = await _users.UpdateAsync(id, updateUserDto);
         return updated ? NoContent() : NotFound();
     }
+
+    [HttpPost("login")]
+    public async Task<ActionResult<UserDto>> Login(LoginDto dto)
+    {
+        var user = await _users.LoginAsync(dto.Email, dto.Password);
+        if (user is null)
+            return Unauthorized(new { message = "Ongeldig e-mailadres of wachtwoord." });
+
+        return Ok(user);
+    }
 }

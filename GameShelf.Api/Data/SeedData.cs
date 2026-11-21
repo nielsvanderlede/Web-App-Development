@@ -1,5 +1,6 @@
 using GameShelf.Api.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace GameShelf.Api.Data;
 
@@ -9,16 +10,7 @@ public static class SeedData
     {
         using var scope = app.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        if(!await context.Users.AnyAsync())
-        {
-            context.Users.AddRange(
-                new User{
-                    Name = "gebruiker",
-                    Email = "gebruiker@gmail.com",
-                    Password = "wachtwoord"
-                }
-            );
-        }
+
         if (await context.Games.AnyAsync())
         {
 

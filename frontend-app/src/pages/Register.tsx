@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../../public/assets/css/login-register.css";
 import { Input } from "../components/Input/Input";
-import * as usersApi from "../api/user";
+import * as usersApi from "../api/users";
 
 export default function Register() {
     const navigate = useNavigate();

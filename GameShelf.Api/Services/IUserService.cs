@@ -6,6 +6,10 @@ public interface IUserService
 {
     Task<List<UserDto>> GetAllAsync();
     Task<UserDto?> GetByIdAsync(int id);
+
     Task<UserDto> CreateAsync(CreateUserDto createUserDto);
     Task<bool> UpdateAsync(int id, UpdateUserDto updateUserDto);
+    Task<bool> DeleteAsync(int id);
+
+    Task<UserDto?> LoginAsync(string email, string password);
 }
