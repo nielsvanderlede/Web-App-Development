@@ -7,13 +7,13 @@ namespace GameShelf.Api.Services;
 
 public class UserService : IUserService
 {
-    private readonly IUserRepository _users;
-    private readonly IPasswordHasher<User> _passwordHasher;
+    private readonly IUserRepository<User> _users;
+    private readonly IPasswordHasher<User> _hasher;
 
-    public UserService(IUserRepository users, IPasswordHasher<User> passwordHasher)
+    public UserService(IUserRepository<User> users, IPasswordHasher<User> hasher)
     {
         _users = users;
-        _passwordHasher = passwordHasher;
+        _hasher = hasher;
     }
 
     public async Task<List<UserDto>> GetAllAsync()
@@ -32,15 +32,15 @@ public class UserService : IUserService
     {
         var email = NormalizeEmail(dto.Email);
 
-        if (await _users.GetByEmailAsync(email) is not null)
+        if (await _users.Get(email) is not null)
             throw new InvalidOperationException("Dit e-mailadres is al in gebruik.");
 
         var user = new User
         {
             Name = dto.Name,
-            Email = email
+            Email = dto.Email
         };
-        user.Password = _passwordHasher.HashPassword(user, dto.Password);
+        user.Password = _hasher.HashPassword(user, dto.Password);
 
         _users.Add(user);
         await _users.SaveChangesAsync();
@@ -85,12 +85,14 @@ public class UserService : IUserService
         var user = await _users.GetByEmailAsync(NormalizeEmail(email));
         if (user is null) return null;
 
-        var result = _passwordHasher.VerifyHashedPassword(user, user.Password, password);
+        var result = _hasher.VerifyHashedPassword(user, user.Password, password);
         if (result == PasswordVerificationResult.Failed) return null;
+        user.Name = user.Name;
+        user.Email = user.Email;
 
         if (result == PasswordVerificationResult.SuccessRehashNeeded)
         {
-            user.Password = _passwordHasher.HashPassword(user, password);
+            user.Password = _hasher.HashPassword(user, password);
             _users.Update(user);
             await _users.SaveChangesAsync();
         }
