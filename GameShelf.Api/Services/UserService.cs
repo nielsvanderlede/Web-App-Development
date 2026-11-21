@@ -1,16 +1,19 @@
 using GameShelf.Api.Dtos;
 using GameShelf.Api.Models;
 using GameShelf.Api.Repositories;
+using Microsoft.AspNetCore.Identity;
 
 namespace GameShelf.Api.Services;
 
 public class UserService : IUserService
 {
     private readonly IRepository<User> _users;
+    private readonly IPasswordHasher<User> _hasher;
 
-    public UserService(IRepository<User> users)
+    public UserService(IRepository<User> users, IPasswordHasher<User> hasher)
     {
         _users = users;
+        _hasher = hasher;
     }
 
     public async Task<List<UserDto>> GetAllAsync()
@@ -37,23 +40,13 @@ public class UserService : IUserService
         var user = new User
         {
             Name = dto.Name,
-            Email = dto.Email,
-            Password = dto.Password
+            Email = dto.Email
         };
+        user.Password = _hasher.HashPassword(user, dto.Password);
 
         _users.Add(user);
         await _users.SaveChangesAsync();
         return ToDto(user);
-    }
-
-    public async Task<bool> DeleteAsync(int id)
-    {
-        var user = await _users.GetByIdAsync(id);
-        if (user is null) return false;
-
-        _users.Delete(user);
-        await _users.SaveChangesAsync();
-        return true;
     }
 
     public async Task<bool> UpdateAsync(int id, UpdateUserDto dto)
@@ -63,7 +56,7 @@ public class UserService : IUserService
 
         user.Name = dto.Name;
         user.Email = dto.Email;
-        user.Password = dto.Password;
+        user.Password = _hasher.HashPassword(user, dto.Password);
 
         _users.Update(user);
         await _users.SaveChangesAsync();
