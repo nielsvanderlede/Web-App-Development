@@ -9,10 +9,19 @@ public static class SeedData
     {
         using var scope = app.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
+        if(!await context.Users.AnyAsync())
+        {
+            context.Users.AddRange(
+                new User{
+                    Name = "gebruiker",
+                    Email = "gebruiker@gmail.com",
+                    Password = "wachtwoord"
+                }
+            );
+        }
         if (await context.Games.AnyAsync())
         {
-            
+
         }
         else
         {
@@ -220,32 +229,32 @@ public static class SeedData
     public static void AddShelves(AppDbContext context)
     {
         context.Shelves.AddRange(
-            new Shelf 
+            new Shelf
             {
                 Title = "Plank 1",
                 ImageUrl = String.Empty
             },
-            new Shelf 
+            new Shelf
             {
                 Title = "Plank 2",
                 ImageUrl = String.Empty
-            }, 
-            new Shelf 
+            },
+            new Shelf
             {
                 Title = "Plank 3",
                 ImageUrl = String.Empty
             },
-            new Shelf 
+            new Shelf
             {
                 Title = "Plank 4",
                 ImageUrl = String.Empty
-            }, 
-            new Shelf 
+            },
+            new Shelf
             {
                 Title = "Plank 5",
                 ImageUrl = String.Empty
-            }, 
-            new Shelf 
+            },
+            new Shelf
             {
                 Title = "Plank 6",
                 ImageUrl = String.Empty
