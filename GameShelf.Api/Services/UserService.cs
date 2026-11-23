@@ -87,14 +87,6 @@ public class UserService : IUserService
 
         var result = _hasher.VerifyHashedPassword(user, user.Password, password);
         if (result == PasswordVerificationResult.Failed) return null;
-
-        if (result == PasswordVerificationResult.SuccessRehashNeeded)
-        {
-            user.Password = _hasher.HashPassword(user, password);
-            _users.Update(user);
-            await _users.SaveChangesAsync();
-        }
-
         return ToDto(user);
     }
 
