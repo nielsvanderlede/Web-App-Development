@@ -19,11 +19,6 @@ export type UpdateUserData = {
     password?: string; // alleen meesturen als het wachtwoord wijzigt
 };
 
-export type LoginData = {
-    email: string;
-    password: string;
-};
-
 function toUser(raw: UserResponse): User {
     return {
         id: raw.id,
@@ -102,15 +97,3 @@ export async function remove(id: number): Promise<void> {
     }
 }
 
-export async function login(data: LoginData): Promise<User> {
-    const response = await fetch(`${baseUrl}/api/users/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.email, password: data.password }),
-    });
-    if (!response.ok) {
-        throw await errorFromResponse(response);
-    }
-    const raw: UserResponse = await response.json();
-    return toUser(raw);
-}

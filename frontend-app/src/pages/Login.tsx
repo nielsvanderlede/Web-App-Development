@@ -3,10 +3,11 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../../public/assets/css/login-register.css";
 import { Input } from "../components/Input/Input";
-import * as usersApi from "../api/users";
+import { useAuth } from "../auth/AuthContext";
 
 export default function Login() {
     const navigate = useNavigate();
+    const { login } = useAuth();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -19,8 +20,7 @@ export default function Login() {
 
         try {
             setSubmitting(true);
-            const user = await usersApi.login({ email, password });
-            localStorage.setItem("user", JSON.stringify(user));
+            await login({ email, password });
             navigate("/dashboard");
         } catch (err) {
             setError(err instanceof Error ? err.message : "Inloggen is mislukt.");

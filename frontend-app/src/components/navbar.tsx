@@ -1,8 +1,10 @@
 import { NavLink } from "react-router-dom";
 import "../../public/assets/css/navbar.css";
-
+import type { User } from "../types/User";
 export default function Navbar() {
-    return (
+
+    const userRaw = localStorage.getItem("user");
+    const user = userRaw ? (JSON.parse(userRaw) as User) : null;    return (
         <div className="nav-container">
             <nav>
                 <header className="nav-header">
@@ -42,7 +44,9 @@ export default function Navbar() {
                 <footer className="nav-footer">
                     <div className="nav-profile">
                         <i className="fa-solid fa-circle-user fa-xl nav-profile-icon"></i>
-                        <p className="nav-p">Naam achternaam <br />Lid #001</p>
+                        {user && (
+                        <p className="nav-p">{user.name} <br />Lid #{user.id}</p>
+                        )}
                     </div>
                 </footer>
             </nav>
