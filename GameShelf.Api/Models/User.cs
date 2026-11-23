@@ -1,5 +1,7 @@
-namespace GameShelf.Api.Models;
+using Microsoft.EntityFrameworkCore;
 
+namespace GameShelf.Api.Models;
+[Index(nameof(Email), IsUnique = true)]
 public class User : IEntity
 {
     public int Id { get; set; }

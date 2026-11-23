@@ -1,7 +1,9 @@
 using GameShelf.Api.Dtos;
 using GameShelf.Api.Models;
 using GameShelf.Api.Repositories;
+using GameShelf.Api.Exceptions;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameShelf.Api.Services;
 
@@ -38,12 +40,19 @@ public class UserService : IUserService
         var user = new User
         {
             Name = dto.Name,
-            Email = email
+            Email = dto.Email.Trim().ToLowerInvariant()
         };
         user.Password = _hasher.HashPassword(user, dto.Password);
 
         _users.Add(user);
-        await _users.SaveChangesAsync();
+        try
+        {
+            await _users.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (IsUniqueViolation(ex))
+        {
+            throw new ConflictException(nameof(User.Email), "Dit e-mailadres is al in gebruik.");
+        }
         return ToDto(user);
     }
 
@@ -98,4 +107,6 @@ public class UserService : IUserService
         Name = user.Name,
         Email = user.Email
     };
+    private static bool IsUniqueViolation(DbUpdateException ex) =>
+        ex.InnerException is Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 19 };
 }
