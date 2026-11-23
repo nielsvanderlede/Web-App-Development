@@ -9,10 +9,10 @@ namespace GameShelf.Api.Services;
 
 public class UserService : IUserService
 {
-    private readonly IRepository<User> _users;
+    private readonly IUserRepository _users;
     private readonly IPasswordHasher<User> _hasher;
 
-    public UserService(IRepository<User> users, IPasswordHasher<User> hasher)
+    public UserService(IUserRepository users, IPasswordHasher<User> hasher)
     {
         _users = users;
         _hasher = hasher;
@@ -30,15 +30,13 @@ public class UserService : IUserService
         return user is null ? null : ToDto(user);
     }
 
-    private static UserDto ToDto(User user) => new()
-    {
-        Id = user.Id,
-        Name = user.Name,
-        Email = user.Email,
-    };
-
     public async Task<UserDto> CreateAsync(CreateUserDto dto)
     {
+        var email = NormalizeEmail(dto.Email);
+
+        if (await _users.GetByEmailAsync(email) is not null)
+            throw new InvalidOperationException("Dit e-mailadres is al in gebruik.");
+
         var user = new User
         {
             Name = dto.Name,
@@ -63,15 +61,52 @@ public class UserService : IUserService
         var user = await _users.GetByIdAsync(id);
         if (user is null) return false;
 
+        var email = NormalizeEmail(dto.Email);
+
+        var existing = await _users.GetByEmailAsync(email);
+        if (existing is not null && existing.Id != id)
+            throw new InvalidOperationException("Dit e-mailadres is al in gebruik.");
+
         user.Name = dto.Name;
-        user.Email = dto.Email;
-        user.Password = _hasher.HashPassword(user, dto.Password);
+        user.Email = email;
+
+        // Alleen het wachtwoord wijzigen als er een nieuw is meegegeven
+        if (!string.IsNullOrEmpty(dto.Password))
+            user.Password = _hasher.HashPassword(user, dto.Password);
 
         _users.Update(user);
         await _users.SaveChangesAsync();
         return true;
     }
 
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var user = await _users.GetByIdAsync(id);
+        if (user is null) return false;
+
+        _users.Delete(user);
+        await _users.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<UserDto?> LoginAsync(string email, string password)
+    {
+        var user = await _users.GetByEmailAsync(NormalizeEmail(email));
+        if (user is null) return null;
+
+        var result = _hasher.VerifyHashedPassword(user, user.Password, password);
+        if (result == PasswordVerificationResult.Failed) return null;
+        return ToDto(user);
+    }
+
+    private static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
+
+    private static UserDto ToDto(User user) => new()
+    {
+        Id = user.Id,
+        Name = user.Name,
+        Email = user.Email
+    };
     private static bool IsUniqueViolation(DbUpdateException ex) =>
         ex.InnerException is Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 19 };
 }
