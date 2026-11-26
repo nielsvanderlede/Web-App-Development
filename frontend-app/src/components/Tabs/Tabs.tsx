@@ -1,6 +1,6 @@
 import type React from "react";
 import styles from "./Tabs.module.css";
-import { TabsContext } from "./TabsContext";
+import { TabsContext, type TabsContextValue } from "./TabsContext";
 import Tab from "./Tab";
 
 export interface TabItem<T extends string = string> {
@@ -41,9 +41,10 @@ export function Tabs<T extends string = string>({
         onTabChange?.(tab);
     };
 
-    const contextValue = {
+    // The context stores plain strings; every tab value is a T because Tab only receives T values.
+    const contextValue: TabsContextValue = {
         activeTab: currentTab,
-        onTabChange: handleChange,
+        onTabChange: (tab) => handleChange(tab as T),
     };
 
     const combinedClassName = [
