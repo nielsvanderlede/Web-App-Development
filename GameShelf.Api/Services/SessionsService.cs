@@ -1,4 +1,5 @@
 using GameShelf.Api.Dtos;
+using GameShelf.Api.Exceptions;
 using GameShelf.Api.Models;
 using GameShelf.Api.Repositories;
 
@@ -41,20 +42,9 @@ public class SessionService : ISessionService
         Status = session.Status,
     };
 
-    public Task<CreateSessionDto?> CreateAsync(CreateSessionDto createSessionDto)
+    public async Task<SessionDto?> CreateAsync(CreateSessionDto dto)
     {
-        await ValidateRulesAsync(dto.Title, dto.Year, dto.MinPlayers, dto.MaxPlayers, excludeId: null);
-    title: string;
-    date: string;          // "YYYY-MM-DD"
-    time: string;          // "HH:mm" (of "HH:mm:ss")
-    location: string;
-    room: string;
-    participants: string[];
-    imageUrl: string;
-    minPlayers: number;
-    maxPlayers: number;
-    organisator: string;
-    status: SessionStatus;
+        await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room, dto.MinPlayers, dto.MaxPlayers, dto.Participants.Count);
         var session = new Session
         {
             Title = dto.Title.Trim(),
@@ -63,11 +53,11 @@ public class SessionService : ISessionService
             Location = dto.Location,
             Room = dto.Room,
             Participants = dto.Participants,
-            ImageUrl = dto.ImageUrl
+            ImageUrl = dto.ImageUrl,
             MinPlayers = dto.MinPlayers,
             MaxPlayers = dto.MaxPlayers,
-            PlayingTime = dto.PlayingTime,
-            Rating = dto.Rating
+            Organisator = dto.Organisator,
+            Status = dto.Status
         };
 
         _sessions.Add(session);
@@ -77,35 +67,70 @@ public class SessionService : ISessionService
 
     // Business rules that need more than one field or the database.
     // Input-shape rules (required, length, range) live on the DTOs as attributes.
-    private async Task ValidateRulesAsync(string title, int year, int minPlayers, int maxPlayers, int? excludeId)
+    private async Task ValidateRulesAsync(string title, DateOnly date, TimeOnly time, string location, string room, int minPlayers, int maxPlayers, int participantCount)
     {
-        // Upper bound moves with the calendar: games announced for next year are allowed.
-        var maxYear = DateTime.UtcNow.Year + 1;
-        if (year < MinYear || year > maxYear)
+        // Een sessie mag niet in het verleden gepland worden.
+        var now = DateTime.Now;
+        var today = DateOnly.FromDateTime(now);
+
+        if (date < today || (date == today && time < TimeOnly.FromDateTime(now)))
         {
             throw new ValidationFailedException(
-                nameof(CreateGameDto.Year),
-                $"Jaar moet tussen {MinYear} en {maxYear} liggen.");
+                nameof(CreateSessionDto.Date),
+                "De sessie mag niet in het verleden liggen.");
+        }
+
+        // Optioneel: niet te ver vooruit plannen.
+        var maxDate = today.AddYears(1);
+        if (date > maxDate)
+        {
+            throw new ValidationFailedException(
+                nameof(CreateSessionDto.Date),
+                $"De datum mag niet later liggen dan {maxDate:dd-MM-yyyy}.");
+        }
+
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            throw new ValidationFailedException(
+                nameof(CreateSessionDto.Title),
+                "Titel is verplicht.");
+        }
+
+        if (minPlayers < 1)
+        {
+            throw new ValidationFailedException(
+                nameof(CreateSessionDto.MinPlayers),
+                "Minimum aantal spelers moet minstens 1 zijn.");
         }
 
         if (maxPlayers < minPlayers)
         {
             throw new ValidationFailedException(
-                nameof(CreateGameDto.MaxPlayers),
+                nameof(CreateSessionDto.MaxPlayers),
                 "Maximum aantal spelers mag niet lager zijn dan het minimum.");
         }
 
-        var trimmed = title.Trim();
-        var games = await _games.GetAllAsync();
-        var duplicate = games.Any(g =>
-            g.Id != excludeId &&
-            string.Equals(g.Title, trimmed, StringComparison.OrdinalIgnoreCase));
+        if (participantCount > maxPlayers)
+        {
+            throw new ValidationFailedException(
+                nameof(CreateSessionDto.Participants),
+                $"Er zijn {participantCount} deelnemers, maar het maximum is {maxPlayers}.");
+        }
 
-        if (duplicate)
+        // Dezelfde ruimte mag niet twee keer op hetzelfde moment geboekt zijn.
+        var sessions = await _sessions.GetAllAsync();
+        var conflict = sessions.Any(s =>
+            s.Status == StatusTypes.ACTIVE &&
+            s.Date == date &&
+            s.Time == time &&
+            string.Equals(s.Location, location.Trim(), StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(s.Room, room.Trim(), StringComparison.OrdinalIgnoreCase));
+
+        if (conflict)
         {
             throw new ConflictException(
-                nameof(CreateGameDto.Title),
-                $"Er bestaat al een spel met de titel \"{trimmed}\".");
+                nameof(CreateSessionDto.Room),
+                $"Ruimte \"{room.Trim()}\" in {location.Trim()} is al geboekt op {date:dd-MM-yyyy} om {time:HH:mm}.");
         }
     }
 }
