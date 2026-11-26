@@ -11,6 +11,7 @@ export default function Navbar() {
                     <h2 className="nav-title">GameShelf</h2>
                     <p className="nav-p">Spelclub Eindhoven</p>
                 </header>
+                <div className="nav-divider"></div>
                 <ul className="nav-ul">
                     <li className="nav-li">
                         <i className="fa-solid fa-border-all"></i>
@@ -41,6 +42,7 @@ export default function Navbar() {
                         <NavLink className="nav-link" to="/profile"> Profiel</NavLink>
                     </li>
                 </ul>
+                <div className="nav-divider"></div>
                 <footer className="nav-footer">
                     <div className="nav-profile">
                         <i className="fa-solid fa-circle-user fa-xl nav-profile-icon"></i>
