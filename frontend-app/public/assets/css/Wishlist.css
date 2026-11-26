@@ -18,16 +18,6 @@
     box-shadow: 0 3px 8px rgba(23, 57, 27, 0.12);
 }
 
-.priority {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 1;
-    padding: 4px 8px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 700;
-}
 
 .wish-card-image {
     display: block;
@@ -40,20 +30,8 @@
     padding: 18px;
 }
 
-.high {
-    background: #f8d7da;
-    color: #8b2430;
-}
 
-.normal {
-    background: #fff0c4;
-    color: #785600;
-}
 
-.low {
-    background: #dcefe0;
-    color: #276332;
-}
 
 .wish-card footer {
     display: flex;

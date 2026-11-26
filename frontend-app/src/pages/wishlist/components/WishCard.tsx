@@ -27,6 +27,8 @@ function WishCard({
     imageUrl,
 }: WishCardProps) {
     const offerText = offers === 1 ? "aanbieding" : "aanbiedingen";
+    const badgeColor =
+        priority === "high" ? "danger" : priority === "normal" ? "warning" : "success";
 
     return (
         <Card hoverable={true} className="wish-card">
@@ -35,7 +37,7 @@ function WishCard({
                 alt={title}
                 height="180px"
                 badge={priorityText}
-                badgeClassName={`priority ${priority}`}
+                badgeColor={badgeColor}
             />
             <CardContent className="wish-card-details">
                 <CardTitle>{title}</CardTitle>
