@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { WishPriority, WishCondition, WishEdition, type Wish } from "../../../api/wishes";
 import Card, {
     CardImage,
     CardContent,
@@ -7,44 +8,48 @@ import Card, {
     CardFooter,
 } from "../../../components/features/card";
 
-type WishCardProps = {
-    title: string;
-    priority: string;
-    priorityText: string;
-    condition: string;
-    edition: string;
-    offers: number;
-    imageUrl: string;
+type WishCardProps = Pick<Wish, "title" | "priority" | "condition" | "edition" | "imageUrl">;
+
+const priorityLabels = {
+    [WishPriority.High]: "Hoge prioriteit",
+    [WishPriority.Normal]: "Middelbare prioriteit",
+    [WishPriority.Low]: "Lage prioriteit",
+};
+const conditionLabels = {
+    [WishCondition.New]: "Nieuw",
+    [WishCondition.LikeNew]: "Zo goed als nieuw",
+    [WishCondition.Poor]: "In slechte staat",
+    [WishCondition.Any]: "Maakt niet uit",
+};
+const editionLabels = {
+    [WishEdition.Dutch]: "Nederlands",
+    [WishEdition.English]: "Engels",
+    [WishEdition.Any]: "Maakt niet uit",
 };
 
 function WishCard({
     title,
     priority,
-    priorityText,
     condition,
     edition,
-    offers,
     imageUrl,
 }: WishCardProps) {
-    const offerText = offers === 1 ? "aanbieding" : "aanbiedingen";
-
     return (
         <Card hoverable={true} className="wish-card">
             <CardImage
                 src={imageUrl}
                 alt={title}
                 height="180px"
-                badge={priorityText}
-                badgeClassName={`priority ${priority}`}
+                badge={priorityLabels[priority]}
+                badgeClassName={`priority ${WishPriority[priority].toLowerCase()}`}
             />
             <CardContent className="wish-card-details">
                 <CardTitle>{title}</CardTitle>
                 <CardDescription className="wish-note">Een spel op mijn verlanglijst.</CardDescription>
-                <p className="New">Staat: {condition}</p>
-                <span className="Edition">Editie: {edition}</span>
+                <p className="New">Staat: {conditionLabels[condition]}</p>
+                <span className="Edition">Editie: {editionLabels[edition]}</span>
             </CardContent>
             <CardFooter>
-                <span>{offers} {offerText}</span>
                 <Link to="/trading">Bekijk aanbiedingen</Link>
             </CardFooter>
         </Card>

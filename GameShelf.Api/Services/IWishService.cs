@@ -1,0 +1,11 @@
+using GameShelf.Api.Dtos;
+
+namespace GameShelf.Api.Services;
+
+public interface IWishService
+{
+    Task<List<WishDto>> GetAllAsync();
+    Task<List<WishDto>> GetWishesByUserIdAsync(int userId);
+    Task<WishDto?> GetByIdAsync(int id);
+    Task<WishDto> CreateAsync(CreateWishDto dto);
+}
