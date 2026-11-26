@@ -65,17 +65,17 @@ public static class SeedData
             {
                 UserId = user.Id,
                 GameId = catan.Id,
-                Priority = "high",
-                Condition = "Nieuw",
-                Edition = "Nederlands"
+                Priority = WishPriority.High,
+                Condition = WishCondition.New,
+                Edition = WishEdition.Dutch
             },
             new Wish
             {
                 UserId = user.Id,
                 GameId = wingspan.Id,
-                Priority = "low",
-                Condition = "Zo goed als nieuw",
-                Edition = "Engels"
+                Priority = WishPriority.Low,
+                Condition = WishCondition.LikeNew,
+                Edition = WishEdition.English
             }
         );
         await context.SaveChangesAsync();

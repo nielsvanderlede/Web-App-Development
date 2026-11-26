@@ -18,20 +18,27 @@ public class WishService : IWishService
         _users = users;
     }
 
-    public async Task<List<WishDto>> GetAllAsync(int userId)
+    public async Task<List<WishDto>> GetAllAsync()
     {
-        //kopelt wensen  via GameId aan spellemen en filtert op userId
         var wishes = await _wishes.GetAllAsync();
         var games = await _games.GetAllAsync();
-        return wishes.Where(w => w.UserId == userId)
-            .Select(w => ToDto(w, games.First(g => g.Id == w.GameId)))
+        return wishes.Join(games, wish => wish.GameId, game => game.Id, ToDto)
             .ToList();
     }
 
-    public async Task<WishDto?> GetByIdAsync(int id, int userId)
+    public async Task<List<WishDto>> GetWishesByUserIdAsync(int userId)
+    {
+        var wishes = await _wishes.GetAllAsync();
+        var games = await _games.GetAllAsync();
+        return wishes.Where(wish => wish.UserId == userId)
+            .Join(games, wish => wish.GameId, game => game.Id, ToDto)
+            .ToList();
+    }
+
+    public async Task<WishDto?> GetByIdAsync(int id)
     {
         var wish = await _wishes.GetByIdAsync(id);
-        if (wish is null || wish.UserId != userId) return null;
+        if (wish is null) return null;
         var game = await _games.GetByIdAsync(wish.GameId);
         return game is null ? null : ToDto(wish, game);
     }
@@ -45,19 +52,13 @@ public class WishService : IWishService
         if (game is null)
             throw new ValidationFailedException(nameof(dto.GameId), "Spel bestaat niet.");
 
-        if (dto.Priority is not ("high" or "normal" or "low"))
-            throw new ValidationFailedException(nameof(dto.Priority), "Kies een geldige prioriteit.");
-
-        if (string.IsNullOrWhiteSpace(dto.Condition) || string.IsNullOrWhiteSpace(dto.Edition))
-            throw new ValidationFailedException(nameof(dto.Condition), "Staat en editie zijn verplicht.");
-
         var wish = new Wish
         {
             UserId = dto.UserId,
             GameId = dto.GameId,
-            Priority = dto.Priority,
-            Condition = dto.Condition,
-            Edition = dto.Edition
+            Priority = dto.Priority!.Value,
+            Condition = dto.Condition!.Value,
+            Edition = dto.Edition!.Value
         };
         _wishes.Add(wish);
         await _wishes.SaveChangesAsync();
@@ -73,7 +74,6 @@ public class WishService : IWishService
         ImageUrl = game.ImageUrl,
         Priority = wish.Priority,
         Condition = wish.Condition,
-        Edition = wish.Edition,
-        Offers = wish.Offers
+        Edition = wish.Edition
     };
 }

@@ -165,23 +165,17 @@ namespace GameShelf.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Condition")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("Condition")
+                        .HasColumnType("INTEGER");
 
-                    b.Property<string>("Edition")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("Edition")
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("GameId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Offers")
+                    b.Property<int>("Priority")
                         .HasColumnType("INTEGER");
-
-                    b.Property<string>("Priority")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
 
                     b.Property<int>("UserId")
                         .HasColumnType("INTEGER");
