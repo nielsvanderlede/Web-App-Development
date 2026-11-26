@@ -4,16 +4,18 @@ import { Link, useNavigate } from "react-router-dom";
 import "../../public/assets/css/login-register.css";
 import { Input } from "../components/Input/Input";
 import * as usersApi from "../api/users";
+import { useAuth } from "../auth/AuthContext";
+import type { User } from "../types/User";
 
 export default function Register() {
     const navigate = useNavigate();
-
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
+    const { login } = useAuth();
 
     async function handleSubmit(e: FormEvent) {
         e.preventDefault();
@@ -27,7 +29,15 @@ export default function Register() {
         try {
             setSubmitting(true);
             await usersApi.create({ name, email, password });
-            navigate("/dashboard");
+
+            const result: User | null = await login({ email, password });
+
+            if (result && result.id) {
+                navigate("/dashboard");
+            } else {
+                // login mislukt
+                setError("Inloggen is mislukt.");
+            }
         } catch (err) {
             setError(err instanceof Error ? err.message : "Registreren is mislukt.");
         } finally {
