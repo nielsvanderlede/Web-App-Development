@@ -35,6 +35,13 @@ public static class SeedData
             AddGames(context);
         }
 
+        //eerst nieuwe games opslaan, voor de id
+        await context.SaveChangesAsync();
+        if (!await context.Wishes.AnyAsync())
+        {
+            await AddWishesAsync(context);
+        }
+
         if (await context.Shelves.AnyAsync())
         {
             return;
@@ -42,6 +49,35 @@ public static class SeedData
 
         AddShelves(context);
 
+        await context.SaveChangesAsync();
+    }
+
+    public static async Task AddWishesAsync(AppDbContext context)
+    {
+        // Gebruik bestaande gebruiker en spellen
+        var user = await context.Users.FirstOrDefaultAsync(u => u.Email == "gebruiker@gmail.com");
+        var catan = await context.Games.FirstOrDefaultAsync(g => g.Title == "Catan");
+        var wingspan = await context.Games.FirstOrDefaultAsync(g => g.Title == "Wingspan");
+        if (user is null || catan is null || wingspan is null) return;
+
+        context.Wishes.AddRange(
+            new Wish
+            {
+                UserId = user.Id,
+                GameId = catan.Id,
+                Priority = "high",
+                Condition = "Nieuw",
+                Edition = "Nederlands"
+            },
+            new Wish
+            {
+                UserId = user.Id,
+                GameId = wingspan.Id,
+                Priority = "low",
+                Condition = "Zo goed als nieuw",
+                Edition = "Engels"
+            }
+        );
         await context.SaveChangesAsync();
     }
 

@@ -10,4 +10,5 @@ public class AppDbContext : DbContext
     public DbSet<Game> Games => Set<Game>();
     public DbSet<Shelf> Shelves => Set<Shelf>();
     public DbSet<Session> Sessions => Set<Session>();
+    public DbSet<Wish> Wishes => Set<Wish>();
 }

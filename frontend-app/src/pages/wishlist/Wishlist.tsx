@@ -8,52 +8,18 @@ import { type Game } from "../../types/Game";
 import { AddingForms } from "../../components/AddingForms/AddingForms";
 import styles from "../../components/AddGameForm.module.css";
 import * as gamesApi from "../../api/games.tsx";
-
-type Wish = {
-    id: number;
-    title: string;
-    priority: string;
-    priorityText: string;
-    condition: string;
-    edition: string;
-    offers: number;
-    imageUrl: string;
-};
+import * as wishesApi from "../../api/wishes";
+import { useAuth } from "../../auth/AuthContext";
 
 function WishlistPage() {
     const [addGameIsOpen, setAddGameIsOpen] = useState(false);
+    const [saveError, setSaveError] = useState<string | null>(null);
+    const { user } = useAuth();
 
-    // The catalogue games, and the wishes added with the form.
     const { data: games } = useFetch<Game[]>(
         gamesApi.getAll, []);
-    const [addedWishes, setAddedWishes] = useState<Wish[]>([]);
-
-    // Two example wishes built from the catalogue, until wishes come from the backend.
-    const exampleWishes: Wish[] = games
-        ? [
-            {
-                id: 1,
-                title: games[0].title,
-                priority: "high",
-                priorityText: "Hoge prioriteit",
-                condition: "Nieuw",
-                edition: "Nederlands",
-                offers: 2,
-                imageUrl: games[0].imageUrl,
-            },
-            {
-                id: 3,
-                title: games[2].title,
-                priority: "low",
-                priorityText: "Lage prioriteit",
-                condition: "Zo goed als nieuw",
-                edition: "Engels",
-                offers: 2,
-                imageUrl: games[2].imageUrl,
-            },
-        ]
-        : [];
-    const wishes = [...exampleWishes, ...addedWishes];
+    const { data: wishes, loading, error, setData: setWishes } =
+        useFetch(() => wishesApi.getAll(user!.id), [user?.id]);
 
     const wishlistFields: AddGameFormField[] = [
         {
@@ -97,33 +63,20 @@ function WishlistPage() {
         },
     ];
 
-    function addWish(values: AddGameFormValues) {
+    async function addWish(values: AddGameFormValues) {
         const { gameId, priority, condition, edition } = values;
-        // The form sends an id, so find the full game here.
-        const game = (games ?? []).find((item) => item.id === gameId);
-        if (!game) {
-            return;
+        if (!user) return;
+        setSaveError(null);
+        try {
+            const created = await wishesApi.create({
+                userId: user.id, gameId: Number(gameId), priority, condition, edition,
+            });
+            // Toon de wens pas nadat de API hem in de database heeft opgeslagen.
+            setWishes((current) => [...(current ?? []), created]);
+            setAddGameIsOpen(false);
+        } catch (err) {
+            setSaveError(err instanceof Error ? err.message : "Wens opslaan mislukt.");
         }
-
-        const priorityText =
-            priority === "high"
-                ? "Hoge prioriteit"
-                : priority === "normal"
-                    ? "Middelbare prioriteit"
-                    : "Lage prioriteit";
-
-        const newWish: Wish = {
-            id: Date.now(),
-            title: game.title,
-            priority,
-            priorityText,
-            condition,
-            edition,
-            offers: 0,
-            imageUrl: game.imageUrl,
-        };
-
-        setAddedWishes([...addedWishes, newWish]);
     }
 
     return (
@@ -145,12 +98,17 @@ function WishlistPage() {
             </AddingForms>
 
             <h2>Mijn wensen</h2>
-            <p className="wishlist-count">{wishes.length} open wensen</p>
+            {loading && <p>Wensen laden...</p>}
+            {error && <p>{error}</p>}
+            {saveError && <p>{saveError}</p>}
+            <p className="wishlist-count">{wishes?.length ?? 0} open wensen</p>
 
             <div className="wish-grid">
                 {/* rendering of wishcards */}
-                {wishes.map((wish) => (
-                    <WishCard key={wish.id} {...wish} />
+                {(wishes ?? []).map((wish) => (
+                    <WishCard key={wish.id} {...wish}
+                        priorityText={wish.priority === "high" ? "Hoge prioriteit" :
+                            wish.priority === "normal" ? "Middelbare prioriteit" : "Lage prioriteit"} />
                 ))}
             </div>
         </section>

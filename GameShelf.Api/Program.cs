@@ -19,6 +19,7 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<IGameService, GameService>();
 builder.Services.AddScoped<IShelfService, ShelfService>();
 builder.Services.AddScoped<ISessionService, SessionService>();
+builder.Services.AddScoped<IWishService, WishService>();
 builder.Services.AddControllers(options =>
     options.Filters.Add<GameShelf.Api.Filters.ApiExceptionFilter>());
 
