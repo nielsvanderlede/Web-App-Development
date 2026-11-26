@@ -22,7 +22,7 @@ const sessionFields: AddGameFormField[] = [
     { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
     { name: "minPlayers", label: "Min. spelers", inputType: "number", min: 1, placeholder: "min aantal spelers" },
     { name: "maxPlayers", label: "Max. spelers", inputType: "number", min: 1, placeholder: "Max aantal spelers" },
-];
+    { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
 
 function Sessions() {
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
@@ -41,12 +41,12 @@ function Sessions() {
         const session: CreateSessionData = {
             title: values.title,
             imageUrl: values.imageUrl,
-            organisator: user.name,
+            organisator: `${user.name} (${user.email})`,
             date: values.date,
             time: values.time,
             location: values.location,
             room: values.room,
-            participants: [],
+            participants: [`${user.name} (${user.email})`],
             minPlayers: values.minPlayers,
             maxPlayers: values.maxPlayers,
             status: "ACTIVE"
