@@ -8,10 +8,7 @@ import styles from "../../components/AddGameForm.module.css";
 import { useState } from "react";
 import * as sessionsApi from "../../api/sessions";
 import type { CreateSessionData } from "../../api/sessions";
-import type { User } from "../../types/User";
-
-const userRaw = localStorage.getItem("user");
-const user = userRaw ? (JSON.parse(userRaw) as User) : null;
+import { useAuth } from "../../auth/useAuth";
 
 const sessionFields: AddGameFormField[] = [
     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
@@ -24,6 +21,7 @@ const sessionFields: AddGameFormField[] = [
     { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
 
 function SessionsPage() {
+    const { user } = useAuth();
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
     const {
         data: sessions,
@@ -36,7 +34,10 @@ function SessionsPage() {
     const [saveError, setSaveError] = useState<string | null>(null);
 
     async function addSession(values: AddGameFormValues) {
-        if (!user) throw new Error("Gebruiker niet ingelogd");
+        if (!user) {
+            setSaveError("Je moet ingelogd zijn om een sessie te maken.");
+            return;
+        }
         const session: CreateSessionData = {
             title: values.title,
             imageUrl: values.imageUrl,
