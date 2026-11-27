@@ -11,6 +11,7 @@ export type AddGameFormField = {
     inputType?: "text" | "date" | "time" | "number";
     placeholder?: string;
     min?: number;
+    required?: boolean;
 };
 
 type AddGameFormProps = {
@@ -39,7 +40,7 @@ function AddGameForm({
     function handleSubmit(event: ChangeEvent) {
         event.preventDefault();
 
-        if (fields.some((field) => values[field.name] === "")) {
+        if (fields.some((field) => (field.required ?? true) && values[field.name] === "")) {
             return;
         }
 
@@ -73,7 +74,7 @@ function AddGameForm({
                                     value={values[field.name]}
                                     placeholder={field.placeholder}
                                     min={field.min}
-                                    required
+                                    required={field.required ?? true}
                                     onChange={(event) =>
                                         setValues({ ...values, [field.name]: event.target.value })
                                     }

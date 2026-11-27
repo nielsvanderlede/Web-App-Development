@@ -33,7 +33,7 @@ export default function SessionDetailPage() {
                         <SessionParticipants session={session} />
                     </div>
                     <div className={styles["session-col-2"]}>
-                        <SessionRegister />
+                        <SessionRegister session={session}/>
                     </div>
                 </div>
             )}

@@ -25,4 +25,11 @@ public class SessionsController : ControllerBase
         var session = await _sessions.GetByIdAsync(id);
         return session is null ? NotFound() : Ok(session);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<SessionDto>> Create(CreateSessionDto dto)
+    {
+        var created = await _sessions.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
 }

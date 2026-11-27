@@ -4,6 +4,7 @@ using GameShelf.Api.Services;
 using GameShelf.Api.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,7 +22,11 @@ builder.Services.AddScoped<IShelfService, ShelfService>();
 builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddScoped<IWishService, WishService>();
 builder.Services.AddControllers(options =>
-    options.Filters.Add<GameShelf.Api.Filters.ApiExceptionFilter>());
+    options.Filters.Add<GameShelf.Api.Filters.ApiExceptionFilter>())
+    .AddJsonOptions(o =>
+    {
+        o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
 
 // Allow the Vite dev server (frontend-app) to call this API from the browser.
 const string FrontendCorsPolicy = "Frontend";

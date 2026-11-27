@@ -18,6 +18,20 @@ type SessionResponse = {
     status: SessionStatus;
 };
 
+export type CreateSessionData = {
+    title: string;
+    date: string;
+    time: string;
+    location: string;
+    room: string;
+    participants: string[];
+    imageUrl: string;
+    minPlayers: string;
+    maxPlayers: string;
+    organisator: string;
+    status: SessionStatus;
+};
+
 // The one place where the server's shape is translated into ours.
 function toSession(raw: SessionResponse): Session {
     return {
@@ -51,6 +65,21 @@ export async function getAll(search?: string): Promise<Session[]> {
 
 export async function getById(id: number): Promise<Session> {
     const response = await fetch(`${baseUrl}/api/sessions/${id}`);
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+    const raw: SessionResponse = await response.json();
+    return toSession(raw);
+}
+
+export async function create(session: CreateSessionData): Promise<Session> {
+    const response = await fetch(`${baseUrl}/api/sessions`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(session),
+    });
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
