@@ -5,7 +5,7 @@ export interface TabsContextValue<T extends string = string> {
     onTabChange?: (value: T) => void;
 }
 
-export const TabsContext = createContext<TabsContextValue<any> | null>(null);
+export const TabsContext = createContext<TabsContextValue | null>(null);
 
 export function useTabsContext<T extends string = string>() {
     return useContext(TabsContext) as TabsContextValue<T> | null;

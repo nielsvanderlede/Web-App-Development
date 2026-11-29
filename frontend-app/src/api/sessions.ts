@@ -1,11 +1,9 @@
-import type { Session } from "../types/Session";
+import type { Session, SessionStatus } from "../types/Session";
 import { baseUrl, errorFromResponse } from "./http";
-
-export type SessionStatus = "ACTIVE" | "INACTIVE" | "ARCHIVED";
 
 // A session the way the server sends it.
 // DateOnly and TimeOnly are serialized as strings by System.Text.Json.
-export type SessionResponse = {
+type SessionResponse = {
     id: string;
     title: string;
     date: string;
@@ -35,7 +33,7 @@ export type CreateSessionData = {
 };
 
 // The one place where the server's shape is translated into ours.
-export function toSession(raw: SessionResponse): Session {
+function toSession(raw: SessionResponse): Session {
     return {
         id: raw.id,
         title: raw.title,
