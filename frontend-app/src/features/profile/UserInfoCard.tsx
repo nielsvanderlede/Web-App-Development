@@ -19,22 +19,27 @@ export default function UserInfoCard({ user }: UserInfoCardProps) {
             label: "Naam",
             inputType: "text",
             value: user.name,
+            required: false
         },
         {
             name: "email",
             label: "Email",
             inputType: "text",
             value: user.email,
+            required: false
         },
         {
             name: "password",
             label: "Wachtwoord",
-            inputType: "password"
+            inputType: "password",
+            required: false
+
         },
         {
             name: "repeat_password",
             label: "Herhaal wachtwoord",
-            inputType: "password"
+            inputType: "password",
+            required: false
         },
     ];
 
@@ -43,6 +48,7 @@ export default function UserInfoCard({ user }: UserInfoCardProps) {
             <div className={styles.profileCard}>
                 <AddingForms heading="Persoonsgegevens">
                     <UpdateUserForm fields={userFields} onUpdate={() => undefined} />
+
                 </AddingForms>
             </div>
         </Card>

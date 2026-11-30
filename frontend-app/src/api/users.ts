@@ -80,7 +80,7 @@ export async function create(data: CreateUserData): Promise<User> {
     return toUser(raw);
 }
 
-export async function update(id: number, data: UpdateUserData): Promise<User> {
+export async function update(id: number, data: UpdateUserData): Promise<void> {
     const response = await fetch(`${baseUrl}/api/users/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -89,8 +89,6 @@ export async function update(id: number, data: UpdateUserData): Promise<User> {
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
-    const raw: UserResponse = await response.json();
-    return toUser(raw);
 }
 
 export async function remove(id: number): Promise<void> {
