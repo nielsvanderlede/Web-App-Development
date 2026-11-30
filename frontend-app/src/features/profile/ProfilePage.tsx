@@ -1,10 +1,11 @@
 import { useParams } from "react-router-dom";
-import { Link } from "react-router-dom";
 // import styles from "";
 import { useFetch } from "../../hooks/useFetch";
 import * as usersApi from "../../api/users";
 import ProfileCard from "./ProfileCard";
+import UserInfoCard from "./UserInfoCard";
 import type { User } from "../../types/User";
+import styles from "./profilePage.module.css";
 
 export default function ProfilePage() {
     const { id } = useParams();
@@ -23,7 +24,10 @@ export default function ProfilePage() {
 
             {user && (
                 //Display the profile
-                <ProfileCard user={user}/>
+                <div className={styles.profileCards}>
+                    <ProfileCard user={user}/>
+                    <UserInfoCard user={user}/>
+                </div>
             )}
         </>
     );

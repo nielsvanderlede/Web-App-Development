@@ -1,4 +1,4 @@
-.profileCard{
+.profileCards{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
@@ -13,6 +13,10 @@
 .roundContainer {
     border-radius: 50%;
     overflow: hidden;
-    width: 250px;
+    width: 150px;
     margin: 0 auto;
+}
+
+.profileContent {
+
 }

@@ -47,7 +47,7 @@ const collectionFields: AddGameFormField[] = [
 export default function CollectionPage() {
     const [addGameIsOpen, setAddGameIsOpen] = useState<boolean>(false);
     const [addShelfIsOpen, setAddShelfIsOpen] = useState<boolean>(false);
-    
+
     function handleRedirect(id: number) {
         navigate(`/shelf/${id}`)
     }
