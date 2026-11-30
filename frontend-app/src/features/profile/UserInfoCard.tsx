@@ -26,16 +26,25 @@ export default function UserInfoCard({ user }: UserInfoCardProps) {
             inputType: "text",
             value: user.email,
         },
+        {
+            name: "password",
+            label: "Wachtwoord",
+            inputType: "password"
+        },
+        {
+            name: "repeat_password",
+            label: "Herhaal wachtwoord",
+            inputType: "password"
+        },
     ];
 
     return (
         <Card hoverable={true} className="profile-container">
+            <div className={styles.profileCard}>
                 <AddingForms heading="Persoonsgegevens">
                     <UpdateUserForm fields={userFields} onUpdate={() => undefined} />
-
-
                 </AddingForms>
-
+            </div>
         </Card>
     );
 }

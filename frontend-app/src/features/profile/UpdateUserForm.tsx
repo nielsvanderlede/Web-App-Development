@@ -10,7 +10,7 @@ export type UpdateUserFormField = {
     label: string;
     value?: string;
     options?: { value: string; label: string }[];
-    inputType?: "text" | "date" | "time" | "number";
+    inputType?: "text" | "date" | "time" | "number" | "password";
     placeholder?: string;
     min?: number;
     required?: boolean;
