@@ -1,7 +1,5 @@
 using GameShelf.Api.Models;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Identity;
 
 namespace GameShelf.Api.Data;
 
@@ -12,7 +10,6 @@ public static class SeedData
     {
         using var scope = app.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
 
         if (!await context.Users.AnyAsync())
         {
@@ -20,8 +17,8 @@ public static class SeedData
             {
                 Name = "gebruiker",
                 Email = "gebruiker@gmail.com",
+                Password = BCrypt.Net.BCrypt.HashPassword("wachtwoord")
             };
-            user.Password = hasher.HashPassword(user, "wachtwoord");
 
             context.Users.Add(user);
             await context.SaveChangesAsync();

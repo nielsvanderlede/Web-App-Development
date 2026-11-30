@@ -20,7 +20,7 @@ function WishlistPage() {
     const { data: games } = useFetch<Game[]>(
         gamesApi.getAll, []);
     const { data: wishes, loading, error, setData: setWishes } =
-        useFetch(() => wishesApi.getWishesByUserId(user!.id), [user?.id]);
+        useFetch(wishesApi.getMine, [user?.id]);
 
     const wishlistFields: AddGameFormField[] = [
         {
@@ -66,11 +66,9 @@ function WishlistPage() {
 
     async function addWish(values: AddGameFormValues) {
         const { gameId, priority, condition, edition } = values;
-        if (!user) return;
         setSaveError(null);
         try {
             const created = await wishesApi.create({
-                userId: user.id,
                 gameId: Number(gameId),
                 priority: Number(priority) as WishPriority,
                 condition: Number(condition) as WishCondition,

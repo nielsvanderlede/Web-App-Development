@@ -55,3 +55,11 @@ public record LoginDto
     [Required(ErrorMessage = "Wachtwoord is verplicht.")]
     public string Password { get; set; } = string.Empty;
 }
+
+// Antwoord op een geslaagde login: het token dat de frontend bij elk verzoek meestuurt,
+// plus de gegevens die de frontend toont (naam, id). Nooit het wachtwoord(-hash).
+public record LoginResponseDto
+{
+    public string Token { get; init; } = string.Empty;
+    public UserDto User { get; init; } = new();
+}

@@ -6,6 +6,59 @@ if (!baseUrl) {
   );
 }
 
+// --- Login token -----------------------------------------------------------
+// The JWT from POST /api/users/login. It proves to the API who we are.
+const TOKEN_KEY = "token";
+
+export function getToken(): string | null {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setToken(token: string): void {
+  localStorage.setItem(TOKEN_KEY, token);
+}
+
+export function clearToken(): void {
+  localStorage.removeItem(TOKEN_KEY);
+}
+
+// The moment (ms since epoch) the token expires, read from its "exp" claim.
+// Only used to log out on time in the UI; the server does the real check.
+export function getTokenExpiry(token: string): number | null {
+  try {
+    const payload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const { exp } = JSON.parse(atob(payload)) as { exp?: number };
+    return typeof exp === "number" ? exp * 1000 : null;
+  } catch {
+    return null; // not a readable JWT
+  }
+}
+
+// Called when the API answers 401 to a request that did carry a token:
+// the token is expired or invalid. AuthProvider registers a handler that logs out.
+let unauthorizedHandler: (() => void) | null = null;
+
+export function setUnauthorizedHandler(handler: (() => void) | null): void {
+  unauthorizedHandler = handler;
+}
+
+// The one place where every API call goes through. It sends the token along,
+// so no api/*.ts file has to deal with authentication itself.
+export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  const token = getToken();
+  const headers = new Headers(init.headers);
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+
+  const response = await fetch(`${baseUrl}${path}`, { ...init, headers });
+
+  if (response.status === 401 && token) {
+    unauthorizedHandler?.();
+  }
+  return response;
+}
+
 // An error from the API. fieldErrors maps a form field (camelCase, e.g. "title")
 // to its first message, so a form can show it next to the right input.
 export class ApiError extends Error {
