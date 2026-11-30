@@ -7,7 +7,7 @@ public record ShelfDto
     public int Id { get; init; }
     public string Title { get; init; } = string.Empty;
     public string ImageUrl { get; init; } = string.Empty;
-    public User User { get; init; } = null!;
+    public int UserId { get; init; }
 }
 
 public record CreateShelfDto

@@ -25,17 +25,19 @@ public class ShelfService : IShelfService
         var shelf = await _shelves.GetByIdAsync(id);
         return shelf is null ? null : ToDto(shelf);
     }
-        public async Task<List<ShelfDto?>> GetShelvesByUserIdAsync(int userId)
+    public async Task<List<ShelfDto>> GetShelvesByUserIdAsync(int userId)
     {
         var shelves = await _shelves.GetAllAsync();
-        return [.. shelves.Select(ToDto).Where(shelf => shelf.User.Id == userId)];
+        return shelves.Select(ToDto).Where(shelf => shelf.UserId == userId)
+            .ToList();
     }
-        public async Task<ShelfDto> CreateAsync(CreateShelfDto dto)
+    public async Task<ShelfDto> CreateAsync(CreateShelfDto dto)
     {
         Shelf shelf = new Shelf
         {
             Title = dto.Title,
-            ImageUrl = dto.ImageUrl
+            ImageUrl = dto.ImageUrl,
+            UserId = dto.UserId,
         };
 
         _shelves.Add(shelf);
@@ -59,7 +61,8 @@ public class ShelfService : IShelfService
     {
         Id = shelf.Id,
         Title = shelf.Title,
-        ImageUrl = shelf.ImageUrl
+        ImageUrl = shelf.ImageUrl,
+        UserId = shelf.UserId
     };
 
     public async Task<bool> DeleteAsync(int id)
