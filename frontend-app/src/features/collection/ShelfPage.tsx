@@ -9,28 +9,13 @@ import AddGameForm, { type AddGameFormField } from "../../components/AddGameForm
 import { AddingForms } from "../../components/AddingForms/AddingForms";
 import * as gamesApi from "../../api/games";
 import * as shelvesApi from "../../api/shelves";
+import { Input } from "../../components/Input/Input";
 
-const collectionFields: AddGameFormField[] = [
-    {
-        name: "game",
-        label: "Spel",
-        options: [
-            { value: "", label: "Kies een spel uit de catalogus" },
-            { value: "testspel", label: "testspel" },
-            { value: "testspel2", label: "testspel2" },
-        ],
-    },
-    {
-        name: "condition",
-        label: "Staat",
-        options: [
-            { value: "", label: "Kies een staat" },
-            { value: "Nieuw", label: "Nieuw" },
-            { value: "Zo goed als nieuw", label: "Zo goed als nieuw" },
-            { value: "In slechte staat", label: "In slechte staat" },
-        ],
-    },
-];
+enum Condition {
+    NEW = "Nieuw",
+    GOOD_AS_NEW = "Zo goed als nieuw",
+    BAD = "Slecht"
+}
 
 export default function ShelfPage() {
     const { id } = useParams();
@@ -64,6 +49,27 @@ export default function ShelfPage() {
         return <p>{gamesError ?? "Spellen niet gevonden."}</p>;
     }
 
+    const gamesOptions: { value: number | undefined; label: string }[] = [{value: undefined, label: "Kies een spel"}];
+    games.forEach((game) => gamesOptions.push({ value: Number(game.id), label: game.title }));
+
+    const collectionFields: AddGameFormField[] = [
+        {
+            name: "game",
+            label: "Spel",
+            options: gamesOptions
+        },
+        {
+            name: "condition",
+            label: "Staat",
+            options: [
+                { value: undefined, label: "Kies een staat" },
+                { value: Condition.NEW, label: Condition.NEW },
+                { value: Condition.GOOD_AS_NEW, label: Condition.GOOD_AS_NEW },
+                { value: Condition.BAD, label: Condition.BAD },
+            ],
+        },
+    ];
+
     return (
         <>
             <AddingForms heading={shelf!.title}>
@@ -73,7 +79,9 @@ export default function ShelfPage() {
                     onClick={() => setAddGameIsOpen(!addGameIsOpen) }
                 >Voeg spel toe</button>
 
-                <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined} />
+                <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined}>
+                    <Input type="text" placeholder="Notitie" />
+                </AddGameForm>
             </AddingForms>
 
             <main className={catalogueStyles.gameCatalogueContainer}>

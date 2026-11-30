@@ -5,30 +5,28 @@ namespace GameShelf.Api.Models;
 
 public enum Condition
 {
-    NEW = "New",
-    GOOD_AS_NEW = "Good as new",
-    BAD = "Bad"
+    NEW,
+    GOOD_AS_NEW,
+    BAD
 }
 
 public enum Status
 {
-    NOT_PLAYED = "Not played",
-    IN_PROGRESS = "In progress",
-    PLAYED = "Played"
+    NOT_PLAYED,
+    IN_PROGRESS,
+    PLAYED
 }
 
-public class CollectionRecord
+public class CollectionRecord : IEntity
 {
     public int Id { get; set; }
 
     public int GameId { get; set; }
     [ForeignKey(nameof(GameId))]
-    [InverseProperty(nameof(Game.Id))]
-    public Game Game { get; set; }
 
     public int ShelfId { get; set; }
     [ForeignKey(nameof(ShelfId))]
-    [InverseProperty(nameof(Shelf.Id))]
+    [InverseProperty(nameof(Shelf.CollectionRecords))]
     public Shelf Shelf { get; set; }
 
     public Condition Condition { get; set; }

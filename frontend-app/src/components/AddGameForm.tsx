@@ -7,7 +7,7 @@ export type AddGameFormValues = Record<string, string>;
 export type AddGameFormField = {
     name: string;
     label: string;
-    options?: { value: string; label: string }[];
+    options?: { value: string | number | undefined; label: string }[];
     inputType?: "text" | "date" | "time" | "number";
     placeholder?: string;
     min?: number;
@@ -16,6 +16,7 @@ export type AddGameFormField = {
 
 type AddGameFormProps = {
     fields: AddGameFormField[];
+    children?: React.ReactNode,
     isOpen: boolean,
     onAdd: (values: AddGameFormValues) => void;
     buttonLabel?: string;
@@ -31,6 +32,7 @@ function getInitialValues(fields: AddGameFormField[]) {
 
 function AddGameForm({
     fields,
+    children,
     isOpen,
     onAdd,
     submitLabel = "Toevoegen",
@@ -82,6 +84,8 @@ function AddGameForm({
                             )}
                         </label>
                     ))}
+
+                    {children}
 
                     <button type="submit" className={styles.primaryButton}>
                         {submitLabel}

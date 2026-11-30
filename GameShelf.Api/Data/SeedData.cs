@@ -1,7 +1,6 @@
 using GameShelf.Api.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Identity;
 using System.Diagnostics;
 
 namespace GameShelf.Api.Data;
@@ -307,6 +306,7 @@ public static class SeedData
                 ImageUrl = String.Empty
             }
         );
+        context.SaveChangesAsync();
     }
 
     public static void AddCollectionRecords(AppDbContext context)

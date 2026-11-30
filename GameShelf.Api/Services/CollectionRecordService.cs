@@ -73,8 +73,7 @@ public class CollectionRecordService : ICollectionRecordService
     private static CollectionRecordDto ToDto(CollectionRecord collectionRecord) => new()
     {
         Id = collectionRecord.Id,
-        Game = collectionRecord.Game,
-        Shelf = collectionRecord.Shelf,
+        Shelf = ShelfService.ToDto(collectionRecord.Shelf),
         Condition = collectionRecord.Condition,
         Status = collectionRecord.Status,
         NumberOfPlays = collectionRecord.NumberOfPlays,

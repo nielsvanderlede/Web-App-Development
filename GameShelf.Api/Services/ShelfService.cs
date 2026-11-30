@@ -50,7 +50,7 @@ public class ShelfService : IShelfService
         return ToDto(shelf);
     }
 
-    private static ShelfDto ToDto(Shelf shelf) => new()
+    public static ShelfDto ToDto(Shelf shelf) => new()
     {
         Id = shelf.Id,
         Title = shelf.Title,
