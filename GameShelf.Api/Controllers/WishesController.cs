@@ -5,7 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace GameShelf.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/wishes")]
+[Route("api/wishlist")]
 public class WishesController : ControllerBase
 {
     private readonly IWishService _wishes;

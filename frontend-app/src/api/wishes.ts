@@ -10,13 +10,13 @@ export type CreateWish = {
 };
 
 export async function getWishesByUserId(userId: number): Promise<Wish[]> {
-    const response = await fetch(`${baseUrl}/api/wishes/user/${userId}`);
+    const response = await fetch(`${baseUrl}/api/wishlist/user/${userId}`);
     if (!response.ok) throw await errorFromResponse(response);
     return await response.json() as Wish[];
 }
 
 export async function create(wish: CreateWish): Promise<Wish> {
-    const response = await fetch(`${baseUrl}/api/wishes`, {
+    const response = await fetch(`${baseUrl}/api/wishlist`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(wish),
