@@ -5,6 +5,7 @@ import  * as usersApi from "../../api/users"
 import { useParams } from "react-router-dom";
 import { useFetch } from "../../hooks/useFetch";
 import type { UpdateUserData } from "../../api/users";
+import { useAuth } from "../../auth/useAuth";
 export type UpdateUserFormValues = Record<string, string>;
 type SaveStatus = { type: "success" | "error"; text: string } | null;
 
@@ -17,6 +18,7 @@ export type UpdateUserFormField = {
     placeholder?: string;
     min?: number;
     required?: boolean;
+    disabled?: boolean;
 };
 
 type UpdateUserFormProps = {
@@ -38,14 +40,23 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
     const [saveMessage, setSaveMessage] = useState<SaveStatus>(null);
     const [saving, setSaving] = useState(false);
     const { id } = useParams();
+    const { user: currentUser } = useAuth();
+
+    const paramId = Number(id);
+    const isOwnProfile =
+        currentUser !== null &&
+        currentUser !== undefined &&
+        !Number.isNaN(paramId) &&
+        currentUser.id === paramId;
+
     const {
         data: user,
         loading: loadingUser,
         error: userError,
-    } = useFetch(() => usersApi.getById(Number(id)), []);
+    } = useFetch(() => usersApi.getById(paramId), [paramId]);
 
     if (loadingUser) {
-        return <p>Gebruiker laden...</p>
+        return <p>Gebruiker laden...</p>;
     }
 
     if (userError || !user) {
@@ -89,7 +100,9 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
         }
     }
 
-
+    const visibleFields = isOwnProfile
+    ? fields
+    : fields.filter((field) => field.inputType !== "password");
 
     return (
         <>
@@ -102,7 +115,7 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
                 </p>
             )}
             <form className={formStyles.form} onSubmit={handleSubmit}>
-                {fields.map((field) => (
+                {visibleFields.map((field) => (
                     <label key={field.name}>
                         {field.label}
                         <input
@@ -110,18 +123,23 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
                             value={values[field.name] ?? ""}
                             placeholder={field.placeholder}
                             min={field.min}
-                            required={field.required ?? true}
+                            required={isOwnProfile && (field.required ?? true)}
                             onChange={(event) =>
                                 setValues({ ...values, [field.name]: event.target.value })
                             }
+                            disabled={!isOwnProfile || (field.disabled ?? false)}
                         />
                     </label>
                 ))}
 
-                <button type="submit" className={formStyles.primaryButton} disabled={saving}>
-                    {saving ? "Opslaan..." : submitLabel}
-                </button>
+                {isOwnProfile && (
+                    <button type="submit" className={formStyles.primaryButton} disabled={saving}>
+                        {saving ? "Opslaan..." : submitLabel}
+                    </button>
+                )}
             </form>
         </>
     );
+
+
 }
