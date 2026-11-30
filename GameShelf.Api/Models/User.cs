@@ -12,4 +12,8 @@ public class User : IEntity
 
     [InverseProperty(nameof(Wish.User))]
     public List<Wish> Wishes = [];
+
+    [InverseProperty(nameof(Shelf.User))]
+    public List<Shelf> Shelves = [];
+
 }

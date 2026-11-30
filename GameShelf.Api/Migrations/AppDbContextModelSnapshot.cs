@@ -61,7 +61,7 @@ namespace GameShelf.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Games", (string)null);
+                    b.ToTable("Games");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Session", b =>
@@ -111,7 +111,7 @@ namespace GameShelf.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Sessions", (string)null);
+                    b.ToTable("Sessions");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Shelf", b =>
@@ -128,9 +128,14 @@ namespace GameShelf.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
-                    b.ToTable("Shelves", (string)null);
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Shelves");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.User", b =>
@@ -156,7 +161,7 @@ namespace GameShelf.Api.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Wish", b =>
@@ -186,7 +191,18 @@ namespace GameShelf.Api.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Wishes", (string)null);
+                    b.ToTable("Wishes");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.Shelf", b =>
+                {
+                    b.HasOne("GameShelf.Api.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Wish", b =>
