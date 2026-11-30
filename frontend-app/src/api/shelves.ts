@@ -46,6 +46,12 @@ export async function getById(id: number): Promise<Shelf> {
     return toShelf(raw);
 }
 
+export async function getShelvesByUserId(userId: number): Promise<Shelf[]> {
+    const response = await fetch(`${baseUrl}/api/shelves/user/${userId}`);
+    if (!response.ok) throw await errorFromResponse(response);
+    return await response.json() as Shelf[];
+}
+
 export async function create(data: ShelfData): Promise<Shelf> {
     const response = await fetch(`${baseUrl}/api/shelves`, {
         method: "POST",

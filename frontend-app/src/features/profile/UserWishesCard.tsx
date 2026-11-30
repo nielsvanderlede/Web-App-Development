@@ -1,17 +1,15 @@
 // ProfielCard.tsx
-import { Link, useParams } from "react-router-dom";
-import placeholder from "../../assets/images/placeholder.png";
-import Card, { CardContent, CardHeader, CardImage } from "../../components/card";
+import { useParams } from "react-router-dom";
+import Card, { CardContent, CardHeader } from "../../components/card";
 import type { User } from "../../types/User";
 import styles from "./profilePage.module.css";
-// import type { Wish, WishCondition, WishEdition, WishPriority } from "../../types/Wish";
 import * as wishesApi from "../../api/wishes";
 import { useFetch } from "../../hooks/useFetch";
 import type { Wish } from "../../types/Wish";
+
 interface UserWishesCardProps {
     user: User;
 }
-
 
 export default function UserWishesCard({ user }: UserWishesCardProps) {
     const { id } = useParams();

@@ -40,6 +40,10 @@ public class ShelvesController : ControllerBase
         return updated is null ? NotFound() : Ok(updated);
     }
 
+    [HttpGet("user/{userId:int}")]
+    public async Task<ActionResult<List<WishDto>>> GetShelvesByUserId(int userId)
+        => Ok(await _shelves.GetShelvesByUserIdAsync(userId));
+
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

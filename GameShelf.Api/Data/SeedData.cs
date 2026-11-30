@@ -275,32 +275,38 @@ public static class SeedData
             new Shelf
             {
                 Title = "Plank 1",
-                ImageUrl = String.Empty
+                ImageUrl = String.Empty,
+                UserId = 1
             },
             new Shelf
             {
                 Title = "Plank 2",
-                ImageUrl = String.Empty
+                ImageUrl = String.Empty,
+                UserId = 1
             },
             new Shelf
             {
                 Title = "Plank 3",
-                ImageUrl = String.Empty
+                ImageUrl = String.Empty,
+                UserId = 1
             },
             new Shelf
             {
                 Title = "Plank 4",
-                ImageUrl = String.Empty
+                ImageUrl = String.Empty,
+                UserId = 1
             },
             new Shelf
             {
                 Title = "Plank 5",
-                ImageUrl = String.Empty
+                ImageUrl = String.Empty,
+                UserId = 1
             },
             new Shelf
             {
                 Title = "Plank 6",
-                ImageUrl = String.Empty
+                ImageUrl = String.Empty,
+                UserId = 1
             }
         );
     }

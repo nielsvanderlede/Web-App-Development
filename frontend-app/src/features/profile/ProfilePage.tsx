@@ -7,6 +7,7 @@ import UserInfoCard from "./UserInfoCard";
 import type { User } from "../../types/User";
 import styles from "./profilePage.module.css";
 import UserWishesCard from "./UserWishesCard";
+import UserShelvesCard from "./UserShelfsCard";
 
 export default function ProfilePage() {
     const { id } = useParams();
@@ -29,6 +30,7 @@ export default function ProfilePage() {
                     <ProfileCard user={user}/>
                     <UserInfoCard user={user}/>
                     <UserWishesCard user={user}/>
+                    <UserShelvesCard user={user}/>
                 </div>
             )}
         </>
