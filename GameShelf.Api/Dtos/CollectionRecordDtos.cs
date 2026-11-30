@@ -16,8 +16,8 @@ public record CollectionRecordDto
 
 public record CreateCollectionRecord
 {
-    public GameDto Game { get; set; },
-    public ShelfDto Shelf { get; set; },
+    public int GameId { get; set; },
+    public int ShelfId { get; set; },
     public Condition Condition { get; set; },
     public Status Status { get; set; },
     public int NumberOfPlays { get; set; },
@@ -26,8 +26,8 @@ public record CreateCollectionRecord
 
 public record UpdateCollectionRecord
 {
-    public GameDto Game { get; set; },
-    public ShelfDto Shelf { get; set; },
+    public int GameId { get; set; },
+    public int ShelfId { get; set; },
     public Condition Condition { get; set; },
     public Status Status { get; set; },
     public int NumberOfPlays { get; set; },
