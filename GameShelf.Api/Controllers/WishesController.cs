@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace GameShelf.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/wishes")]
 public class WishesController : ControllerBase
 {
     private readonly IWishService _wishes;
@@ -16,9 +16,9 @@ public class WishesController : ControllerBase
     public async Task<ActionResult<List<WishDto>>> GetAll()
         => Ok(await _wishes.GetAllAsync());
 
-    [HttpGet("user/{userId:int}")]
-    public async Task<ActionResult<List<WishDto>>> GetWishesByUserId(int userId)
-        => Ok(await _wishes.GetWishesByUserIdAsync(userId));
+    [HttpGet("/api/users/{id:int}/wishlist")]
+    public async Task<ActionResult<List<WishDto>>> GetWishesByUserId(int id)
+        => Ok(await _wishes.GetWishesByUserIdAsync(id));
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<WishDto>> GetById(int id)

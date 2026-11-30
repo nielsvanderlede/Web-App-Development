@@ -10,7 +10,7 @@ export type CreateWish = {
 };
 
 export async function getWishesByUserId(userId: number): Promise<Wish[]> {
-    const response = await fetch(`${baseUrl}/api/wishes/user/${userId}`);
+    const response = await fetch(`${baseUrl}/api/users/${userId}/wishlist`);
     if (!response.ok) throw await errorFromResponse(response);
     return await response.json() as Wish[];
 }

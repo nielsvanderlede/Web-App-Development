@@ -11,4 +11,12 @@ public class AppDbContext : DbContext
     public DbSet<Shelf> Shelves => Set<Shelf>();
     public DbSet<Session> Sessions => Set<Session>();
     public DbSet<Wish> Wishes => Set<Wish>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Wish>()
+            .HasIndex(wish => new { wish.UserId, wish.GameId })
+            .IsUnique()
+            .HasFilter("IsOpen = 1");
+    }
 }
