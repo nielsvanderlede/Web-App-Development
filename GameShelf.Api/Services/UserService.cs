@@ -9,6 +9,8 @@ namespace GameShelf.Api.Services;
 
 public class UserService : IUserService
 {
+    private const string EmailInUseMessage = "Dit e-mailadres is al in gebruik.";
+
     private readonly IUserRepository _users;
     private readonly IPasswordHasher<User> _hasher;
 
@@ -35,12 +37,12 @@ public class UserService : IUserService
         var email = NormalizeEmail(dto.Email);
 
         if (await _users.GetByEmailAsync(email) is not null)
-            throw new InvalidOperationException("Dit e-mailadres is al in gebruik.");
+            throw new ConflictException(nameof(User.Email), EmailInUseMessage);
 
         var user = new User
         {
             Name = dto.Name,
-            Email = dto.Email.Trim().ToLowerInvariant()
+            Email = email
         };
         user.Password = _hasher.HashPassword(user, dto.Password);
 
@@ -51,7 +53,7 @@ public class UserService : IUserService
         }
         catch (DbUpdateException ex) when (IsUniqueViolation(ex))
         {
-            throw new ConflictException(nameof(User.Email), "Dit e-mailadres is al in gebruik.");
+            throw new ConflictException(nameof(User.Email), EmailInUseMessage);
         }
         return ToDto(user);
     }
@@ -65,7 +67,7 @@ public class UserService : IUserService
 
         var existing = await _users.GetByEmailAsync(email);
         if (existing is not null && existing.Id != id)
-            throw new InvalidOperationException("Dit e-mailadres is al in gebruik.");
+            throw new ConflictException(nameof(User.Email), EmailInUseMessage);
 
         user.Name = dto.Name;
         user.Email = email;
@@ -75,7 +77,14 @@ public class UserService : IUserService
             user.Password = _hasher.HashPassword(user, dto.Password);
 
         _users.Update(user);
-        await _users.SaveChangesAsync();
+        try
+        {
+            await _users.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (IsUniqueViolation(ex))
+        {
+            throw new ConflictException(nameof(User.Email), EmailInUseMessage);
+        }
         return true;
     }
 
