@@ -1,7 +1,5 @@
 import { useState } from "react";
 import type { ChangeEvent } from "react";
-import profilepageStyles from "./profilePage.module.css";
-import type { AddGameFormValues } from "../../components/AddGameForm";
 import formStyles from "./updateUserForm.module.css";
 import type { User } from "../../types/User";
 
@@ -20,7 +18,6 @@ export type UpdateUserFormField = {
 
 type UpdateUserFormProps = {
     fields: UpdateUserFormField[];
-    user: User;
     onUpdate: (values: UpdateUserFormValues) => void;
     buttonLabel?: string;
     submitLabel?: string;
@@ -33,7 +30,7 @@ function getInitialValues(fields: UpdateUserFormField[]): UpdateUserFormValues {
     }, {});
 }
 
-export default function UpdateUserForm({fields, user,  onUpdate, submitLabel = "Opslaan" } : UpdateUserFormProps) {
+export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan" } : UpdateUserFormProps) {
     const [values, setValues] = useState(() => getInitialValues(fields));
 
     function handleSubmit(event: ChangeEvent) {

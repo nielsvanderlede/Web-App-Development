@@ -27,11 +27,11 @@ export default function UserInfoCard({ user }: UserInfoCardProps) {
             value: user.email,
         },
     ];
-    
+
     return (
         <Card hoverable={true} className="profile-container">
                 <AddingForms heading="Persoonsgegevens">
-                    <UpdateUserForm fields={userFields} user={user} onUpdate={() => undefined} />
+                    <UpdateUserForm fields={userFields} onUpdate={() => undefined} />
 
 
                 </AddingForms>
