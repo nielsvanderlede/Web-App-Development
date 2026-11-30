@@ -23,12 +23,12 @@ public class CollectionRecord
 
     public int GameId { get; set; }
     [ForeignKey(nameof(GameId))]
-    [InverseProperty(nameof(Games.Id))]
+    [InverseProperty(nameof(Game.Id))]
     public Game Game { get; set; }
 
     public int ShelfId { get; set; }
     [ForeignKey(nameof(ShelfId))]
-    [InverseProperty(nameof(Shelves.Id))]
+    [InverseProperty(nameof(Shelf.Id))]
     public Shelf Shelf { get; set; }
 
     public Condition Condition { get; set; }

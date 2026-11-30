@@ -2,6 +2,7 @@ using GameShelf.Api.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using System.Diagnostics;
 
 namespace GameShelf.Api.Data;
 
@@ -42,12 +43,15 @@ public static class SeedData
             await AddWishesAsync(context);
         }
 
-        if (await context.Shelves.AnyAsync())
+        if (!await context.Shelves.AnyAsync())
         {
-            return;
+            AddShelves(context);
         }
 
-        AddShelves(context);
+        if (!await context.CollectionRecords.AnyAsync())
+        {
+            AddCollectionRecords(context);
+        }
 
         await context.SaveChangesAsync();
     }
@@ -301,6 +305,66 @@ public static class SeedData
             {
                 Title = "Plank 6",
                 ImageUrl = String.Empty
+            }
+        );
+    }
+
+    public static void AddCollectionRecords(AppDbContext context)
+    {
+        context.CollectionRecords.AddRange(
+            new CollectionRecord
+            {
+                GameId = 1,
+                ShelfId = 1,
+                Condition = Condition.NEW,
+                Status = Status.NOT_PLAYED,
+                NumberOfPlays = 0,
+                Note = "Note 1"
+            },
+            new CollectionRecord
+            {
+                GameId = 2,
+                ShelfId = 2,
+                Condition = Condition.NEW,
+                Status = Status.NOT_PLAYED,
+                NumberOfPlays = 0,
+                Note = "Note 2"
+            },
+            new CollectionRecord
+            {
+                GameId = 3,
+                ShelfId = 3,
+                Condition = Condition.GOOD_AS_NEW,
+                Status = Status.IN_PROGRESS,
+                NumberOfPlays = 0,
+                Note = "Note 3"
+            },
+            new CollectionRecord
+            {
+                GameId = 4,
+                ShelfId = 4,
+                Condition = Condition.GOOD_AS_NEW,
+                Status = Status.IN_PROGRESS,
+                NumberOfPlays = 0,
+                Note = "Note 4"
+            },
+            new CollectionRecord
+            {
+                GameId = 5,
+                ShelfId = 5,
+                Condition = Condition.BAD,
+                Status = Status.PLAYED,
+                NumberOfPlays = 0,
+                Note = "Note 5"
+            },
+            new CollectionRecord
+            {
+                GameId = 6,
+                ShelfId = 6,
+                Condition = Condition.BAD,
+                Status = Status.PLAYED,
+                NumberOfPlays = 0,
+                Note = "Note 6"
             }
         );
     }
