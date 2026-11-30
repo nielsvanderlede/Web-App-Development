@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace GameShelf.Api.Models;
@@ -8,4 +9,7 @@ public class User : IEntity
     public string Name { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
+
+    [InverseProperty(nameof(Wish.User))]
+    public List<Wish> Wishes = [];
 }

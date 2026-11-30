@@ -61,7 +61,7 @@ namespace GameShelf.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Games");
+                    b.ToTable("Games", (string)null);
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Session", b =>
@@ -111,7 +111,7 @@ namespace GameShelf.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Sessions");
+                    b.ToTable("Sessions", (string)null);
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Shelf", b =>
@@ -130,7 +130,7 @@ namespace GameShelf.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Shelves");
+                    b.ToTable("Shelves", (string)null);
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.User", b =>
@@ -156,7 +156,7 @@ namespace GameShelf.Api.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Wish", b =>
@@ -186,7 +186,7 @@ namespace GameShelf.Api.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Wishes");
+                    b.ToTable("Wishes", (string)null);
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Wish", b =>
