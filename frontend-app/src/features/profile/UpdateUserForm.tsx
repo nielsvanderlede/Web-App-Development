@@ -2,13 +2,15 @@ import { useState } from "react";
 import type { ChangeEvent } from "react";
 import profilepageStyles from "./profilePage.module.css";
 import type { AddGameFormValues } from "../../components/AddGameForm";
-import formStyles from "../../components/AddGameForm.module.css";
+import formStyles from "./updateUserForm.module.css";
+import type { User } from "../../types/User";
 
 export type UpdateUserFormValues = Record<string, string>;
 
 export type UpdateUserFormField = {
     name: string;
     label: string;
+    value?: string;
     options?: { value: string; label: string }[];
     inputType?: "text" | "date" | "time" | "number";
     placeholder?: string;
@@ -18,19 +20,20 @@ export type UpdateUserFormField = {
 
 type UpdateUserFormProps = {
     fields: UpdateUserFormField[];
-    onAdd: (values: UpdateUserFormValues) => void;
+    user: User;
+    onUpdate: (values: UpdateUserFormValues) => void;
     buttonLabel?: string;
     submitLabel?: string;
 };
 
-function getInitialValues(fields: UpdateUserFormField[]) {
-    return fields.reduce<AddGameFormValues>((values, field) => {
-        values[field.name] = "";
+function getInitialValues(fields: UpdateUserFormField[]): UpdateUserFormValues {
+    return fields.reduce<UpdateUserFormValues>((values, field) => {
+        values[field.name] = field.value ?? "";
         return values;
     }, {});
 }
 
-export default function UpdateUserForm({fields, onAdd, submitLabel = "Opslaan" } : UpdateUserFormProps) {
+export default function UpdateUserForm({fields, user,  onUpdate, submitLabel = "Opslaan" } : UpdateUserFormProps) {
     const [values, setValues] = useState(() => getInitialValues(fields));
 
     function handleSubmit(event: ChangeEvent) {
@@ -40,8 +43,7 @@ export default function UpdateUserForm({fields, onAdd, submitLabel = "Opslaan" }
             return;
         }
 
-        onAdd(values);
-        setValues(getInitialValues(fields));
+        onUpdate(values);
     }
 
     return (
@@ -49,31 +51,16 @@ export default function UpdateUserForm({fields, onAdd, submitLabel = "Opslaan" }
             {fields.map((field) => (
                 <label key={field.name}>
                     {field.label}
-                    {field.options ? (
-                        <select
-                            value={values[field.name]}
-                            onChange={(event) =>
-                                setValues({ ...values, [field.name]: event.target.value })
-                            }
-                        >
-                            {field.options.map((option) => (
-                                <option key={option.value} value={option.value}>
-                                    {option.label}
-                                </option>
-                            ))}
-                        </select>
-                    ) : (
-                        <input
-                            type={field.inputType ?? "text"}
-                            value={values[field.name]}
-                            placeholder={field.placeholder}
-                            min={field.min}
-                            required={field.required ?? true}
-                            onChange={(event) =>
-                                setValues({ ...values, [field.name]: event.target.value })
-                            }
-                        />
-                    )}
+                    <input
+                        type={field.inputType ?? "text"}
+                        value={values[field.name]}
+                        placeholder={field.placeholder}
+                        min={field.min}
+                        required={field.required ?? true}
+                        onChange={(event) =>
+                            setValues({ ...values, [field.name]: event.target.value })
+                        }
+                    />
                 </label>
             ))}
 
