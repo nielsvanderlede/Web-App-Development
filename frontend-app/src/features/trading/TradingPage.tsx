@@ -1,8 +1,15 @@
 import type { TradeOffer } from "../../types/TradeOffer";
 import TradeSection from "./TradeSection";
 import "./Trading.css";
+import { Link } from "react-router-dom";
+import { useAuth } from "../../auth/useAuth";
+import { useFetch } from "../../hooks/useFetch";
+import * as usersApi from "../../api/users";
 
 function TradingPage() {
+    const { user } = useAuth();
+    const { data: members, error: membersError } = useFetch(usersApi.getAll, []);
+
     const incomingOffers: TradeOffer[] = [
         {
             id: 1,
@@ -31,6 +38,18 @@ function TradingPage() {
                     <p>Ruil spellen met andere leden.</p>
                 </div>
             </header>
+
+            <section className="trade-section">
+                <h2>Leden</h2>
+                {membersError && <p role="alert">Leden laden mislukt.</p>}
+                <div className="trade-list">
+                    {(members ?? []).filter((member) => member.id !== user?.id).map((member) => (
+                        <Link className="trade-card" key={member.id} to={`/users/${member.id}/wishlist`}>
+                            Verlanglijst van {member.name}
+                        </Link>
+                    ))}
+                </div>
+            </section>
 
             <TradeSection
                 headingId="incoming-offers-heading"

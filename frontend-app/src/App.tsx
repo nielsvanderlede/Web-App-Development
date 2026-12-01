@@ -4,6 +4,7 @@ import Layout from "./components/Layout";
 import DashboardPage from "./features/dashboard/DashboardPage";
 import LendingPage from "./features/lending/LendingPage";
 import WishlistPage from "./features/wishlist/WishlistPage";
+import MemberWishlistPage from "./features/wishlist/MemberWishlistPage";
 import LoginPage from "./auth/LoginPage";
 import RegisterPage from "./auth/RegisterPage";
 import LoansPage from "./features/loans/LoansPage";
@@ -29,6 +30,7 @@ function App() {
                             <Route path="/dashboard" element={<DashboardPage />} />
                             <Route path="/lending" element={<LendingPage />} />
                             <Route path="/wishlist" element={<WishlistPage />} />
+                            <Route path="/users/:id/wishlist" element={<MemberWishlistPage />} />
                             <Route path="/trading" element={<TradingPage />} />
 
                             <Route path="/" element={<DashboardPage />} />

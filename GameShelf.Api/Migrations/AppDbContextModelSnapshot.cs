@@ -64,6 +64,38 @@ namespace GameShelf.Api.Migrations
                     b.ToTable("Games");
                 });
 
+            modelBuilder.Entity("GameShelf.Api.Models.Offer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MakerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("OfferedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("RequestedGameId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("WishId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MakerId");
+
+                    b.HasIndex("RequestedGameId");
+
+                    b.HasIndex("WishId");
+
+                    b.ToTable("Offers");
+                });
+
             modelBuilder.Entity("GameShelf.Api.Models.Session", b =>
                 {
                     b.Property<int>("Id")
@@ -192,6 +224,33 @@ namespace GameShelf.Api.Migrations
                         .HasFilter("IsOpen = 1");
 
                     b.ToTable("Wishes");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.Offer", b =>
+                {
+                    b.HasOne("GameShelf.Api.Models.User", "Maker")
+                        .WithMany()
+                        .HasForeignKey("MakerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameShelf.Api.Models.Game", "RequestedGame")
+                        .WithMany()
+                        .HasForeignKey("RequestedGameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameShelf.Api.Models.Wish", "Wish")
+                        .WithMany()
+                        .HasForeignKey("WishId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Maker");
+
+                    b.Navigation("RequestedGame");
+
+                    b.Navigation("Wish");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Wish", b =>
