@@ -8,7 +8,8 @@ import * as usersApi from "../../api/users";
 
 function TradingPage() {
     const { user } = useAuth();
-    const { data: members, error: membersError } = useFetch(usersApi.getAll, []);
+    const { data: members, loading: membersLoading, error: membersError } = useFetch(usersApi.getAll, []);
+    const otherMembers = (members ?? []).filter((member) => member.id !== user?.id);
 
     const incomingOffers: TradeOffer[] = [
         {
@@ -42,25 +43,32 @@ function TradingPage() {
             <section className="trade-section">
                 <h2>Leden</h2>
                 {membersError && <p role="alert">Leden laden mislukt.</p>}
-                <div className="trade-list">
-                    {(members ?? []).filter((member) => member.id !== user?.id).map((member) => (
-                        <Link className="trade-card" key={member.id} to={`/users/${member.id}/wishlist`}>
-                            Verlanglijst van {member.name}
-                        </Link>
-                    ))}
-                </div>
+                {!membersLoading && !membersError && otherMembers.length === 0 && (
+                    <p className="trade-empty">Er zijn nog geen andere leden.</p>
+                )}
+                {otherMembers.length > 0 && (
+                    <div className="trade-list">
+                        {otherMembers.map((member) => (
+                            <Link className="trade-card" key={member.id} to={`/users/${member.id}/wishlist`}>
+                                Verlanglijst van {member.name}
+                            </Link>
+                        ))}
+                    </div>
+                )}
             </section>
 
             <TradeSection
                 headingId="incoming-offers-heading"
                 heading="Ontvangen aanbiedingen"
-                countText={`${incomingOffers.length} aanbieding wacht op jouw reactie.`}
+                countText={`${incomingOffers.length} ${incomingOffers.length === 1 ? "aanbieding wacht" : "aanbiedingen wachten"} op jouw reactie.`}
+                emptyText="Je hebt nog geen ontvangen aanbiedingen."
                 offers={incomingOffers}
             />
             <TradeSection
                 headingId="outgoing-offers-heading"
                 heading="Mijn uitgaande aanbiedingen"
-                countText={`${outgoingOffers.length} open aanbieding.`}
+                countText={`${outgoingOffers.length} open ${outgoingOffers.length === 1 ? "aanbieding" : "aanbiedingen"}.`}
+                emptyText="Je hebt nog geen uitgaande aanbiedingen."
                 offers={outgoingOffers}
             />
         </section>
