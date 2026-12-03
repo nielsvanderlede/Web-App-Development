@@ -6,10 +6,25 @@ import styles from "./profilePage.module.css";
 import * as wishesApi from "../../api/wishes";
 import { useFetch } from "../../hooks/useFetch";
 import type { Wish } from "../../types/Wish";
-
+import Badge from "../../components/Badge";
 interface UserWishesCardProps {
     user: User;
 }
+
+type BadgeColor = React.ComponentProps<typeof Badge>["color"];
+
+const priorityConfig: Record<string, { text: string; color: BadgeColor }> = {
+    Low:    { text: "Laag",    color: "success" },
+    Normal: { text: "Normaal", color: "warning" },
+    High:   { text: "Hoog",    color: "danger" },
+};
+
+const conditionLabels: Record<string, string> = {
+    New: "Nieuw",
+    LikeNew: "Zo goed als nieuw",
+    Poor: "Slecht",
+    Any: "Geen voorkeur",
+};
 
 export default function UserWishesCard({ user }: UserWishesCardProps) {
     const { id } = useParams();
@@ -31,14 +46,29 @@ export default function UserWishesCard({ user }: UserWishesCardProps) {
         <Card hoverable={true} className="profile-container">
             <div className={styles.profileCard}>
                 <CardHeader>
-                    <h3>Wishes</h3>
+                    <h3>Verlanglijst</h3>
                 </CardHeader>
+
                 <CardContent className={styles.profileContent}>
-                    {!wishes || wishes.length === 0 ? (
-                        <p>Er zijn geen wishes</p>
+                {!wishes || wishes.length === 0 ? (
+                    <p>Er zijn geen wishes</p>
                     ) : (
                         wishes.map((wish: Wish) => (
-                            <p key={wish.id}>{wish.title}</p>
+
+                            <div key={wish.id} className={styles.profileWishItem}>
+                                <img className={styles.wishImage} src={wish.imageUrl} alt={wish.title} />
+
+                                <div className={styles.itemInfo}>
+                                    <h5>{wish.title}</h5>
+                                    <p>{wish.edition}</p>
+                                    <p>{conditionLabels[wish.condition.toString()]}</p>
+                                </div>
+
+                                {priorityConfig[wish.priority.toString()] &&
+                                <Badge
+                                text={priorityConfig[wish.priority.toString()].text}
+                                color={priorityConfig[wish.priority.toString()].color} />}
+                            </div>
                         ))
                     )}
                 </CardContent>
