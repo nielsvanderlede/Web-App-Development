@@ -50,13 +50,6 @@ public class ShelfService : IShelfService
         return ToDto(shelf);
     }
 
-    public static ShelfDto ToDto(Shelf shelf) => new()
-    {
-        Id = shelf.Id,
-        Title = shelf.Title,
-        ImageUrl = shelf.ImageUrl
-    };
-
     public async Task<bool> DeleteAsync(int id)
     {
         var shelf = await _shelves.GetByIdAsync(id);
@@ -67,4 +60,19 @@ public class ShelfService : IShelfService
 
         return true;
     }
+
+    public static ShelfDto ToDto(Shelf shelf) => new()
+    {
+        Id = shelf.Id,
+        Title = shelf.Title,
+        ImageUrl = shelf.ImageUrl,
+        CollectionRecords = shelf.CollectionRecords.Select(CollectionRecordService.ToCollectionRecordListDto).ToList()
+    };
+
+    public static CollectionRecordShelfDto ToCollectionRecordShelfDto(Shelf shelf) => new()
+    {
+        Id = shelf.Id,
+        Title = shelf.Title,
+        ImageUrl = shelf.ImageUrl
+    };
 }

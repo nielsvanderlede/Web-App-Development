@@ -9,13 +9,7 @@ import AddGameForm, { type AddGameFormField } from "../../components/AddGameForm
 import { AddingForms } from "../../components/AddingForms/AddingForms";
 import * as gamesApi from "../../api/games";
 import * as shelvesApi from "../../api/shelves";
-import { Input } from "../../components/Input/Input";
-
-enum Condition {
-    NEW = "Nieuw",
-    GOOD_AS_NEW = "Zo goed als nieuw",
-    BAD = "Slecht"
-}
+import { Condition } from "./collectionRecordEnums";
 
 export default function ShelfPage() {
     const { id } = useParams();
@@ -68,6 +62,11 @@ export default function ShelfPage() {
                 { value: Condition.BAD, label: Condition.BAD },
             ],
         },
+        {
+            name: "note",
+            label: "Notitie",
+            placeholder: "Notitie"
+        }
     ];
 
     return (
@@ -79,9 +78,7 @@ export default function ShelfPage() {
                     onClick={() => setAddGameIsOpen(!addGameIsOpen) }
                 >Voeg spel toe</button>
 
-                <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined}>
-                    <Input type="text" placeholder="Notitie" />
-                </AddGameForm>
+                <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined} />
             </AddingForms>
 
             <main className={catalogueStyles.gameCatalogueContainer}>

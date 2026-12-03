@@ -8,7 +8,6 @@ public record ShelfDto
     public int Id { get; init; }
     public string Title { get; init; } = string.Empty;
     public string ImageUrl { get; init; } = string.Empty;
-    [InverseProperty(nameof(CollectionRecord.Shelf))]
     public List<CollectionRecordListDto> CollectionRecords { get; init; } = [];
 }
 

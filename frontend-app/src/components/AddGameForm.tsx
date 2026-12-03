@@ -16,7 +16,6 @@ export type AddGameFormField = {
 
 type AddGameFormProps = {
     fields: AddGameFormField[];
-    children?: React.ReactNode,
     isOpen: boolean,
     onAdd: (values: AddGameFormValues) => void;
     buttonLabel?: string;
@@ -32,7 +31,6 @@ function getInitialValues(fields: AddGameFormField[]) {
 
 function AddGameForm({
     fields,
-    children,
     isOpen,
     onAdd,
     submitLabel = "Toevoegen",
@@ -84,8 +82,6 @@ function AddGameForm({
                             )}
                         </label>
                     ))}
-
-                    {children}
 
                     <button type="submit" className={styles.primaryButton}>
                         {submitLabel}

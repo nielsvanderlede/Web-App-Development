@@ -79,6 +79,13 @@ public class CollectionRecordService : ICollectionRecordService
         NumberOfPlays = collectionRecord.NumberOfPlays,
         Note = collectionRecord.Note
     };
+
+    public static CollectionRecordListDto ToCollectionRecordListDto(CollectionRecord collectionRecord) => new()
+    {
+        Id = collectionRecord.Id,
+        Condition = collectionRecord.Condition,
+        Status = collectionRecord.Status,
+        NumberOfPlays = collectionRecord.NumberOfPlays,
+        Note = collectionRecord.Note
+    };
 }
-
-
