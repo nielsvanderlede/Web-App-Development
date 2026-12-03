@@ -9,7 +9,6 @@ import AddGameForm, { type AddGameFormField } from "../../components/AddGameForm
 import { AddingForms } from "../../components/AddingForms/AddingForms";
 import * as shelvesApi from "../../api/shelves";
 import * as gamesApi from "../../api/games";
-import * as collectionRecordsApi from "../../api/collectionRecords";
 import { Condition } from "./collectionRecordEnums";
 
 export default function ShelfPage() {
@@ -94,7 +93,7 @@ export default function ShelfPage() {
                 ) : gamesError ? (
                     <div className={catalogueStyles.error}><i className="fa-solid fa-exclamation-triangle"></i> Kon de spellen niet ophalen</div>
                     ) : (
-                        <GameList filteredGames={collectionRecords.map(collectionRecord => games.filter(game => Number(collectionRecord.gameId) == Number(game.id))[0])} />
+                    <GameList filteredGames={collectionRecords.map(collectionRecord => games.filter(game => Number(collectionRecord.gameId) == Number(game.id))[0])} />
                 )}
             </main>
         </>

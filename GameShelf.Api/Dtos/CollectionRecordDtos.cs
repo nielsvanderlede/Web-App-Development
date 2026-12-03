@@ -6,8 +6,8 @@ namespace GameShelf.Api.Dtos;
 public record CollectionRecordDto
 {
     public int Id { get; set; }
-    public GameDto Game { get; set; }
-    public ShelfDto Shelf { get; set; }
+    public int GameId { get; set; }
+    public CollectionRecordShelfDto Shelf { get; set; }
     public Condition Condition { get; set; }
     public Status Status { get; set; }
     public int NumberOfPlays { get; set; }
@@ -17,7 +17,7 @@ public record CollectionRecordDto
 public record CollectionRecordListDto
 {
     public int Id { get; set; }
-    public GameDto Game { get; set; }
+    public int GameId { get; set; }
     public Condition Condition { get; set; }
     public Status Status { get; set; }
     public int NumberOfPlays { get; set; }

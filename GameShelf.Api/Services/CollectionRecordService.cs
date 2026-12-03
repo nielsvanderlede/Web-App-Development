@@ -73,7 +73,8 @@ public class CollectionRecordService : ICollectionRecordService
     private static CollectionRecordDto ToDto(CollectionRecord collectionRecord) => new()
     {
         Id = collectionRecord.Id,
-        Shelf = ShelfService.ToDto(collectionRecord.Shelf),
+        GameId = collectionRecord.GameId,
+        Shelf = ShelfService.ToCollectionRecordShelfDto(collectionRecord.Shelf),
         Condition = collectionRecord.Condition,
         Status = collectionRecord.Status,
         NumberOfPlays = collectionRecord.NumberOfPlays,
@@ -83,6 +84,7 @@ public class CollectionRecordService : ICollectionRecordService
     public static CollectionRecordListDto ToCollectionRecordListDto(CollectionRecord collectionRecord) => new()
     {
         Id = collectionRecord.Id,
+        GameId = collectionRecord.GameId,
         Condition = collectionRecord.Condition,
         Status = collectionRecord.Status,
         NumberOfPlays = collectionRecord.NumberOfPlays,

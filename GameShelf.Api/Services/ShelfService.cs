@@ -15,13 +15,13 @@ public class ShelfService : IShelfService
 
     public async Task<List<ShelfDto>> GetAllAsync()
     {
-        var shelves = await _shelves.GetAllAsync();
+        var shelves = await _shelves.GetAllAsync(shelf => shelf.CollectionRecords);
         return shelves.Select(ToDto).ToList();
     }
 
     public async Task<ShelfDto?> GetByIdAsync(int id)
     {
-        var shelf = await _shelves.GetByIdAsync(id);
+        var shelf = await _shelves.GetByIdAsync(id, shelf => shelf.CollectionRecords);
         return shelf is null ? null : ToDto(shelf);
     }
 
