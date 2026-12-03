@@ -42,9 +42,12 @@ public class SessionService : ISessionService
         Status = session.Status,
     };
 
-    public async Task<SessionDto?> CreateAsync(CreateSessionDto dto)
+    // organisator komt van de controller, uit het token van de ingelogde gebruiker.
+    // De organisator is automatisch de eerste deelnemer.
+    public async Task<SessionDto?> CreateAsync(string organisator, CreateSessionDto dto)
     {
-        await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room, dto.MinPlayers, dto.MaxPlayers, dto.Participants.Count);
+        List<string> participants = [organisator];
+        await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room, dto.MinPlayers, dto.MaxPlayers, participants.Count);
         var session = new Session
         {
             Title = dto.Title.Trim(),
@@ -52,11 +55,11 @@ public class SessionService : ISessionService
             Time = dto.Time,
             Location = dto.Location,
             Room = dto.Room,
-            Participants = dto.Participants,
+            Participants = participants,
             ImageUrl = dto.ImageUrl,
             MinPlayers = dto.MinPlayers,
             MaxPlayers = dto.MaxPlayers,
-            Organisator = dto.Organisator,
+            Organisator = organisator,
             Status = dto.Status
         };
 
@@ -113,7 +116,7 @@ public class SessionService : ISessionService
         if (participantCount > maxPlayers)
         {
             throw new ValidationFailedException(
-                nameof(CreateSessionDto.Participants),
+                nameof(CreateSessionDto.MaxPlayers),
                 $"Er zijn {participantCount} deelnemers, maar het maximum is {maxPlayers}.");
         }
 

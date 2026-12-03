@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 import { Input } from "../components/Input/Input";
 import * as usersApi from "../api/users";
-import { ApiError } from "../api/http";
+import { ApiError, errorMessage } from "../api/http";
 import { useAuth } from "./useAuth";
 import type { User } from "../types/User";
 import {
@@ -68,7 +68,7 @@ export default function RegisterPage() {
             if (err instanceof ApiError && Object.keys(err.fieldErrors).length > 0) {
                 setFieldErrors(err.fieldErrors as FieldErrors);
             } else {
-                setError(err instanceof Error ? err.message : "Registreren is mislukt.");
+                setError(errorMessage(err, "Registreren is mislukt."));
             }
         } finally {
             setSubmitting(false);

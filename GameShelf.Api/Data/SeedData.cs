@@ -1,5 +1,4 @@
 using GameShelf.Api.Models;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 
@@ -12,20 +11,10 @@ public static class SeedData
     {
         using var scope = app.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
 
-        if (!await context.Users.AnyAsync())
-        {
-            var user = new User
-            {
-                Name = "gebruiker",
-                Email = "gebruiker@gmail.com",
-            };
-            user.Password = hasher.HashPassword(user, "wachtwoord");
+        await AddUserAsync(context, "gebruiker", "gebruiker@gmail.com", "wachtwoord", Roles.Member);
+        await AddUserAsync(context, "beheerder", "beheerder@gmail.com", "wachtwoord", Roles.Manager);
 
-            context.Users.Add(user);
-            await context.SaveChangesAsync();
-        }
         if (await context.Games.AnyAsync())
         {
 
@@ -52,6 +41,21 @@ public static class SeedData
             AddCollectionRecords(context);
         }
 
+        await context.SaveChangesAsync();
+    }
+
+    // Per e-mailadres, zodat een bestaande database er ook de manager bij krijgt.
+    private static async Task AddUserAsync(AppDbContext context, string name, string email, string password, string role)
+    {
+        if (await context.Users.AnyAsync(u => u.Email == email)) return;
+
+        context.Users.Add(new User
+        {
+            Name = name,
+            Email = email,
+            Password = BCrypt.Net.BCrypt.HashPassword(password),
+            Role = role
+        });
         await context.SaveChangesAsync();
     }
 

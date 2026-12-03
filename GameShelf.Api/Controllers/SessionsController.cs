@@ -1,10 +1,13 @@
 using GameShelf.Api.Dtos;
+using GameShelf.Api.Extensions;
 using GameShelf.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GameShelf.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")]
 public class SessionsController : ControllerBase
 {
@@ -29,7 +32,9 @@ public class SessionsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<SessionDto>> Create(CreateSessionDto dto)
     {
-        var created = await _sessions.CreateAsync(dto);
+        // Zelfde "Naam (e-mail)"-label als de frontend gebruikt om te zien of je al ingeschreven bent.
+        var organisator = $"{User.GetUserName()} ({User.GetUserEmail()})";
+        var created = await _sessions.CreateAsync(organisator, dto);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 }
