@@ -77,7 +77,16 @@ export class ApiError extends Error {
   }
 }
 
+// The message to show for any caught error, with a fallback for things that are not an Error.
+export function errorMessage(err: unknown, fallback: string): string {
+  return err instanceof Error ? err.message : fallback;
+}
+
 export async function errorFromResponse(response: Response): Promise<ApiError> {
+  // [Authorize(Roles = ...)] answers 403 without a body: logged in, but not allowed.
+  if (response.status === 403) {
+    return new ApiError("Je hebt geen rechten voor deze actie.", 403);
+  }
   try {
     const problem: {
       title?: string;

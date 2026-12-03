@@ -11,6 +11,7 @@ import * as gamesApi from "../../api/games";
 import * as wishesApi from "../../api/wishes";
 import { WishPriority, WishCondition, WishEdition } from "../../types/Wish";
 import { useAuth } from "../../auth/useAuth";
+import { errorMessage } from "../../api/http";
 
 function WishlistPage() {
     const [addGameIsOpen, setAddGameIsOpen] = useState(false);
@@ -78,7 +79,7 @@ function WishlistPage() {
             setWishes((current) => [...(current ?? []), created]);
             setAddGameIsOpen(false);
         } catch (err) {
-            setSaveError(err instanceof Error ? err.message : "Wens opslaan mislukt.");
+            setSaveError(errorMessage(err, "Wens opslaan mislukt."));
         }
     }
 

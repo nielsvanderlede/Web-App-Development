@@ -8,6 +8,7 @@ import styles from "../../components/AddGameForm.module.css";
 import { useState } from "react";
 import * as sessionsApi from "../../api/sessions";
 import type { CreateSessionData } from "../../api/sessions";
+import { errorMessage } from "../../api/http";
 
 const sessionFields: AddGameFormField[] = [
     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
@@ -51,7 +52,7 @@ function SessionsPage() {
             setSaveError(null);
         } catch (err) {
             setSaveError(
-                err instanceof Error ? err.message : "De sessie kon niet opgeslagen worden",
+                errorMessage(err, "De sessie kon niet opgeslagen worden"),
             );
         }
     }

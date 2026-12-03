@@ -6,6 +6,7 @@ import { Input } from "../components/Input/Input";
 import * as usersApi from "../api/users";
 import { useAuth } from "./useAuth";
 import type { User } from "../types/User";
+import { errorMessage } from "../api/http";
 
 export default function RegisterPage() {
     const navigate = useNavigate();
@@ -39,7 +40,7 @@ export default function RegisterPage() {
                 setError("Inloggen is mislukt.");
             }
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Registreren is mislukt.");
+            setError(errorMessage(err, "Registreren is mislukt."));
         } finally {
             setSubmitting(false);
         }

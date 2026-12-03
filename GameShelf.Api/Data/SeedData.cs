@@ -11,18 +11,9 @@ public static class SeedData
         using var scope = app.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        if (!await context.Users.AnyAsync())
-        {
-            var user = new User
-            {
-                Name = "gebruiker",
-                Email = "gebruiker@gmail.com",
-                Password = BCrypt.Net.BCrypt.HashPassword("wachtwoord")
-            };
+        await AddUserAsync(context, "gebruiker", "gebruiker@gmail.com", "wachtwoord", Roles.Member);
+        await AddUserAsync(context, "beheerder", "beheerder@gmail.com", "wachtwoord", Roles.Manager);
 
-            context.Users.Add(user);
-            await context.SaveChangesAsync();
-        }
         if (await context.Games.AnyAsync())
         {
 
@@ -46,6 +37,21 @@ public static class SeedData
 
         AddShelves(context);
 
+        await context.SaveChangesAsync();
+    }
+
+    // Per e-mailadres, zodat een bestaande database er ook de manager bij krijgt.
+    private static async Task AddUserAsync(AppDbContext context, string name, string email, string password, string role)
+    {
+        if (await context.Users.AnyAsync(u => u.Email == email)) return;
+
+        context.Users.Add(new User
+        {
+            Name = name,
+            Email = email,
+            Password = BCrypt.Net.BCrypt.HashPassword(password),
+            Role = role
+        });
         await context.SaveChangesAsync();
     }
 

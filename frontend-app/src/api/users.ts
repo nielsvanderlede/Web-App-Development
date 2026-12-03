@@ -5,6 +5,7 @@ type UserResponse = {
     id: number;
     name: string;
     email: string;
+    role: string;
 };
 
 // What POST /api/users/login answers: the token plus who we are.
@@ -39,7 +40,8 @@ function toUser(raw: UserResponse): User {
     return {
         id: raw.id,
         name: raw.name,
-        email: raw.email
+        email: raw.email,
+        role: raw.role
     };
 }
 

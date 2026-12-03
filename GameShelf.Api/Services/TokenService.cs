@@ -24,12 +24,14 @@ public class TokenService : ITokenService
     public string CreateToken(User user)
     {
         // Korte JWT-claimnamen. De JwtBearer-middleware vertaalt ze bij binnenkomst naar
-        // ClaimTypes.NameIdentifier, ClaimTypes.Name en ClaimTypes.Email.
+        // ClaimTypes.NameIdentifier, ClaimTypes.Name, ClaimTypes.Email en ClaimTypes.Role.
+        // Door die laatste werken [Authorize(Roles = ...)] en User.IsInRole(...).
         var claims = new List<Claim>
         {
             new("sub", user.Id.ToString()),
             new("unique_name", user.Name),
             new("email", user.Email),
+            new("role", user.Role),
         };
 
         var credentials = new SigningCredentials(

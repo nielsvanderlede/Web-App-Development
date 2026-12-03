@@ -8,6 +8,9 @@ public record UserDto
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
+
+    // Alleen zodat de frontend knoppen kan verbergen; de server controleert de rol uit het token.
+    public string Role { get; set; } = string.Empty;
 }
 
 public record CreateUserDto

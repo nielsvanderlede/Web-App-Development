@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { errorMessage } from "../api/http";
 
 export function useFetch<T>(load: () => Promise<T>, deps: unknown[]) {
     const [data, setData] = useState<T | null>(null);
@@ -20,7 +21,7 @@ export function useFetch<T>(load: () => Promise<T>, deps: unknown[]) {
             catch (err) {
                 console.error(err);
                 if (!ignore) {
-                    setError(err instanceof Error ? err.message : "Could not load data.");
+                    setError(errorMessage(err, "Could not load data."));
                 }
             }
             finally {
