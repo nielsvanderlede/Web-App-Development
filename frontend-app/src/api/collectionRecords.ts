@@ -13,9 +13,16 @@ export type CollectionRecordResponse = {
     note: string
 };
 
+export type CreateCollectionRecordData = {
+    gameId: number
+    shelfId: number
+    condition: Condition
+    note: string
+}
+
 // The one place where the server's shape is translated into ours.
 // Every page passes this to useFetch, so no page maps collectionRecords itself.
-function toCollectionRecord(raw: CollectionRecordResponse): CollectionRecord {
+export function toCollectionRecord(raw: CollectionRecordResponse): CollectionRecord {
     return {
         id: raw.id,
         gameId: raw.gameId,
@@ -46,7 +53,7 @@ export async function getById(id: number): Promise<CollectionRecord> {
     return toCollectionRecord(raw);
 }
 
-export async function create(collectionRecord: CollectionRecordResponse): Promise<CollectionRecord> {
+export async function create(collectionRecord: CreateCollectionRecordData): Promise<CollectionRecord> {
     const response = await fetch(`${baseUrl}/api/collection_records`, {
         method: "POST",
         headers: {

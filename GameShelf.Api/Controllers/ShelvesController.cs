@@ -49,7 +49,7 @@ public class ShelvesController : ControllerBase
         return deleted ? NoContent() : NotFound();
     }
 
-    [HttpGet("api/shelves/{id:int}/collection_records")]
+    [HttpGet("{id:int}/collection_records")]
     public async Task<ActionResult<List<CollectionRecordListDto>>> GetCollectionRecords(int id)
     {
         var shelf = await _shelves.GetByIdAsync(id);

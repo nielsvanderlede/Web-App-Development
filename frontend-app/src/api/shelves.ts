@@ -1,10 +1,13 @@
+import type { CollectionRecord } from "../types/CollectionRecord";
 import type { Shelf } from "../types/Shelf";
+import { toCollectionRecord, type CollectionRecordResponse } from "./collectionRecords";
 import { apiFetch, errorFromResponse } from "./http";
 
 type ShelfResponse = {
     id: number;
     title: string;
     imageUrl: string;
+    collectionRecords: CollectionRecordResponse[];
 };
 
 export type ShelfData = {
@@ -79,4 +82,14 @@ export async function remove(id: number): Promise<void> {
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
+}
+
+export async function getCollectionRecords(id: number): Promise<CollectionRecord[]> {
+    const response = await apiFetch(`/api/shelves/${id}/collection_records`);
+
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+    const raw: CollectionRecordResponse[] = await response.json();
+    return raw.map(toCollectionRecord);
 }

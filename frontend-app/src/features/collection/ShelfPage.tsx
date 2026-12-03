@@ -7,13 +7,20 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 import AddGameForm, { type AddGameFormField } from "../../components/AddGameForm";
 import { AddingForms } from "../../components/AddingForms/AddingForms";
-import * as gamesApi from "../../api/games";
 import * as shelvesApi from "../../api/shelves";
+import * as gamesApi from "../../api/games";
+import * as collectionRecordsApi from "../../api/collectionRecords";
 import { Condition } from "./collectionRecordEnums";
 
 export default function ShelfPage() {
     const { id } = useParams();
     const [addGameIsOpen, setAddGameIsOpen] = useState(false);
+
+    const {
+        data: collectionRecords,
+        loading: loadingCollectionRecords,
+        error: collectionRecordsError,
+    } = useFetch(() => shelvesApi.getCollectionRecords(Number(id)), []);
 
     const {
         data: games,
@@ -35,15 +42,15 @@ export default function ShelfPage() {
         return <p>{shelfError ?? "Plank niet gevonden."}</p>;
     }
 
-    if (loadingGames) {
+    if (loadingCollectionRecords || loadingGames) {
         return <p>Spellen laden...</p>;
     }
 
-    if (gamesError || !games) {
-        return <p>{gamesError ?? "Spellen niet gevonden."}</p>;
+    if (collectionRecordsError || !collectionRecords || gamesError || !games) {
+        return <p>{collectionRecordsError ?? "Spellen niet gevonden."}</p>;
     }
 
-    const gamesOptions: { value: number | undefined; label: string }[] = [{value: undefined, label: "Kies een spel"}];
+    const gamesOptions: { value: number | undefined; label: string }[] = [{ value: undefined, label: "Kies een spel" }];
     games.forEach((game) => gamesOptions.push({ value: Number(game.id), label: game.title }));
 
     const collectionFields: AddGameFormField[] = [
@@ -86,8 +93,8 @@ export default function ShelfPage() {
                     <div className={catalogueStyles.loading}><i className="fa-solid fa-spinner fa-spin-pulse"></i> Bezig met ophalen van de spellen</div>
                 ) : gamesError ? (
                     <div className={catalogueStyles.error}><i className="fa-solid fa-exclamation-triangle"></i> Kon de spellen niet ophalen</div>
-                ) : (
-                    <GameList filteredGames={games!} />
+                    ) : (
+                        <GameList filteredGames={collectionRecords.map(collectionRecord => games.filter(game => Number(collectionRecord.gameId) == Number(game.id))[0])} />
                 )}
             </main>
         </>
