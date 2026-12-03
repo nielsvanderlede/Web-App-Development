@@ -4,22 +4,27 @@ import AddGameForm from "../../components/AddGameForm";
 import type { AddGameFormField, AddGameFormValues } from "../../components/AddGameForm";
 import WishCard from "./WishCard";
 import { useFetch } from "../../hooks/useFetch";
-import { type Game } from "../../types/Game";
 import { AddingForms } from "../../components/AddingForms/AddingForms";
 import styles from "../../components/AddGameForm.module.css";
-import * as gamesApi from "../../api/games";
 import * as wishesApi from "../../api/wishes";
-import { WishPriority, WishCondition, WishEdition } from "../../types/Wish";
+import * as gamesApi from "../../api/games";
+import type { Game } from "../../types/Game";
 import { useAuth } from "../../auth/useAuth";
 import { errorMessage } from "../../api/http";
+import { WishPriority, WishCondition, WishEdition } from "../../types/Wish";
+
+const priorityOrder = {
+    [WishPriority.High]: 0,
+    [WishPriority.Normal]: 1,
+    [WishPriority.Low]: 2,
+};
 
 function WishlistPage() {
     const [addGameIsOpen, setAddGameIsOpen] = useState(false);
     const [saveError, setSaveError] = useState<string | null>(null);
     const { user } = useAuth();
+    const { data: games, error: gamesError } = useFetch<Game[]>(gamesApi.getAll, []);
 
-    const { data: games } = useFetch<Game[]>(
-        gamesApi.getAll, []);
     const { data: wishes, loading, error, setData: setWishes } =
         useFetch(wishesApi.getMine, [user?.id]);
 
@@ -29,7 +34,7 @@ function WishlistPage() {
             label: "Spel",
             options: [
                 { value: "", label: "Kies een spel uit de catalogus" },
-                ...(games ?? []).map((game) => ({ value: game.id, label: game.title })),
+                ...(games ?? []).map((game) => ({ value: String(game.id), label: game.title })),
             ],
         },
         {
@@ -37,9 +42,9 @@ function WishlistPage() {
             label: "Prioriteit",
             options: [
                 { value: "", label: "Kies een prioriteit" },
-                { value: String(WishPriority.High), label: "Hoge prioriteit" },
-                { value: String(WishPriority.Normal), label: "Middelbare prioriteit" },
-                { value: String(WishPriority.Low), label: "Lage prioriteit" },
+                { value: WishPriority.High, label: "Hoge prioriteit" },
+                { value: WishPriority.Normal, label: "Middelbare prioriteit" },
+                { value: WishPriority.Low, label: "Lage prioriteit" },
             ],
         },
         {
@@ -47,10 +52,10 @@ function WishlistPage() {
             label: "Staat",
             options: [
                 { value: "", label: "Kies een staat" },
-                { value: String(WishCondition.New), label: "Nieuw" },
-                { value: String(WishCondition.LikeNew), label: "Zo goed als nieuw" },
-                { value: String(WishCondition.Poor), label: "In slechte staat" },
-                { value: String(WishCondition.Any), label: "Maakt niet uit" },
+                { value: WishCondition.New, label: "Nieuw" },
+                { value: WishCondition.LikeNew, label: "Zo goed als nieuw" },
+                { value: WishCondition.Poor, label: "In slechte staat" },
+                { value: WishCondition.Any, label: "Maakt niet uit" },
             ],
         },
         {
@@ -58,9 +63,9 @@ function WishlistPage() {
             label: "Editie",
             options: [
                 { value: "", label: "Kies een editie" },
-                { value: String(WishEdition.Dutch), label: "Nederlands" },
-                { value: String(WishEdition.English), label: "Engels" },
-                { value: String(WishEdition.Any), label: "Maakt niet uit" },
+                { value: WishEdition.Dutch, label: "Nederlands" },
+                { value: WishEdition.English, label: "Engels" },
+                { value: WishEdition.Any, label: "Maakt niet uit" },
             ],
         },
     ];
@@ -71,9 +76,9 @@ function WishlistPage() {
         try {
             const created = await wishesApi.create({
                 gameId: Number(gameId),
-                priority: Number(priority) as WishPriority,
-                condition: Number(condition) as WishCondition,
-                edition: Number(edition) as WishEdition,
+                priority: priority as WishPriority,
+                condition: condition as WishCondition,
+                edition: edition as WishEdition,
             });
             // Toon de wens pas nadat de API hem in de database heeft opgeslagen.
             setWishes((current) => [...(current ?? []), created]);
@@ -94,11 +99,8 @@ function WishlistPage() {
                 >
                     Voeg spel toe
                 </button>
-                <AddGameForm
-                    fields={wishlistFields}
-                    isOpen={addGameIsOpen}
-                    onAdd={addWish}
-                />
+                <AddGameForm fields={wishlistFields} isOpen={addGameIsOpen} onAdd={addWish} />
+                {gamesError && <p role="alert">Spellen laden mislukt.</p>}
             </AddingForms>
 
             <h2>Mijn wensen</h2>
@@ -109,7 +111,7 @@ function WishlistPage() {
 
             <div className="wish-grid">
                 {/* rendering of wishcards */}
-                {(wishes ?? []).map((wish) => (
+                {[...(wishes ?? [])].sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]).map((wish) => (
                     <WishCard key={wish.id} {...wish} />
                 ))}
             </div>
