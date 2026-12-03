@@ -8,7 +8,7 @@ import styles from "../../components/AddGameForm.module.css";
 import { useState } from "react";
 import * as sessionsApi from "../../api/sessions";
 import type { CreateSessionData } from "../../api/sessions";
-import { useAuth } from "../../auth/useAuth";
+import { errorMessage } from "../../api/http";
 
 const sessionFields: AddGameFormField[] = [
     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
@@ -21,7 +21,6 @@ const sessionFields: AddGameFormField[] = [
     { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
 
 function SessionsPage() {
-    const { user } = useAuth();
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
     const {
         data: sessions,
@@ -34,19 +33,14 @@ function SessionsPage() {
     const [saveError, setSaveError] = useState<string | null>(null);
 
     async function addSession(values: AddGameFormValues) {
-        if (!user) {
-            setSaveError("Je moet ingelogd zijn om een sessie te maken.");
-            return;
-        }
+        // Organisator en eerste deelnemer vult de API in met de ingelogde gebruiker.
         const session: CreateSessionData = {
             title: values.title,
             imageUrl: values.imageUrl,
-            organisator: `${user.name} (${user.email})`,
             date: values.date,
             time: values.time,
             location: values.location,
             room: values.room,
-            participants: [`${user.name} (${user.email})`],
             minPlayers: values.minPlayers,
             maxPlayers: values.maxPlayers,
             status: "ACTIVE"
@@ -58,7 +52,7 @@ function SessionsPage() {
             setSaveError(null);
         } catch (err) {
             setSaveError(
-                err instanceof Error ? err.message : "De sessie kon niet opgeslagen worden",
+                errorMessage(err, "De sessie kon niet opgeslagen worden"),
             );
         }
     }

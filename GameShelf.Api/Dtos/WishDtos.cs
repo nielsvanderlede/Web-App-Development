@@ -15,10 +15,9 @@ public record WishDto
     public bool IsOpen { get; init; }
 }
 
+// Geen UserId: de wens hoort altijd bij de ingelogde gebruiker (uit het token).
 public record CreateWishDto
 {
-    [Range(1, int.MaxValue)]
-    public int UserId { get; init; }
     [Range(1, int.MaxValue)]
     public int GameId { get; init; }
     [Required]

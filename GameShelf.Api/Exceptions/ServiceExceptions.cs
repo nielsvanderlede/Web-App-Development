@@ -15,6 +15,13 @@ public class ValidationFailedException : Exception
     }
 }
 
+// Login failed: unknown user or wrong password (becomes HTTP 401).
+// Both cases get the same message on purpose, so nobody can probe which e-mail addresses exist.
+public class UnauthorizedException : Exception
+{
+    public UnauthorizedException(string message) : base(message) { }
+}
+
 // The request is valid but clashes with existing data (becomes HTTP 409).
 public class ConflictException : Exception
 {

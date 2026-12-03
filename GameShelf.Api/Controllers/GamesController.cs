@@ -1,10 +1,13 @@
 using GameShelf.Api.Dtos;
+using GameShelf.Api.Models;
 using GameShelf.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GameShelf.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")]
 public class GamesController : ControllerBase
 {
@@ -26,6 +29,8 @@ public class GamesController : ControllerBase
         return game is null ? NotFound() : Ok(game);
     }
 
+    // De catalogus beheren mag alleen een manager. Een lid krijgt 403 Forbidden.
+    [Authorize(Roles = Roles.Manager)]
     [HttpPost]
     public async Task<ActionResult<GameDto>> Create(CreateGameDto createGameDto)
     {
@@ -33,6 +38,7 @@ public class GamesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = game.Id }, game);
     }
 
+    [Authorize(Roles = Roles.Manager)]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -40,6 +46,7 @@ public class GamesController : ControllerBase
         return deleted ? NoContent() : NotFound();
     }
 
+    [Authorize(Roles = Roles.Manager)]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, UpdateGameDto updateGameDto)
     {
