@@ -17,6 +17,8 @@ export type CreateCollectionRecordData = {
     gameId: number
     shelfId: number
     condition: Condition
+    status: Status
+    numberOfPlays: number
     note: string
 }
 
@@ -35,7 +37,7 @@ export function toCollectionRecord(raw: CollectionRecordResponse): CollectionRec
 }
 
 export async function getAll(): Promise<CollectionRecord[]> {
-    const response = await fetch(`${baseUrl}/api/collection_records`);
+    const response = await fetch(`${baseUrl}/api/collectionrecords`);
 
     if (!response.ok) {
         throw await errorFromResponse(response);
@@ -45,7 +47,7 @@ export async function getAll(): Promise<CollectionRecord[]> {
 }
 
 export async function getById(id: number): Promise<CollectionRecord> {
-    const response = await fetch(`${baseUrl}/api/collection_records/${id}`);
+    const response = await fetch(`${baseUrl}/api/collectionrecords/${id}`);
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
@@ -54,7 +56,7 @@ export async function getById(id: number): Promise<CollectionRecord> {
 }
 
 export async function create(collectionRecord: CreateCollectionRecordData): Promise<CollectionRecord> {
-    const response = await fetch(`${baseUrl}/api/collection_records`, {
+    const response = await fetch(`${baseUrl}/api/collectionrecords`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -70,7 +72,7 @@ export async function create(collectionRecord: CreateCollectionRecordData): Prom
 
 // The API answers 204 No Content on success, so there is no body to read.
 export async function update(collectionRecord: CollectionRecordResponse): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/collection_records/${collectionRecord.id}`, {
+    const response = await fetch(`${baseUrl}/api/collectionrecords/${collectionRecord.id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -83,7 +85,7 @@ export async function update(collectionRecord: CollectionRecordResponse): Promis
 }
 
 export async function deleteCollectionRecord(id: number): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/collection_records/${id}`, {
+    const response = await fetch(`${baseUrl}/api/collectionrecords/${id}`, {
         method: "DELETE",
     });
     if (!response.ok) {

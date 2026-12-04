@@ -15,7 +15,7 @@ import * as collectionRecordsApi from "../../api/collectionRecords";
 import * as gamesApi from "../../api/games";
 import { errorMessage } from "../../api/http";
 import type { CreateCollectionRecordData } from "../../api/collectionRecords";
-import { Condition } from "./collectionRecordEnums";
+import { Condition, Status } from "./collectionRecordEnums";
 
 export default function CollectionPage() {
     const [addGameIsOpen, setAddGameIsOpen] = useState<boolean>(false);
@@ -112,10 +112,10 @@ export default function CollectionPage() {
         return <p>{shelvesError ?? "Spellen niet gevonden"}</p>
     }
 
-    const gamesOptions: { value: number | undefined; label: string }[] = [{ value: undefined, label: "Kies een spel" }];
+    const gamesOptions: { value: number | undefined; label: string }[] = [{ value: 0, label: "Kies een spel" }];
     games.forEach((game) => gamesOptions.push({ value: Number(game.id), label: game.title }));
 
-    const shelvesOptions: { value: number | undefined; label: string }[] = [{ value: undefined, label: "Kies een plank" }];
+    const shelvesOptions: { value: number | undefined; label: string }[] = [{ value: 0, label: "Kies een plank" }];
     shelves.forEach((shelf) => shelvesOptions.push({ value: Number(shelf.id), label: shelf.title }));
 
     const collectionFields: AddGameFormField[] = [
@@ -159,6 +159,8 @@ export default function CollectionPage() {
             shelfId: Number(values.shelfId),
             gameId: Number(values.gameId),
             condition: condition,
+            status: Status.NOT_PLAYED,
+            numberOfPlays: 0,
             note: values.note
         };
 
