@@ -16,4 +16,6 @@ public class User : IEntity
     [InverseProperty(nameof(Shelf.User))]
     public List<Shelf> Shelves = [];
 
+    // Nieuwe gebruikers zijn altijd lid; een manager wordt alleen via de database/seed aangemaakt.
+    public string Role { get; set; } = Roles.Member;
 }

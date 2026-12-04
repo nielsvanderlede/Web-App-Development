@@ -10,6 +10,7 @@ import AddGameModal from "./AddGameModal";
 import styles from "./Catalogue.module.css";
 import { useFetch } from "../../hooks/useFetch";
 import * as gamesApi from "../../api/games";
+import { useAuth } from "../../auth/useAuth";
 
 const CATEGORIES = [
     "Alle",
@@ -27,6 +28,10 @@ type Category = (typeof CATEGORIES)[number];
 
 export default function CataloguePage() {
     const navigate = useNavigate();
+    const { user } = useAuth();
+    // Alleen een manager beheert de catalogus. Verbergen is geen beveiliging:
+    // de API geeft een lid 403 op POST/PUT/DELETE /api/games.
+    const isManager = user?.role === "manager";
 
     const { data, loading, error, setData } = useFetch<Game[]>(gamesApi.getAll, []);
 
@@ -63,11 +68,13 @@ export default function CataloguePage() {
                 title="Spelcatalogus"
                 subtitle={`${games.length} spellen in de database`}
             >
-                <Button
-                    text="+ Spel toevoegen"
-                    size="lg"
-                    onClick={() => setIsModalOpen(true)}
-                />
+                {isManager && (
+                    <Button
+                        text="+ Spel toevoegen"
+                        size="lg"
+                        onClick={() => setIsModalOpen(true)}
+                    />
+                )}
             </TitleHeader>
 
             <SearchBar
@@ -93,7 +100,7 @@ export default function CataloguePage() {
             </main>
 
             <AddGameModal
-                isOpen={isModalOpen}
+                isOpen={isManager && isModalOpen}
                 onClose={() => setIsModalOpen(false)}
                 onAddGame={handleAddGame}
                 categories={CATEGORIES}

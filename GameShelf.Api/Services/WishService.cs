@@ -2,6 +2,7 @@ using GameShelf.Api.Dtos;
 using GameShelf.Api.Exceptions;
 using GameShelf.Api.Models;
 using GameShelf.Api.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameShelf.Api.Services;
 
@@ -30,7 +31,8 @@ public class WishService : IWishService
     {
         var wishes = await _wishes.GetAllAsync();
         var games = await _games.GetAllAsync();
-        return wishes.Where(wish => wish.UserId == userId)
+        return wishes.Where(wish => wish.UserId == userId && wish.IsOpen)
+            .OrderBy(wish => wish.Priority)
             .Join(games, wish => wish.GameId, game => game.Id, ToDto)
             .ToList();
     }
@@ -43,25 +45,37 @@ public class WishService : IWishService
         return game is null ? null : ToDto(wish, game);
     }
 
-    public async Task<WishDto> CreateAsync(CreateWishDto dto)
+    public async Task<WishDto> CreateAsync(int userId, CreateWishDto dto)
     {
-        if (await _users.GetByIdAsync(dto.UserId) is null)
-            throw new ValidationFailedException(nameof(dto.UserId), "Gebruiker bestaat niet.");
+        // Het token kan nog geldig zijn terwijl het account inmiddels verwijderd is.
+        if (await _users.GetByIdAsync(userId) is null)
+            throw new UnauthorizedException("Je account bestaat niet meer. Log opnieuw in.");
 
         var game = await _games.GetByIdAsync(dto.GameId);
         if (game is null)
             throw new ValidationFailedException(nameof(dto.GameId), "Spel bestaat niet.");
 
+        if ((await _wishes.GetAllAsync()).Any(wish => wish.UserId == userId && wish.GameId == dto.GameId && wish.IsOpen))
+            throw new ConflictException(nameof(dto.GameId), "Dit spel staat al open op je verlanglijst.");
+
         var wish = new Wish
         {
-            UserId = dto.UserId,
+            UserId = userId,
             GameId = dto.GameId,
             Priority = dto.Priority!.Value,
             Condition = dto.Condition!.Value,
-            Edition = dto.Edition!.Value
+            Edition = dto.Edition!.Value,
+            IsOpen = true
         };
         _wishes.Add(wish);
-        await _wishes.SaveChangesAsync();
+        try
+        {
+            await _wishes.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 19 })
+        {
+            throw new ConflictException(nameof(dto.GameId), "Dit spel staat al open op je verlanglijst.");
+        }
         return ToDto(wish, game);
     }
 
@@ -74,6 +88,7 @@ public class WishService : IWishService
         ImageUrl = game.ImageUrl,
         Priority = wish.Priority,
         Condition = wish.Condition,
-        Edition = wish.Edition
+        Edition = wish.Edition,
+        IsOpen = wish.IsOpen
     };
 }

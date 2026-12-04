@@ -1,20 +1,20 @@
 export enum WishPriority {
-    High = 0,
-    Normal = 1,
-    Low = 2,
+    High = "High",
+    Normal = "Normal",
+    Low = "Low",
 }
 
 export enum WishCondition {
-    New = 0,
-    LikeNew = 1,
-    Poor = 2,
-    Any = 3,
+    New = "New",
+    LikeNew = "LikeNew",
+    Poor = "Poor",
+    Any = "Any",
 }
 
 export enum WishEdition {
-    Dutch = 0,
-    English = 1,
-    Any = 2,
+    Dutch = "Dutch",
+    English = "English",
+    Any = "Any",
 }
 
 export type Wish = {
@@ -25,4 +25,5 @@ export type Wish = {
     priority: WishPriority;
     condition: WishCondition;
     edition: WishEdition;
+    isOpen: boolean;
 };

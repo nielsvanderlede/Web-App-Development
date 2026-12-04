@@ -1,5 +1,5 @@
 import type { Session, SessionStatus } from "../types/Session";
-import { baseUrl, errorFromResponse } from "./http";
+import { apiFetch, errorFromResponse } from "./http";
 
 // A session the way the server sends it.
 // DateOnly and TimeOnly are serialized as strings by System.Text.Json.
@@ -18,17 +18,16 @@ type SessionResponse = {
     status: SessionStatus;
 };
 
+// No organisator or participants: the API fills both with the logged-in user (from the token).
 export type CreateSessionData = {
     title: string;
     date: string;
     time: string;
     location: string;
     room: string;
-    participants: string[];
     imageUrl: string;
     minPlayers: string;
     maxPlayers: string;
-    organisator: string;
     status: SessionStatus;
 };
 
@@ -52,10 +51,10 @@ function toSession(raw: SessionResponse): Session {
 
 export async function getAll(search?: string): Promise<Session[]> {
   const url = search
-    ? `${baseUrl}/api/sessions?search=${encodeURIComponent(search)}`
-    : `${baseUrl}/api/sessions`;
+    ? `/api/sessions?search=${encodeURIComponent(search)}`
+    : `/api/sessions`;
 
-  const response = await fetch(url);
+  const response = await apiFetch(url);
   if (!response.ok) {
     throw await errorFromResponse(response);
   }
@@ -64,7 +63,7 @@ export async function getAll(search?: string): Promise<Session[]> {
 }
 
 export async function getById(id: number): Promise<Session> {
-    const response = await fetch(`${baseUrl}/api/sessions/${id}`);
+    const response = await apiFetch(`/api/sessions/${id}`);
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
@@ -73,7 +72,7 @@ export async function getById(id: number): Promise<Session> {
 }
 
 export async function create(session: CreateSessionData): Promise<Session> {
-    const response = await fetch(`${baseUrl}/api/sessions`, {
+    const response = await apiFetch(`/api/sessions`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

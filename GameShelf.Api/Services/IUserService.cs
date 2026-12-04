@@ -11,5 +11,5 @@ public interface IUserService
     Task<bool> UpdateAsync(int id, UpdateUserDto updateUserDto);
     Task<bool> DeleteAsync(int id);
 
-    Task<UserDto?> LoginAsync(string email, string password);
+    Task<LoginResponseDto> LoginAsync(string email, string password);
 }

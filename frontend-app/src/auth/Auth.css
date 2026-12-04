@@ -75,3 +75,40 @@
     margin-top: 20px;
 }
 
+
+/* Registratieformulier: veld + hints/foutmelding als één blok */
+.wrapper .form-field{
+    margin: 30px 0;
+}
+
+.wrapper .form-field .input-box{
+    margin: 0;
+}
+
+.password-rules{
+    list-style: none;
+    margin-top: 10px;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #A5D6A7;
+}
+
+.password-rules li.met{
+    color: white;
+}
+
+.field-error{
+    margin-top: 8px;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #ffb4ab;
+}
+
+.visually-hidden{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

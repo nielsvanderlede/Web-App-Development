@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 import styles from "../../components/AddGameForm.module.css";
 import { useState } from "react";
 import * as shelvesApi from "../../api/shelves";
+import { errorMessage } from "../../api/http";
 
 const collectionFields: AddGameFormField[] = [
     {
@@ -71,7 +72,7 @@ export default function CollectionPage() {
             setSaveError(null);
         } catch (err) {
             setSaveError(
-                err instanceof Error ? err.message : "De plank kon niet opgeslagen worden",
+                errorMessage(err, "De plank kon niet opgeslagen worden"),
             );
         }
     }
@@ -89,7 +90,7 @@ export default function CollectionPage() {
             setSaveError(null);
         } catch (err) {
             setSaveError(
-                err instanceof Error ? err.message : "De plank kon niet opgeslagen worden",
+                errorMessage(err, "De plank kon niet opgeslagen worden"),
             );
         }
     }
@@ -101,7 +102,7 @@ export default function CollectionPage() {
             setSaveError(null);
         } catch (err) {
             setSaveError(
-                err instanceof Error ? err.message : "De plank kon niet verwijderd worden",
+                errorMessage(err, "De plank kon niet verwijderd worden"),
             );
         }
     }

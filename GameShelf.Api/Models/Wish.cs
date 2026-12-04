@@ -14,4 +14,5 @@ public class Wish : IEntity
     public WishPriority Priority { get; set; }
     public WishCondition Condition { get; set; }
     public WishEdition Edition { get; set; }
+    public bool IsOpen { get; set; } = true;
 }

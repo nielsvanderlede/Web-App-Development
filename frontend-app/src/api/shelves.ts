@@ -1,5 +1,5 @@
 import type { Shelf } from "../types/Shelf";
-import { baseUrl, errorFromResponse } from "./http";
+import { apiFetch, errorFromResponse } from "./http";
 
 type ShelfResponse = {
     id: number;
@@ -28,7 +28,7 @@ function toRequestBody(data: ShelfData) {
 }
 
 export async function getAll(): Promise<Shelf[]> {
-    const response = await fetch(`${baseUrl}/api/shelves`);
+    const response = await apiFetch(`/api/shelves`);
 
     if (!response.ok) {
         throw await errorFromResponse(response);
@@ -38,7 +38,7 @@ export async function getAll(): Promise<Shelf[]> {
 }
 
 export async function getById(id: number): Promise<Shelf> {
-    const response = await fetch(`${baseUrl}/api/shelves/${id}`);
+    const response = await apiFetch(`/api/shelves/${id}`);
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
@@ -53,7 +53,7 @@ export async function getShelvesByUserId(userId: number): Promise<Shelf[]> {
 }
 
 export async function create(data: ShelfData): Promise<Shelf> {
-    const response = await fetch(`${baseUrl}/api/shelves`, {
+    const response = await apiFetch(`/api/shelves`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(toRequestBody(data)),
@@ -66,7 +66,7 @@ export async function create(data: ShelfData): Promise<Shelf> {
 }
 
 export async function update(id: number, data: ShelfData): Promise<Shelf> {
-    const response = await fetch(`${baseUrl}/api/shelves/${id}`, {
+    const response = await apiFetch(`/api/shelves/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(toRequestBody(data)),
@@ -79,7 +79,7 @@ export async function update(id: number, data: ShelfData): Promise<Shelf> {
 }
 
 export async function remove(id: number): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/shelves/${id}`, {
+    const response = await apiFetch(`/api/shelves/${id}`, {
         method: "DELETE",
     });
     if (!response.ok) {
