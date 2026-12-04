@@ -8,6 +8,7 @@ import { useFetch } from "../../hooks/useFetch";
 import type { Shelf } from "../../types/Shelf";
 import placeholder from "../../../../images/placeholder.png";
 import Button from "../../components/Button";
+
 interface UserShelfCardProps {
     user: User;
 }
@@ -19,7 +20,7 @@ export default function UserShelvesCard({ user }: UserShelfCardProps) {
         data: shelves,
         loading: loadingWishes,
         error: wishesError,
-    } = useFetch(() => shelvesApi.getShelvesByUserId(paramId), [paramId]);
+    } = useFetch(() => shelvesApi.getMine(), [paramId]);
 
     if (loadingWishes) {
         return <p>Verlanglijst laden...</p>;

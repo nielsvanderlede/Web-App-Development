@@ -34,7 +34,7 @@ export default function UserWishesCard({ user }: UserWishesCardProps) {
         data: wishes,
         loading: loadingWishes,
         error: wishesError,
-    } = useFetch(() => wishesApi.getWishesByUserId(paramId), [paramId]);
+    } = useFetch(() => wishesApi.getMine(), [paramId]);
 
     if (loadingWishes) {
         return <p>Verlanglijst laden...</p>;
