@@ -44,13 +44,13 @@ export default function UserWishesCard({ user }: UserWishesCardProps) {
         return <p>{wishesError ?? "Verlanglijst niet gevonden."}</p>;
     }
     return (
-        <Card hoverable={true} className="profile-container">
+        <Card hoverable={true} className={styles.scrollCard}>
             <div className={styles.profileCard}>
                 <CardHeader>
                     <h3>Verlanglijst</h3>
                 </CardHeader>
 
-                <CardContent className={styles.profileContent}>
+                <CardContent className={styles.scrollContent}>
                 {!wishes || wishes.length === 0 ? (
                     <p>Er zijn geen wishes</p>
                     ) : (

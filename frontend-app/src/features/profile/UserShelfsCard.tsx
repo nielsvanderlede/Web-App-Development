@@ -29,12 +29,12 @@ export default function UserShelvesCard({ user }: UserShelfCardProps) {
         return <p>{wishesError ?? "Verlanglijst niet gevonden."}</p>;
     }
     return (
-        <Card hoverable={true} className="profile-container">
+        <Card hoverable={true} className={styles.scrollCard}>
             <div className={styles.profileCard}>
                 <CardHeader>
                     <h3>Shelfs</h3>
                 </CardHeader>
-                <CardContent>
+                <CardContent className={styles.scrollContent}>
                     {!shelves || shelves.length === 0 ? (
                         <p>Er zijn geen planken</p>
                     ) : (
