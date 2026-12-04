@@ -11,7 +11,7 @@ interface ProfileCardProps {
 
 export default function ProfileCard({ user }: ProfileCardProps) {
     return (
-        <Card hoverable={true} className="profile-container">
+        <Card hoverable={true}>
             <div className={styles.profileCard}>
             <CardImage
                 height="150px"

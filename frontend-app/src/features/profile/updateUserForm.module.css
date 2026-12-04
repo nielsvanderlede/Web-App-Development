@@ -4,27 +4,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 24px;
 }
 
 .header h1 {
     margin: 0;
-    padding: 25px;
 }
 
 .header p {
     color: #537356;
-}
-
-.primaryButton {
-    padding: 10px 14px;
-    margin: 5px;
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-    background: var(--primary-color);
-    border: 1px solid var(--primary-color);
-    border-radius: 10px;
 }
 
 .form {
@@ -34,8 +21,6 @@
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     align-items: end;
     gap: 14px;
-    padding: 20px;
-    margin-bottom: 32px;
     background: white;
 }
 
@@ -43,14 +28,14 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    min-width: 0; /* laat het grid-item krimpen */
+    min-width: 0;
     font-size: 14px;
     font-weight: 600;
 }
 
 .form input {
     width: 100%;
-    box-sizing: border-box; /* padding + border tellen mee in de breedte */
+    box-sizing: border-box;
     min-width: 0;
     min-height: 40px;
     padding: 8px;

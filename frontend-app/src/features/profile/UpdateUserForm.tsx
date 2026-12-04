@@ -1,11 +1,11 @@
 import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import type { FormEvent } from "react";
 import formStyles from "./updateUserForm.module.css";
 import  * as usersApi from "../../api/users"
 import { useParams } from "react-router-dom";
 import { useFetch } from "../../hooks/useFetch";
 import type { UpdateUserData } from "../../api/users";
-import { useAuth } from "../../auth/useAuth";
+import Button from "../../components/Button";
 export type UpdateUserFormValues = Record<string, string>;
 type SaveStatus = { type: "success" | "error"; text: string } | null;
 
@@ -40,14 +40,8 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
     const [saveMessage, setSaveMessage] = useState<SaveStatus>(null);
     const [saving, setSaving] = useState(false);
     const { id } = useParams();
-    const { user: currentUser } = useAuth();
 
     const paramId = Number(id);
-    const isOwnProfile =
-        currentUser !== null &&
-        currentUser !== undefined &&
-        !Number.isNaN(paramId) &&
-        currentUser.id === paramId;
 
     const {
         data: user,
@@ -100,10 +94,6 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
         }
     }
 
-    const visibleFields = isOwnProfile
-    ? fields
-    : fields.filter((field) => field.inputType !== "password");
-
     return (
         <>
             {saveMessage && (
@@ -115,7 +105,7 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
                 </p>
             )}
             <form className={formStyles.form} onSubmit={handleSubmit}>
-                {visibleFields.map((field) => (
+                {fields.map((field) => (
                     <label key={field.name}>
                         {field.label}
                         <input
@@ -123,20 +113,14 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
                             value={values[field.name] ?? ""}
                             placeholder={field.placeholder}
                             min={field.min}
-                            required={isOwnProfile && (field.required ?? true)}
+                            required={field.required ?? true}
                             onChange={(event) =>
                                 setValues({ ...values, [field.name]: event.target.value })
                             }
-                            disabled={!isOwnProfile || (field.disabled ?? false)}
                         />
                     </label>
                 ))}
-
-                {isOwnProfile && (
-                    <button type="submit" className={formStyles.primaryButton} disabled={saving}>
-                        {saving ? "Opslaan..." : submitLabel}
-                    </button>
-                )}
+                <Button text={saving ? "Opslaan..." : submitLabel} disabled={saving} size={"md"}/>
             </form>
         </>
     );

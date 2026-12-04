@@ -1,9 +1,8 @@
 // ProfielCard.tsx
-import Card, { CardContent, CardImage } from "../../components/card";
+import Card from "../../components/card";
 import type { User } from "../../types/User";
 import styles from "./profilePage.module.css";
 import { AddingForms } from "../../components/AddingForms/AddingForms";
-import { Input } from "../../components/Input/Input";
 import type { UpdateUserFormField } from "./UpdateUserForm";
 import UpdateUserForm from "./UpdateUserForm";
 
@@ -44,11 +43,10 @@ export default function UserInfoCard({ user }: UserInfoCardProps) {
     ];
 
     return (
-        <Card hoverable={true} className="profile-container">
+        <Card hoverable={true}>
             <div className={styles.profileCard}>
                 <AddingForms heading="Persoonsgegevens">
                     <UpdateUserForm fields={userFields} onUpdate={() => undefined} />
-
                 </AddingForms>
             </div>
         </Card>
