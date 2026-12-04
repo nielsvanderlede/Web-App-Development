@@ -7,6 +7,7 @@ import * as wishesApi from "../../api/wishes";
 import { useFetch } from "../../hooks/useFetch";
 import type { Wish } from "../../types/Wish";
 import Badge from "../../components/Badge";
+import placeholder from "../../../../images/placeholder.png";
 interface UserWishesCardProps {
     user: User;
 }
@@ -55,8 +56,8 @@ export default function UserWishesCard({ user }: UserWishesCardProps) {
                     ) : (
                         wishes.map((wish: Wish) => (
 
-                            <div key={wish.id} className={styles.profileWishItem}>
-                                <img className={styles.wishImage} src={wish.imageUrl} alt={wish.title} />
+                            <div key={wish.id} className={styles.profileItem}>
+                                <img className={styles.profileItemImage} src={wish.imageUrl || placeholder} alt={wish.title} />
 
                                 <div className={styles.itemInfo}>
                                     <h5>{wish.title}</h5>

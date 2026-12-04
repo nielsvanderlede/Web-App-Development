@@ -20,7 +20,7 @@
     margin: 0 auto;
 }
 
-.profileWishItem {
+.profileItem {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
@@ -28,13 +28,23 @@
     padding: 10px;
 }
 
-.wishImage {
+.profileItemImage {
     width: 50px;
     height: 50px;
     object-fit: cover;
     border-radius: 10px;
 }
 
+.itemInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.itemInfo h5,
+.itemInfo p {
+    margin: 0;
+}
 
 @media (max-width: 900px) {
     .header {
@@ -42,12 +52,6 @@
         flex-direction: column;
     }
 
-    .profileCards {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 700px) {
     .profileCards {
         grid-template-columns: 1fr;
     }
