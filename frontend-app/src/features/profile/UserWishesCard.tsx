@@ -8,6 +8,7 @@ import { useFetch } from "../../hooks/useFetch";
 import type { Wish } from "../../types/Wish";
 import Badge from "../../components/Badge";
 import placeholder from "../../../../images/placeholder.png";
+import Button from "../../components/Button";
 interface UserWishesCardProps {
     user: User;
 }
@@ -46,23 +47,30 @@ export default function UserWishesCard({ user }: UserWishesCardProps) {
     return (
         <Card hoverable={true} className={styles.scrollCard}>
             <div className={styles.profileCard}>
-                <CardHeader>
+            <CardHeader>
+                <div className={styles.wishCardHeader}>
                     <h3>Verlanglijst</h3>
-                </CardHeader>
+                    <Button text="Open" size="sm" navigateTo="/trading" />
+                </div>
+
+                <div className={styles.wishCardHeader}>
+                    <span><h3>Spel</h3></span>
+                    <span><h3>Prioriteit</h3></span>
+                </div>
+            </CardHeader>
 
                 <CardContent className={styles.scrollContent}>
                 {!wishes || wishes.length === 0 ? (
                     <p>Er zijn geen wishes</p>
                     ) : (
                         wishes.map((wish: Wish) => (
-
                             <div key={wish.id} className={styles.profileItem}>
                                 <img className={styles.profileItemImage} src={wish.imageUrl || placeholder} alt={wish.title} />
 
                                 <div className={styles.itemInfo}>
                                     <h5>{wish.title}</h5>
                                     <p>{wish.edition}</p>
-                                    <p>{conditionLabels[wish.condition.toString()]}</p>
+                                    <p>Status: {conditionLabels[wish.condition.toString()]}</p>
                                 </div>
 
                                 {priorityConfig[wish.priority.toString()] &&

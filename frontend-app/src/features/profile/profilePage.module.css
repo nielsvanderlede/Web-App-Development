@@ -73,6 +73,23 @@
 
 }
 
+.wishCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.wishCardHeader span{
+    padding: 0px 15px 0px 15px;
+    font-weight: 200;
+}
+
+.wishCardHeader h3 {
+    margin: 0;
+}
+
 @media (max-width: 900px) {
     .header {
         align-items: flex-start;
