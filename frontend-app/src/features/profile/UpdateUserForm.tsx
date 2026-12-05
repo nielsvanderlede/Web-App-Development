@@ -6,6 +6,7 @@ import { useParams } from "react-router-dom";
 import { useFetch } from "../../hooks/useFetch";
 import type { UpdateUserData } from "../../api/users";
 import Button from "../../components/Button";
+import { useAuth } from "../../auth/useAuth";
 export type UpdateUserFormValues = Record<string, string>;
 type SaveStatus = { type: "success" | "error"; text: string } | null;
 
@@ -40,8 +41,8 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
     const [saveMessage, setSaveMessage] = useState<SaveStatus>(null);
     const [saving, setSaving] = useState(false);
     const { id } = useParams();
-
     const paramId = Number(id);
+    const { updateUser } = useAuth();
 
     const {
         data: user,
@@ -68,20 +69,21 @@ export default function UpdateUserForm({fields, onUpdate, submitLabel = "Opslaan
             return;
         }
 
-        const updateUser: UpdateUserData = {
+        const updatedUser: UpdateUserData = {
             name: values.name,
             email: values.email,
         };
 
         if (values.password) {
-            updateUser.password = values.password;
+            updatedUser.password = values.password;
         }
 
         setSaving(true);
         setSaveMessage(null);
 
         try {
-            await usersApi.update(user.id, updateUser);
+            await usersApi.updateMe(updatedUser);
+            updateUser(updatedUser);
             setSaveMessage({ type: "success", text: "Gebruiker is bijgewerkt." });
             onUpdate(values);
         } catch (error) {
