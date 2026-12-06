@@ -47,6 +47,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null);
     }, []);
 
+    const updateUser = useCallback((changes: Partial<User>) => {
+        setUser((prev) => {
+            if (!prev) return prev;
+            const next = { ...prev, ...changes };
+            localStorage.setItem(USER_KEY, JSON.stringify(next));
+            return next;
+        });
+    }, []);
+
     async function login(data: LoginData): Promise<User> {
         const { token, user: loggedIn } = await usersApi.login(data);
 
@@ -89,7 +98,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, [user, logout]);
 
     return (
-        <AuthContext.Provider value={{ user, login, logout }}>
+        <AuthContext.Provider value={{ user, login, logout, updateUser
+         }}>
             {children}
         </AuthContext.Provider>
     );

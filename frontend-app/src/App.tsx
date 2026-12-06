@@ -16,6 +16,7 @@ import CataloguePage from "./features/catalogue/CataloguePage";
 import ShelfPage from "./features/collection/ShelfPage";
 import { AuthProvider } from "./auth/AuthProvider";
 import ProtectedRoute from "./auth/ProtectedRoute";
+import ProfilePage from "./features/profile/ProfilePage";
 
 function App() {
     return (
@@ -41,6 +42,7 @@ function App() {
                             <Route path="/game/:id" element={<GameDetailPage />} />
                             <Route path="/sessions" element={<SessionsPage />} />
                             <Route path="/session/:id" element={<SessionDetailPage />} />
+                            <Route path="/profile/:id" element={<ProfilePage />} />
                         </Route>
                     </Route>
                 </Routes>

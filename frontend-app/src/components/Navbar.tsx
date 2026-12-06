@@ -46,7 +46,9 @@ export default function Navbar() {
                     </li>
                     <li className="nav-li">
                         <i className="fa-solid fa-user"></i>
-                        <NavLink className="nav-link" to="/profile"> Profiel</NavLink>
+                        {user && (
+                        <NavLink className="nav-link" to={`/profile/${user.id}`}> Profiel</NavLink>
+                        )}
                     </li>
                 </ul>
                 <div className="nav-divider"></div>

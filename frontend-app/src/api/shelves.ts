@@ -1,5 +1,6 @@
 import type { Shelf } from "../types/Shelf";
 import { apiFetch, errorFromResponse } from "./http";
+export const baseUrl = import.meta.env.VITE_API_URL;
 
 type ShelfResponse = {
     id: number;
@@ -44,6 +45,13 @@ export async function getById(id: number): Promise<Shelf> {
     }
     const raw: ShelfResponse = await response.json();
     return toShelf(raw);
+}
+
+// The wishes of the logged-in user.
+export async function getMine(): Promise<Shelf[]> {
+    const response = await apiFetch(`/api/shelves/me`);
+    if (!response.ok) throw await errorFromResponse(response);
+    return await response.json() as Shelf[];
 }
 
 export async function create(data: ShelfData): Promise<Shelf> {

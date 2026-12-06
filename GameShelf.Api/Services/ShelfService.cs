@@ -7,7 +7,8 @@ namespace GameShelf.Api.Services;
 public class ShelfService : IShelfService
 {
     private readonly IRepository<Shelf> _shelves;
-
+    private readonly IRepository<Game> _games;
+    private readonly IRepository<User> _users;
     public ShelfService(IRepository<Shelf> shelves)
     {
         _shelves = shelves;
@@ -16,7 +17,7 @@ public class ShelfService : IShelfService
     public async Task<List<ShelfDto>> GetAllAsync()
     {
         var shelves = await _shelves.GetAllAsync();
-        return shelves.Select(ToDto).ToList();
+        return [.. shelves.Select(ToDto)];
     }
 
     public async Task<ShelfDto?> GetByIdAsync(int id)
@@ -24,13 +25,19 @@ public class ShelfService : IShelfService
         var shelf = await _shelves.GetByIdAsync(id);
         return shelf is null ? null : ToDto(shelf);
     }
-
+    public async Task<List<ShelfDto>> GetShelvesByUserIdAsync(int userId)
+    {
+        var shelves = await _shelves.GetAllAsync();
+        return shelves.Select(ToDto).Where(shelf => shelf.UserId == userId)
+            .ToList();
+    }
     public async Task<ShelfDto> CreateAsync(CreateShelfDto dto)
     {
         Shelf shelf = new Shelf
         {
             Title = dto.Title,
-            ImageUrl = dto.ImageUrl
+            ImageUrl = dto.ImageUrl,
+            UserId = dto.UserId,
         };
 
         _shelves.Add(shelf);
@@ -54,7 +61,8 @@ public class ShelfService : IShelfService
     {
         Id = shelf.Id,
         Title = shelf.Title,
-        ImageUrl = shelf.ImageUrl
+        ImageUrl = shelf.ImageUrl,
+        UserId = shelf.UserId
     };
 
     public async Task<bool> DeleteAsync(int id)
