@@ -17,6 +17,31 @@ namespace GameShelf.Api.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
+            modelBuilder.Entity("GameShelf.Api.Models.Box", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Condition")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Boxes");
+                });
+
             modelBuilder.Entity("GameShelf.Api.Models.Game", b =>
                 {
                     b.Property<int>("Id")
@@ -201,6 +226,25 @@ namespace GameShelf.Api.Migrations
                         .HasFilter("IsOpen = 1");
 
                     b.ToTable("Wishes");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.Box", b =>
+                {
+                    b.HasOne("GameShelf.Api.Models.Game", "Game")
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameShelf.Api.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Shelf", b =>

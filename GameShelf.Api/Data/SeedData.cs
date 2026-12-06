@@ -30,6 +30,11 @@ public static class SeedData
             await AddWishesAsync(context);
         }
 
+        if (!await context.Boxes.AnyAsync())
+        {
+            await AddBoxesAsync(context);
+        }
+
         if (await context.Shelves.AnyAsync())
         {
             return;
@@ -79,6 +84,39 @@ public static class SeedData
                 Priority = WishPriority.Low,
                 Condition = WishCondition.LikeNew,
                 Edition = WishEdition.English
+            }
+        );
+        await context.SaveChangesAsync();
+    }
+
+    // Een paar dozen op de uitleenlijst, van verschillende leden.
+    public static async Task AddBoxesAsync(AppDbContext context)
+    {
+        var member = await context.Users.FirstOrDefaultAsync(u => u.Email == "gebruiker@gmail.com");
+        var manager = await context.Users.FirstOrDefaultAsync(u => u.Email == "beheerder@gmail.com");
+        var catan = await context.Games.FirstOrDefaultAsync(g => g.Title == "Catan");
+        var pandemic = await context.Games.FirstOrDefaultAsync(g => g.Title == "Pandemic");
+        var root = await context.Games.FirstOrDefaultAsync(g => g.Title == "Root");
+        if (member is null || manager is null || catan is null || pandemic is null || root is null) return;
+
+        context.Boxes.AddRange(
+            new Box
+            {
+                UserId = member.Id,
+                GameId = catan.Id,
+                Condition = "Tien jaar oud, doos ingedeukt, alles compleet."
+            },
+            new Box
+            {
+                UserId = member.Id,
+                GameId = pandemic.Id,
+                Condition = "Zo goed als nieuw, één keer gespeeld."
+            },
+            new Box
+            {
+                UserId = manager.Id,
+                GameId = root.Id,
+                Condition = "Hoeken van de doos versleten, kaarten in sleeves."
             }
         );
         await context.SaveChangesAsync();
