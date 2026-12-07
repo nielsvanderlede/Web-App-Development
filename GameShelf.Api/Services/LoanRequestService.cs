@@ -9,15 +9,15 @@ namespace GameShelf.Api.Services;
 public class LoanRequestService : ILoanRequestService
 {
     private readonly IRepository<LoanRequest> _requests;
-    private readonly IRepository<Box> _boxes;
+    private readonly IRepository<CollectionRecord> _collectionRecords;
     private readonly IRepository<Game> _games;
     private readonly IRepository<User> _users;
 
-    public LoanRequestService(IRepository<LoanRequest> requests, IRepository<Box> boxes,
+    public LoanRequestService(IRepository<LoanRequest> requests, IRepository<CollectionRecord> collectionRecords,
         IRepository<Game> games, IRepository<User> users)
     {
         _requests = requests;
-        _boxes = boxes;
+        _collectionRecords = collectionRecords;
         _games = games;
         _users = users;
     }
@@ -29,41 +29,41 @@ public class LoanRequestService : ILoanRequestService
             throw new ForbiddenException("Je kunt alleen je eigen aanvragen bekijken.");
 
         var requests = await _requests.GetAllAsync();
-        var boxes = (await _boxes.GetAllAsync()).ToDictionary(box => box.Id);
+        var collectionRecords = (await _collectionRecords.GetAllAsync()).ToDictionary(collectionRecord => collectionRecord.Id);
         var games = (await _games.GetAllAsync()).ToDictionary(game => game.Id);
         var users = (await _users.GetAllAsync()).ToDictionary(user => user.Id);
         return requests
-            .Where(request => request.UserId == userId && boxes.ContainsKey(request.BoxId))
+            .Where(request => request.UserId == userId && collectionRecords.ContainsKey(request.CollectionRecordId))
             .OrderByDescending(request => request.CreatedAt)
             .Select(request =>
             {
-                var box = boxes[request.BoxId];
-                return ToDto(request, box, games[box.GameId], users[box.UserId]);
+                var collectionRecord = collectionRecords[request.CollectionRecordId];
+                return ToDto(request, collectionRecord, games[collectionRecord.GameId], users[collectionRecord.UserId]);
             })
             .ToList();
     }
 
     // null = onbekende of gearchiveerde doos (404).
-    public async Task<LoanRequestDto?> CreateAsync(int boxId, int userId)
+    public async Task<LoanRequestDto?> CreateAsync(int collectionRecordId, int userId)
     {
         // Het token kan nog geldig zijn terwijl het account inmiddels verwijderd is.
         if (await _users.GetByIdAsync(userId) is null)
             throw new UnauthorizedException("Je account bestaat niet meer. Log opnieuw in.");
 
-        var box = await _boxes.GetByIdAsync(boxId);
-        if (box is null || box.IsArchived) return null;
+        var collectionRecord = await _collectionRecords.GetByIdAsync(collectionRecordId);
+        if (collectionRecord is null || collectionRecord.IsArchived) return null;
 
-        if (box.UserId == userId)
-            throw new ValidationFailedException(nameof(LoanRequest.BoxId), "Je kunt je eigen doos niet aanvragen.");
+        if (collectionRecord.UserId == userId)
+            throw new ValidationFailedException(nameof(LoanRequest.CollectionRecordId), "Je kunt je eigen doos niet aanvragen.");
 
         // Alleen een openstaande (Pending) aanvraag telt; na een afwijzing mag je opnieuw aanvragen.
         if ((await _requests.GetAllAsync()).Any(request =>
-                request.BoxId == boxId && request.UserId == userId && request.Status == LoanRequestStatus.Pending))
-            throw new ValidationFailedException(nameof(LoanRequest.BoxId), "Je hebt al een openstaande aanvraag voor deze doos.");
+                request.CollectionRecordId == collectionRecordId && request.UserId == userId && request.Status == LoanRequestStatus.Pending))
+            throw new ValidationFailedException(nameof(LoanRequest.CollectionRecordId), "Je hebt al een openstaande aanvraag voor deze doos.");
 
         var loanRequest = new LoanRequest
         {
-            BoxId = boxId,
+            CollectionRecordId = collectionRecordId,
             UserId = userId,
             Status = LoanRequestStatus.Pending,
             CreatedAt = DateTime.UtcNow
@@ -76,20 +76,20 @@ public class LoanRequestService : ILoanRequestService
         catch (DbUpdateException ex) when (ex.InnerException is Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 19 })
         {
             // Twee gelijktijdige aanvragen: de unieke index (alleen voor Pending) houdt de tweede tegen.
-            throw new ValidationFailedException(nameof(LoanRequest.BoxId), "Je hebt al een openstaande aanvraag voor deze doos.");
+            throw new ValidationFailedException(nameof(LoanRequest.CollectionRecordId), "Je hebt al een openstaande aanvraag voor deze doos.");
         }
 
-        var game = await _games.GetByIdAsync(box.GameId);
-        var owner = await _users.GetByIdAsync(box.UserId);
-        return ToDto(loanRequest, box, game!, owner!);
+        var game = await _games.GetByIdAsync(collectionRecord.GameId);
+        var owner = await _users.GetByIdAsync(collectionRecord.UserId);
+        return ToDto(loanRequest, collectionRecord, game!, owner!);
     }
 
     // Van de eigenaar alleen id en naam (geen e-mail).
-    private static LoanRequestDto ToDto(LoanRequest request, Box box, Game game, User owner) => new()
+    private static LoanRequestDto ToDto(LoanRequest request, CollectionRecord collectionRecord, Game game, User owner) => new()
     {
         Id = request.Id,
-        Box = new LoanRequestBoxDto { Id = box.Id, Condition = box.Condition, IsArchived = box.IsArchived },
-        Game = new BoxGameDto { Id = game.Id, Title = game.Title, ImageUrl = game.ImageUrl },
+        CollectionRecord = new CollectionRecordDto { Id = collectionRecord.Id, Condition = collectionRecord.Condition, IsArchived = collectionRecord.IsArchived },
+        Game = new GameDto { Id = game.Id, Title = game.Title, ImageUrl = game.ImageUrl },
         Owner = new BoxOwnerDto { Id = owner.Id, Name = owner.Name },
         Status = request.Status,
         // SQLite bewaart geen tijdzone; we slaan altijd UTC op, dus markeer het ook zo (JSON krijgt dan een "Z").

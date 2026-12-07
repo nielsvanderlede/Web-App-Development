@@ -7,17 +7,15 @@ namespace GameShelf.Api.Dtos;
 public record LoanRequestDto
 {
     public int Id { get; init; }
-    public LoanRequestBoxDto Box { get; init; } = null!;
-    public BoxGameDto Game { get; init; } = null!;
+    public CollectionRecordDto CollectionRecord { get; init; } = null!;
+    public GameDto Game { get; init; } = null!;
     public BoxOwnerDto Owner { get; init; } = null!;
     public LoanRequestStatus Status { get; init; }
     public DateTime CreatedAt { get; init; }
 }
 
-public record LoanRequestBoxDto
+public record BoxOwnerDto
 {
     public int Id { get; init; }
-    public string Condition { get; init; } = string.Empty;
-    // true = de eigenaar heeft de doos van de uitleenlijst gehaald.
-    public bool IsArchived { get; init; }
+    public string Name { get; init; } = string.Empty;
 }

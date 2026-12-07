@@ -12,6 +12,7 @@ public record CollectionRecordDto
     public Status Status { get; set; }
     public int NumberOfPlays { get; set; }
     public string Note { get; set; }
+    public bool IsArchived { get; set; }
 }
 
 public record CollectionRecordListDto
@@ -22,6 +23,7 @@ public record CollectionRecordListDto
     public Status Status { get; set; }
     public int NumberOfPlays { get; set; }
     public string Note { get; set; }
+    public bool IsArchived { get; set; }
 }
 
 public record CreateCollectionRecordDto
