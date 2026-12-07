@@ -35,6 +35,11 @@ public static class SeedData
             await AddBoxesAsync(context);
         }
 
+        if (!await context.LoanRequests.AnyAsync())
+        {
+            await AddLoanRequestsAsync(context);
+        }
+
         if (await context.Shelves.AnyAsync())
         {
             return;
@@ -117,6 +122,45 @@ public static class SeedData
                 UserId = manager.Id,
                 GameId = root.Id,
                 Condition = "Hoeken van de doos versleten, kaarten in sleeves."
+            }
+        );
+        await context.SaveChangesAsync();
+    }
+
+    // Een paar aanvragen op de geseede dozen, telkens voor de doos van het andere lid.
+    public static async Task AddLoanRequestsAsync(AppDbContext context)
+    {
+        var member = await context.Users.FirstOrDefaultAsync(u => u.Email == "gebruiker@gmail.com");
+        var manager = await context.Users.FirstOrDefaultAsync(u => u.Email == "beheerder@gmail.com");
+        if (member is null || manager is null) return;
+
+        var catanBox = await context.Boxes.FirstOrDefaultAsync(b => b.UserId == member.Id && b.Game.Title == "Catan");
+        var pandemicBox = await context.Boxes.FirstOrDefaultAsync(b => b.UserId == member.Id && b.Game.Title == "Pandemic");
+        var rootBox = await context.Boxes.FirstOrDefaultAsync(b => b.UserId == manager.Id && b.Game.Title == "Root");
+        if (catanBox is null || pandemicBox is null || rootBox is null) return;
+
+        var now = DateTime.UtcNow;
+        context.LoanRequests.AddRange(
+            new LoanRequest
+            {
+                BoxId = rootBox.Id,
+                UserId = member.Id,
+                Status = LoanRequestStatus.Pending,
+                CreatedAt = now.AddDays(-1)
+            },
+            new LoanRequest
+            {
+                BoxId = pandemicBox.Id,
+                UserId = manager.Id,
+                Status = LoanRequestStatus.Pending,
+                CreatedAt = now.AddDays(-2)
+            },
+            new LoanRequest
+            {
+                BoxId = catanBox.Id,
+                UserId = manager.Id,
+                Status = LoanRequestStatus.Rejected,
+                CreatedAt = now.AddDays(-5)
             }
         );
         await context.SaveChangesAsync();

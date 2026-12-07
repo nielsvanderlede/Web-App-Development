@@ -71,7 +71,7 @@ Content-Type: application/json
 
 { "condition": "x" }
 
-### Eigenaar haalt de doos van de lijst: 204
+### Eigenaar haalt de doos van de lijst: 204 (archiveren: openstaande aanvragen vervallen, afgeronde blijven bestaan)
 DELETE {{baseUrl}}/api/boxes/{{created.response.body.$.id}}
 Authorization: Bearer {{member.response.body.$.token}}
 
