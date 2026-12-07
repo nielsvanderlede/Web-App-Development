@@ -17,38 +17,6 @@ namespace GameShelf.Api.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
-            modelBuilder.Entity("GameShelf.Api.Models.CollectionRecord", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("Condition")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("GameId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Note")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("NumberOfPlays")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("ShelfId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ShelfId");
-
-                    b.ToTable("CollectionRecords");
-                });
-
             modelBuilder.Entity("GameShelf.Api.Models.Game", b =>
                 {
                     b.Property<int>("Id")
@@ -160,7 +128,12 @@ namespace GameShelf.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Shelves");
                 });
@@ -228,17 +201,6 @@ namespace GameShelf.Api.Migrations
                         .HasFilter("IsOpen = 1");
 
                     b.ToTable("Wishes");
-                });
-
-            modelBuilder.Entity("GameShelf.Api.Models.CollectionRecord", b =>
-                {
-                    b.HasOne("GameShelf.Api.Models.Shelf", "Shelf")
-                        .WithMany("CollectionRecords")
-                        .HasForeignKey("ShelfId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Shelf");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Wish", b =>

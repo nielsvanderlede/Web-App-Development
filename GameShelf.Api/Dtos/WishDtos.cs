@@ -19,6 +19,9 @@ public record WishDto
 public record CreateWishDto
 {
     [Range(1, int.MaxValue)]
+    public int UserId { get; init; }
+    [Range(1, int.MaxValue)]
+    public User User { get; set; } = null!;
     public int GameId { get; init; }
     [Required]
     [EnumDataType(typeof(WishPriority))]
