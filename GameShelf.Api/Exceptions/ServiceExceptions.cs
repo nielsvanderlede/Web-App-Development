@@ -22,6 +22,12 @@ public class UnauthorizedException : Exception
     public UnauthorizedException(string message) : base(message) { }
 }
 
+// Logged in, but not allowed to do this to this resource, e.g. not the owner (becomes HTTP 403).
+public class ForbiddenException : Exception
+{
+    public ForbiddenException(string message) : base(message) { }
+}
+
 // The request is valid but clashes with existing data (becomes HTTP 409).
 public class ConflictException : Exception
 {

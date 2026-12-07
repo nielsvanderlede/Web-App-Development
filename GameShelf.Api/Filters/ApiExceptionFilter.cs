@@ -35,6 +35,16 @@ public class ApiExceptionFilter : IExceptionFilter
                 context.ExceptionHandled = true;
                 break;
 
+            case ForbiddenException ex:
+                context.Result = new ObjectResult(new ProblemDetails
+                {
+                    Status = StatusCodes.Status403Forbidden,
+                    Title = ex.Message
+                })
+                { StatusCode = StatusCodes.Status403Forbidden };
+                context.ExceptionHandled = true;
+                break;
+
             case UnauthorizedException ex:
                 context.Result = new ObjectResult(new ProblemDetails
                 {
