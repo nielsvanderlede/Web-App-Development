@@ -30,6 +30,9 @@ namespace GameShelf.Api.Migrations
                     b.Property<int>("GameId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("UserId")
                         .HasColumnType("INTEGER");
 
@@ -40,6 +43,38 @@ namespace GameShelf.Api.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Boxes");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.CollectionRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Condition")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("NumberOfPlays")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ShelfId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ShelfId");
+
+                    b.ToTable("CollectionRecords");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Game", b =>
@@ -87,6 +122,35 @@ namespace GameShelf.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Games");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.LoanRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BoxId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("BoxId", "UserId")
+                        .IsUnique()
+                        .HasFilter("Status = 0");
+
+                    b.ToTable("LoanRequests");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Session", b =>
@@ -273,6 +337,36 @@ namespace GameShelf.Api.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("GameShelf.Api.Models.CollectionRecord", b =>
+                {
+                    b.HasOne("GameShelf.Api.Models.Shelf", "Shelf")
+                        .WithMany("CollectionRecords")
+                        .HasForeignKey("ShelfId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Shelf");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.LoanRequest", b =>
+                {
+                    b.HasOne("GameShelf.Api.Models.Box", "Box")
+                        .WithMany()
+                        .HasForeignKey("BoxId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameShelf.Api.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Box");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("GameShelf.Api.Models.Shelf", b =>
                 {
                     b.HasOne("GameShelf.Api.Models.User", "User")
@@ -320,6 +414,11 @@ namespace GameShelf.Api.Migrations
                     b.Navigation("Game");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.Shelf", b =>
+                {
+                    b.Navigation("CollectionRecords");
                 });
 #pragma warning restore 612, 618
         }

@@ -10,4 +10,6 @@ public class Shelf : IEntity
     public User User { get; set; } = null!;
     public string Title { get; set; } = string.Empty;
     public string ImageUrl { get; set; } = string.Empty;
+    [InverseProperty(nameof(CollectionRecord.Shelf))]
+    public List<CollectionRecord> CollectionRecords { get; set; } = [];
 }

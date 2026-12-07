@@ -16,13 +16,13 @@ public class ShelfService : IShelfService
 
     public async Task<List<ShelfDto>> GetAllAsync()
     {
-        var shelves = await _shelves.GetAllAsync();
-        return [.. shelves.Select(ToDto)];
+        var shelves = await _shelves.GetAllAsync(shelf => shelf.CollectionRecords);
+        return shelves.Select(ToDto).ToList();
     }
 
     public async Task<ShelfDto?> GetByIdAsync(int id)
     {
-        var shelf = await _shelves.GetByIdAsync(id);
+        var shelf = await _shelves.GetByIdAsync(id, shelf => shelf.CollectionRecords);
         return shelf is null ? null : ToDto(shelf);
     }
     public async Task<List<ShelfDto>> GetShelvesByUserIdAsync(int userId)
@@ -57,14 +57,6 @@ public class ShelfService : IShelfService
         return ToDto(shelf);
     }
 
-    private static ShelfDto ToDto(Shelf shelf) => new()
-    {
-        Id = shelf.Id,
-        Title = shelf.Title,
-        ImageUrl = shelf.ImageUrl,
-        UserId = shelf.UserId
-    };
-
     public async Task<bool> DeleteAsync(int id)
     {
         var shelf = await _shelves.GetByIdAsync(id);
@@ -75,4 +67,20 @@ public class ShelfService : IShelfService
 
         return true;
     }
+
+    public static ShelfDto ToDto(Shelf shelf) => new()
+    {
+        Id = shelf.Id,
+        Title = shelf.Title,
+        ImageUrl = shelf.ImageUrl,
+        UserId = shelf.UserId,
+        CollectionRecords = shelf.CollectionRecords.Select(CollectionRecordService.ToCollectionRecordListDto).ToList()
+    };
+
+    public static CollectionRecordShelfDto ToCollectionRecordShelfDto(Shelf shelf) => new()
+    {
+        Id = shelf.Id,
+        Title = shelf.Title,
+        ImageUrl = shelf.ImageUrl
+    };
 }

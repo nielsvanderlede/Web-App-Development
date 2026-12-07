@@ -18,4 +18,8 @@ public class Box : IEntity
 
     // Vrije tekst, bijv. "Tien jaar oud, doos ingedeukt, alles compleet".
     public string Condition { get; set; } = string.Empty;
+
+    // Soft delete: een gearchiveerde doos staat niet meer op de uitleenlijst,
+    // maar blijft bestaan zodat afgeronde aanvragen (Approved/Rejected) bewaard blijven.
+    public bool IsArchived { get; set; }
 }
