@@ -37,4 +37,11 @@ public class WishesController : ControllerBase
         var wish = await _wishes.CreateAsync(User.GetUserId(), dto);
         return CreatedAtAction(nameof(GetById), new { id = wish.Id }, wish);
     }
+
+    [HttpDelete("/api/wishlist/{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _wishes.DeleteAsync(id, User.GetUserId());
+        return deleted ? NoContent() : NotFound();
+    }
 }

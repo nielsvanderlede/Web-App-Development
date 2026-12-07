@@ -8,7 +8,9 @@ import Card, {
     CardFooter,
 } from "../../components/card";
 
-type WishCardProps = Pick<Wish, "title" | "priority" | "condition" | "edition" | "imageUrl">;
+type WishCardProps = Pick<Wish, "id" | "title" | "priority" | "condition" | "edition" | "imageUrl"> & {
+    onDelete: (id: number) => void;
+};
 
 const priorityLabels = {
     [WishPriority.High]: "Hoge prioriteit",
@@ -33,11 +35,13 @@ const editionLabels = {
 };
 
 function WishCard({
+    id,
     title,
     priority,
     condition,
     edition,
     imageUrl,
+    onDelete,
 }: WishCardProps) {
     return (
         <Card hoverable={true} className="wish-card">
@@ -56,6 +60,9 @@ function WishCard({
             </CardContent>
             <CardFooter>
                 <Link to="/trading">Bekijk aanbiedingen</Link>
+                <button type="button" className="wish-delete" onClick={() => onDelete(id)}>
+                    Verwijder
+                </button>
             </CardFooter>
         </Card>
     );
