@@ -49,8 +49,7 @@ public class SessionService : ISessionService
     // De organisator is automatisch de eerste deelnemer.
     public async Task<SessionDto?> CreateAsync(string organisator, CreateSessionDto dto)
     {
-        List<string> participants = [organisator];
-        await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room, dto.MinPlayers, dto.MaxPlayers, participants.Count);
+        await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room, dto.MinPlayers, dto.MaxPlayers);
         var session = new Session
         {
             Title = dto.Title.Trim(),
@@ -72,7 +71,7 @@ public class SessionService : ISessionService
 
     // Business rules that need more than one field or the database.
     // Input-shape rules (required, length, range) live on the DTOs as attributes.
-    private async Task ValidateRulesAsync(string title, DateOnly date, TimeOnly time, string location, string room, int minPlayers, int maxPlayers, int participantCount)
+    private async Task ValidateRulesAsync(string title, DateOnly date, TimeOnly time, string location, string room, int minPlayers, int maxPlayers)
     {
         // Een sessie mag niet in het verleden gepland worden.
         var now = DateTime.Now;
@@ -113,13 +112,6 @@ public class SessionService : ISessionService
             throw new ValidationFailedException(
                 nameof(CreateSessionDto.MaxPlayers),
                 "Maximum aantal spelers mag niet lager zijn dan het minimum.");
-        }
-
-        if (participantCount > maxPlayers)
-        {
-            throw new ValidationFailedException(
-                nameof(CreateSessionDto.MaxPlayers),
-                $"Er zijn {participantCount} deelnemers, maar het maximum is {maxPlayers}.");
         }
 
         // Dezelfde ruimte mag niet twee keer op hetzelfde moment geboekt zijn.

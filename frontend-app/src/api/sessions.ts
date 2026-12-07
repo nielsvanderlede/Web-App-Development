@@ -14,7 +14,7 @@ type SessionResponse = {
     imageUrl: string;
     minPlayers: number;
     maxPlayers: number;
-    organisator: string;
+    organizer: string;
     status: SessionStatus;
     confirmedCount: number;
 };
@@ -70,7 +70,7 @@ function toSession(raw: SessionResponse): Session {
         imageUrl: raw.imageUrl,
         minPlayers: raw.minPlayers,
         maxPlayers: raw.maxPlayers,
-        organisator: raw.organisator,
+        organizer: raw.organizer,
         status: raw.status,
         confirmedCount: raw.confirmedCount
     };
