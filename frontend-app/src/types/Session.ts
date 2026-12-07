@@ -7,10 +7,10 @@ export type Session = {
     time: string;          // "HH:mm" (of "HH:mm:ss")
     location: string;
     room: string;
-    participants: string[];
     imageUrl: string;
     minPlayers: number;
     maxPlayers: number;
     organisator: string;
     status: SessionStatus;
+    confirmedCount: number;
 };

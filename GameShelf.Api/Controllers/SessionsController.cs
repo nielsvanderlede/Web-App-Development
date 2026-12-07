@@ -37,4 +37,11 @@ public class SessionsController : ControllerBase
         var created = await _sessions.CreateAsync(organisator, dto);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<SessionDto>> Update(int id, UpdateSessionDto dto)
+    {
+        var updated = await _sessions.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
 }

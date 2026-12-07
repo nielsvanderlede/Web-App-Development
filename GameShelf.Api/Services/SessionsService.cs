@@ -136,6 +136,16 @@ public class SessionService : ISessionService
                 $"Ruimte \"{room.Trim()}\" in {location.Trim()} is al geboekt op {date:dd-MM-yyyy} om {time:HH:mm}.");
         }
     }
+
+    public async Task<SessionDto?> UpdateAsync(int id, UpdateSessionDto dto)
+    {
+        var session = await _sessions.GetByIdAsync(id);
+        if (session is null) return null;
+
+        session.Status = dto.Status;
+        await _sessions.SaveChangesAsync();
+        return ToDto(session);
+    }
 }
 
 

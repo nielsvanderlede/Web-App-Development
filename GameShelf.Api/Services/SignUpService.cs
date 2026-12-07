@@ -9,9 +9,10 @@ public class SignUpService : ISignUpService
     private readonly IRepository<SignUp> _signUps;
     private readonly IRepository<Session> _sessions;
 
-    public SignUpService(IRepository<SignUp> signUps)
+    public SignUpService(IRepository<SignUp> signUps, IRepository<Session> sessions)
     {
         _signUps = signUps;
+        _sessions = sessions;
     }
 
     public async Task<List<SignUpDto>> GetAllAsync()
@@ -41,7 +42,7 @@ public class SignUpService : ISignUpService
             return null;
 
         int playerCount = session.Participants.Count;
-        bool hasSpot = playerCount == session.MaxPlayers;
+        bool hasSpot = playerCount < session.MaxPlayers;
         var now = DateTime.UtcNow;
 
         SignUp signUp = new()

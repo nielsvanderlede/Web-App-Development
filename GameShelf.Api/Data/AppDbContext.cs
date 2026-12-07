@@ -20,5 +20,9 @@ public class AppDbContext : DbContext
             .HasIndex(wish => new { wish.UserId, wish.GameId })
             .IsUnique()
             .HasFilter("IsOpen = 1");
+
+        modelBuilder.Entity<SignUp>()
+            .HasIndex(s => new { s.SessionId, s.MemberId })
+            .IsUnique();
     }
 }

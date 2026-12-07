@@ -7,6 +7,7 @@ import SessionCard from "./SessionCard";
 import styles from "../../components/AddGameForm.module.css";
 import { useState } from "react";
 import * as sessionsApi from "../../api/sessions";
+import * as signUpsApi from "../../api/signUp";
 import type { CreateSessionData } from "../../api/sessions";
 import { errorMessage } from "../../api/http";
 
@@ -19,6 +20,7 @@ const sessionFields: AddGameFormField[] = [
     { name: "minPlayers", label: "Min. spelers", inputType: "number", min: 1, placeholder: "min aantal spelers" },
     { name: "maxPlayers", label: "Max. spelers", inputType: "number", min: 1, placeholder: "Max aantal spelers" },
     { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
+
 
 function SessionsPage() {
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
@@ -46,15 +48,17 @@ function SessionsPage() {
             status: "ACTIVE"
         };
         try {
-            const created = await sessionsApi.create(session)
+        const sessionCreated = await sessionsApi.create(session);
+        const signUp = await signUpsApi.create(Number(sessionCreated.id));
 
-            setSessions([...(sessions ?? []), created]);
-            setSaveError(null);
-        } catch (err) {
-            setSaveError(
-                errorMessage(err, "De sessie kon niet opgeslagen worden"),
-            );
-        }
+        setSessions([
+            ...(sessions ?? []),
+            { ...sessionCreated, confirmedCount: signUp.status === "Confirmed" ? 1 : 0 },
+        ]);
+        setSaveError(null);
+    } catch (err) {
+        setSaveError(errorMessage(err, "De sessie kon niet opgeslagen worden"));
+    }
     }
 
     return (

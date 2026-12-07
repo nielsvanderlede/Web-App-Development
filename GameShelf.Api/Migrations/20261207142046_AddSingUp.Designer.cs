@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GameShelf.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261207132600_AddSingUp")]
+    [Migration("20261207142046_AddSingUp")]
     partial class AddSingUp
     {
         /// <inheritdoc />
@@ -172,7 +172,7 @@ namespace GameShelf.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("ConfirmedAt")
+                    b.Property<DateTime?>("ConfirmedAt")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("MemberId")
@@ -191,7 +191,8 @@ namespace GameShelf.Api.Migrations
 
                     b.HasIndex("MemberId");
 
-                    b.HasIndex("SessionId");
+                    b.HasIndex("SessionId", "MemberId")
+                        .IsUnique();
 
                     b.ToTable("SignUps");
                 });

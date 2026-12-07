@@ -169,7 +169,7 @@ namespace GameShelf.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("ConfirmedAt")
+                    b.Property<DateTime?>("ConfirmedAt")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("MemberId")
@@ -188,7 +188,8 @@ namespace GameShelf.Api.Migrations
 
                     b.HasIndex("MemberId");
 
-                    b.HasIndex("SessionId");
+                    b.HasIndex("SessionId", "MemberId")
+                        .IsUnique();
 
                     b.ToTable("SignUps");
                 });

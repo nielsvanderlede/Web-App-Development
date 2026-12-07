@@ -1,18 +1,34 @@
-import { useParams } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import styles from "./SessionDetail.module.css";
 import { useFetch } from "../../hooks/useFetch";
 import SessionInfo from "./SessionInfo";
 import SessionParticipants from "./SessionParticipants";
-import SessionRegister from "./SessionRegister";
+import SessionRegister from "./SessionActions";
 import { type Session } from "../../types/Session";
+import type { SignUp } from "../../types/SignUp";
+import { useAuth } from "../../auth/useAuth";
 import * as sessionsApi from "../../api/sessions";
 
 export default function SessionDetailPage() {
     const { id } = useParams();
+    const sessionId = Number(id);
+    const { user } = useAuth();
 
-    const { data: session, loading, error } = useFetch<Session>(
-        () => sessionsApi.getById(Number(id)), []);
+    const { data: session, setData: setSession, loading, error } = useFetch<Session>(
+        () => sessionsApi.getById(sessionId),
+        [sessionId]
+    );
+
+    function handleSignedUp(signUp: SignUp) {
+        if (!session || !user) return;
+
+        if (signUp.status === "Confirmed") {
+            setSession({
+                ...session,
+                participants: [...session.participants, `${user.name} (${user.email})`],
+            });
+        }
+    }
 
     return (
         <>
@@ -33,7 +49,7 @@ export default function SessionDetailPage() {
                         <SessionParticipants session={session} />
                     </div>
                     <div className={styles["session-col-2"]}>
-                        <SessionRegister session={session}/>
+                        <SessionRegister session={session} onSignedUp={handleSignedUp} />
                     </div>
                 </div>
             )}

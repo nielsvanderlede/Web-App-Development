@@ -8,7 +8,7 @@ public record SignUpDto
     public int Id { get; init; }
     public int SessionId { get; init; }
     public int MemberId { get; init; }
-    public SessionStatusType Status { get; init; }
+    public SignUpStatusType Status { get; init; }
     public DateTime SignedUpAt { get; init; }
     public DateTime? ConfirmedAt { get; init; }
 }
@@ -16,5 +16,5 @@ public record SignUpDto
 public record UpdateSignUpDto
 {
     [Required]
-    public SessionStatusType Status { get; init; }
+    public SignUpStatusType Status { get; init; }
 }

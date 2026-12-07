@@ -21,7 +21,7 @@ namespace GameShelf.Api.Migrations
                     MemberId = table.Column<int>(type: "INTEGER", nullable: false),
                     Status = table.Column<int>(type: "INTEGER", nullable: false),
                     SignedUpAt = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    ConfirmedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
+                    ConfirmedAt = table.Column<DateTime>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -46,9 +46,10 @@ namespace GameShelf.Api.Migrations
                 column: "MemberId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_SignUps_SessionId",
+                name: "IX_SignUps_SessionId_MemberId",
                 table: "SignUps",
-                column: "SessionId");
+                columns: new[] { "SessionId", "MemberId" },
+                unique: true);
         }
 
         /// <inheritdoc />
