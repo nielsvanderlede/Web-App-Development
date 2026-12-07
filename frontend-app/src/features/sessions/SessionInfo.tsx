@@ -5,6 +5,7 @@ import type { Session } from "../../types/Session";
 
 interface SessionInfoProps {
     session: Session;
+    organizer: string | undefined;
 }
 
 function formatDate(date: string) {
@@ -19,7 +20,7 @@ function formatTime(time: string) {
     return time.slice(0, 5); // "HH:mm:ss" -> "HH:mm"
 }
 
-export default function SessionInfo({ session }: SessionInfoProps) {
+export default function SessionInfo({ session, organizer }: SessionInfoProps) {
     return (
         <Card className={styles["content-box"]}>
             <CardContent style={{ padding: 0 }}>
@@ -47,7 +48,7 @@ export default function SessionInfo({ session }: SessionInfoProps) {
                                 </tr>
                                 <tr className={styles["session-info-table-row"]}>
                                     <td>{session.location}, {session.room}</td>
-                                    <td>{session.organizer}</td>
+                                    <td>{organizer}</td>
                                 </tr>
                             </tbody>
                         </table>

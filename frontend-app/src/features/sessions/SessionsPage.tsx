@@ -10,6 +10,7 @@ import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
 import type { CreateSessionData } from "../../api/sessions";
 import { errorMessage } from "../../api/http";
+import { useAuth } from "../../auth/useAuth";
 
 const sessionFields: AddGameFormField[] = [
     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
@@ -23,6 +24,7 @@ const sessionFields: AddGameFormField[] = [
 
 
 function SessionsPage() {
+    const { user } = useAuth();
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
     const {
     data: sessions,

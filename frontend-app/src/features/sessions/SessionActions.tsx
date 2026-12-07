@@ -33,7 +33,7 @@ export default function SessionActions({
 
     const mySignUp = signUps.find((s) => s.memberId === user?.id) ?? null;
     const isRegistered = mySignUp !== null;
-    const isOrganisor = user?.name === session.organizer;
+    const isOrganisor = user?.id === session.organizerId;
 
     const confirmedCount = signUps.filter((s) => s.status === "Confirmed").length;
     const isFull = confirmedCount >= session.maxPlayers;

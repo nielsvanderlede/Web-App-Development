@@ -24,7 +24,7 @@ export default function SessionParticipants({ session, signUps }: SessionPartici
     const waiting = signUps
         .filter((s) => s.status === "Waiting")
         .sort((a, b) => new Date(a.signedUpAt).getTime() - new Date(b.signedUpAt).getTime());
-        
+
         return (
         <Card className={styles["content-box"]}>
             <CardHeader>
@@ -41,7 +41,7 @@ export default function SessionParticipants({ session, signUps }: SessionPartici
                                 <i className={`${styles["session-icon"]} fa-solid fa-circle-user fa-xl`}></i>
                                 <span className={styles["participant-info"]}>
                                     <span>{name}</span>
-                                    {name == session.organizer && (
+                                    {s.memberId == session.organizerId && (
                                         <Badge text="Organisator" color="warning" />
                                     )}
                                 </span>
