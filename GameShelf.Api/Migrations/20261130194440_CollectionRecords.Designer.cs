@@ -42,7 +42,8 @@ namespace GameShelf.Api.Migrations
                     b.Property<int>("ShelfId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Status")
+                    b.Property<int>("Status");
+
                     b.Property<bool>("IsArchived")
                         .HasColumnType("INTEGER");
 
@@ -101,35 +102,6 @@ namespace GameShelf.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Games");
-                });
-
-            modelBuilder.Entity("GameShelf.Api.Models.LoanRequest", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("BoxId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId");
-
-                    b.HasIndex("BoxId", "UserId")
-                        .IsUnique()
-                        .HasFilter("Status = 0");
-
-                    b.ToTable("LoanRequests");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Session", b =>
