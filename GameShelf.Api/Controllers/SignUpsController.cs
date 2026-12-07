@@ -57,9 +57,17 @@ public class SignUpsController : ControllerBase
 
     // DELETE /api/sessions/1/signups/5
     [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(int sessionId, int id)
     {
-        var deleted = await _signUps.DeleteAsync(id);
-        return deleted ? NoContent() : NotFound();
+        var signUp = await _signUps.GetByIdAsync(id);
+        if (signUp is null || signUp.SessionId != sessionId)
+            return NotFound();
+
+        // Alleen eigen inschrijving (of organisator/admin) mag verwijderd worden
+        if (signUp.MemberId != User.GetUserId())
+            return Forbid();
+
+        await _signUps.DeleteAsync(id);
+        return NoContent();
     }
 }

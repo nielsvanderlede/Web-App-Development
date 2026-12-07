@@ -35,14 +35,19 @@ public class SignUpService : ISignUpService
 
     public async Task<SignUpDto?> CreateAsync(int sessionId, int memberId)
     {
-        //Get session
         var session = await _sessions.GetByIdAsync(sessionId);
-        var signUps = await _signUps.GetAllAsync();
-        if(session is null)
+        if (session is null)
             return null;
 
-        int playerCount = signUps.Where(s => s.SessionId == sessionId).ToList().Count;
-        bool hasSpot = playerCount < session.MaxPlayers;
+        var signUps = await _signUps.GetAllAsync();
+        var sessionSignUps = signUps.Where(s => s.SessionId == sessionId).ToList();
+
+        // Voorkom dubbele inschrijving
+        if (sessionSignUps.Any(s => s.MemberId == memberId))
+            return null; // of gooi een exception / geef een Conflict terug
+
+        int confirmedCount = sessionSignUps.Count(s => s.Status == SignUpStatusType.Confirmed);
+        bool hasSpot = confirmedCount < session.MaxPlayers;
         var now = DateTime.UtcNow;
 
         SignUp signUp = new()
@@ -75,9 +80,30 @@ public class SignUpService : ISignUpService
         var signUp = await _signUps.GetByIdAsync(id);
         if (signUp is null) return false;
 
-        _signUps.Delete(signUp);
-        await _signUps.SaveChangesAsync();
+        bool wasConfirmed = signUp.Status == SignUpStatusType.Confirmed;
+        int sessionId = signUp.SessionId;
 
+        _signUps.Delete(signUp);
+
+        // Alleen doorschuiven als een bevestigde deelnemer wegging
+        if (wasConfirmed)
+        {
+            var all = await _signUps.GetAllAsync();
+            var next = all
+                .Where(s => s.SessionId == sessionId
+                        && s.Status == SignUpStatusType.Waiting
+                        && s.Id != id)
+                .OrderBy(s => s.SignedUpAt)
+                .FirstOrDefault();
+
+            if (next is not null)
+            {
+                next.Status = SignUpStatusType.Confirmed;
+                next.ConfirmedAt = DateTime.UtcNow;
+            }
+        }
+
+        await _signUps.SaveChangesAsync();
         return true;
     }
 

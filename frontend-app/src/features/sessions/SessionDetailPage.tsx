@@ -36,8 +36,9 @@ export default function SessionDetailPage() {
         setSignUps((prev) => [...prev, created]);
     }
 
-    function handleCancelledSignUp(signUpId: number) {
-        setSignUps((prev) => prev.filter((s) => Number(s.id) !== signUpId));
+    async function handleCancelledSignUp() {
+        const updated = await signUpsApi.getBySessionId(sessionId);
+        setSignUps(updated);
     }
 
     return (

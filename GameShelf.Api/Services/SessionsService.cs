@@ -41,13 +41,13 @@ public class SessionService : ISessionService
         ImageUrl = session.ImageUrl,
         MinPlayers = session.MinPlayers,
         MaxPlayers = session.MaxPlayers,
-        Organizer = session.Organizer,
+        OrganizerId = session.OrganizerId,
         Status = session.Status,
     };
 
     // organisator komt van de controller, uit het token van de ingelogde gebruiker.
     // De organisator is automatisch de eerste deelnemer.
-    public async Task<SessionDto?> CreateAsync(string organisator, CreateSessionDto dto)
+    public async Task<SessionDto?> CreateAsync(CreateSessionDto dto, int organizerId)
     {
         await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room, dto.MinPlayers, dto.MaxPlayers);
         var session = new Session
@@ -57,10 +57,10 @@ public class SessionService : ISessionService
             Time = dto.Time,
             Location = dto.Location,
             Room = dto.Room,
+            OrganizerId = organizerId,
             ImageUrl = dto.ImageUrl,
             MinPlayers = dto.MinPlayers,
             MaxPlayers = dto.MaxPlayers,
-            Organizer = dto.Organizer,
             Status = dto.Status
         };
 

@@ -21,8 +21,11 @@ export default function SessionParticipants({ session, signUps }: SessionPartici
     const getName = (memberId: number) => memberNames.get(memberId) ?? "Onbekend";
 
     const confirmed = signUps.filter((s) => s.status === "Confirmed");
-    const waiting = signUps.filter((s) => s.status === "Waiting");
-    return (
+    const waiting = signUps
+        .filter((s) => s.status === "Waiting")
+        .sort((a, b) => new Date(a.signedUpAt).getTime() - new Date(b.signedUpAt).getTime());
+        
+        return (
         <Card className={styles["content-box"]}>
             <CardHeader>
                 <CardTitle as="h3">

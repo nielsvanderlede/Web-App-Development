@@ -30,11 +30,11 @@ public class SessionsController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<SessionDto>> Create(CreateSessionDto dto)
+    public async Task<ActionResult<SessionDto>> Create(CreateSessionDto dto, int organizerId)
     {
         // Zelfde "Naam (e-mail)"-label als de frontend gebruikt om te zien of je al ingeschreven bent.
-        var organisator = User.GetUserName();
-        var created = await _sessions.CreateAsync(organisator, dto);
+        var organisator = User.GetUserId();
+        var created = await _sessions.CreateAsync(dto, organizerId);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 

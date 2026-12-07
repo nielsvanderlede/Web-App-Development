@@ -11,6 +11,6 @@ public class Session : IEntity
     public string ImageUrl { get; set; } = string.Empty;
     public int MinPlayers { get; set; }
     public int MaxPlayers { get; set; }
-    public string Organizer { get; set; } = string.Empty;
+    public int OrganizerId { get; set; }
     public StatusTypes Status { get; set; } = StatusTypes.ACTIVE;
 }
