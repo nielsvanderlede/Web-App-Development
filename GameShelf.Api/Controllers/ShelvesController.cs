@@ -1,10 +1,13 @@
 using GameShelf.Api.Dtos;
 using GameShelf.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using GameShelf.Api.Extensions; 
 
 namespace GameShelf.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")]
 public class ShelvesController : ControllerBase
 {
@@ -40,10 +43,22 @@ public class ShelvesController : ControllerBase
         return updated is null ? NotFound() : Ok(updated);
     }
 
+    // De planken van de ingelogde gebruiker (id uit het token, niet uit de URL).
+    [HttpGet("me")]
+    public async Task<ActionResult<List<ShelfDto>>> GetMine()
+        => Ok(await _shelves.GetShelvesByUserIdAsync(User.GetUserId()));
+
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _shelves.DeleteAsync(id);
         return deleted ? NoContent() : NotFound();
+    }
+
+    [HttpGet("{id:int}/collection_records")]
+    public async Task<ActionResult<List<CollectionRecordListDto>>> GetCollectionRecords(int id)
+    {
+        var shelf = await _shelves.GetByIdAsync(id);
+        return shelf is null ? NotFound() : Ok(shelf.CollectionRecords);
     }
 }

@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 import { Input } from "../components/Input/Input";
 import { useAuth } from "./useAuth";
+import { errorMessage } from "../api/http";
 
 export default function LoginPage() {
     const navigate = useNavigate();
@@ -23,7 +24,7 @@ export default function LoginPage() {
             await login({ email, password });
             navigate("/dashboard");
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Inloggen is mislukt.");
+            setError(errorMessage(err, "Inloggen is mislukt."));
         } finally {
             setSubmitting(false);
         }

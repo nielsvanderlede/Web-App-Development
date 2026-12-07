@@ -1,0 +1,102 @@
+.profileCards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 320px; /* pas aan op de hoogte van je ProfileCard/UserInfoCard */
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.profileCard {
+    padding: 25px;
+}
+
+.profileContent{
+    text-align: center;
+}
+
+.profileItem {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.profileItemImage {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.itemInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.itemInfo h5,
+.itemInfo p {
+    margin: 0;
+}
+
+/* Voor wishes en shelves: vult de card, maar bepaalt de rijhoogte niet */
+.scrollCard {
+    min-height: 0;
+    height: 100%;
+}
+
+.scrollCard > .profileCard {
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.scrollContent {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.profilePicture {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.roundContainer {
+    border-radius: 50%;
+    overflow: hidden;
+    width: 150px;
+    margin: 0 auto;
+    margin-bottom: 25px;
+
+}
+
+.wishCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.wishCardHeader span{
+    padding: 0px 15px 0px 15px;
+    font-weight: 200;
+}
+
+.wishCardHeader h3 {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profileCards {
+        grid-template-columns: 1fr;
+    }
+}

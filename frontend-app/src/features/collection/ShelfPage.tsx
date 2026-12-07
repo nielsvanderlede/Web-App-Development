@@ -5,36 +5,26 @@ import catalogueStyles from "../catalogue/Catalogue.module.css";
 import styles from "../../components/AddGameForm.module.css"
 import { useParams } from "react-router-dom";
 import { useState } from "react";
-import AddGameForm, { type AddGameFormField } from "../../components/AddGameForm";
+import AddGameForm, { type AddGameFormField, type AddGameFormValues } from "../../components/AddGameForm";
 import { AddingForms } from "../../components/AddingForms/AddingForms";
-import * as gamesApi from "../../api/games";
 import * as shelvesApi from "../../api/shelves";
-
-const collectionFields: AddGameFormField[] = [
-    {
-        name: "game",
-        label: "Spel",
-        options: [
-            { value: "", label: "Kies een spel uit de catalogus" },
-            { value: "testspel", label: "testspel" },
-            { value: "testspel2", label: "testspel2" },
-        ],
-    },
-    {
-        name: "condition",
-        label: "Staat",
-        options: [
-            { value: "", label: "Kies een staat" },
-            { value: "Nieuw", label: "Nieuw" },
-            { value: "Zo goed als nieuw", label: "Zo goed als nieuw" },
-            { value: "In slechte staat", label: "In slechte staat" },
-        ],
-    },
-];
+import * as gamesApi from "../../api/games";
+import * as collectionRecordsApi from "../../api/collectionRecords";
+import { Condition, Status } from "./collectionRecordEnums";
+import type { CreateCollectionRecordData } from "../../api/collectionRecords";
+import { errorMessage } from "../../api/http";
 
 export default function ShelfPage() {
     const { id } = useParams();
     const [addGameIsOpen, setAddGameIsOpen] = useState(false);
+    const [saveError, setSaveError] = useState<string | null>(null);
+
+    const {
+        data: collectionRecords,
+        loading: loadingCollectionRecords,
+        error: collectionRecordsError,
+        setData: setCollectionRecords
+    } = useFetch(() => shelvesApi.getCollectionRecords(Number(id)), []);
 
     const {
         data: games,
@@ -56,12 +46,59 @@ export default function ShelfPage() {
         return <p>{shelfError ?? "Plank niet gevonden."}</p>;
     }
 
-    if (loadingGames) {
+    if (loadingCollectionRecords || loadingGames) {
         return <p>Spellen laden...</p>;
     }
 
-    if (gamesError || !games) {
-        return <p>{gamesError ?? "Spellen niet gevonden."}</p>;
+    if (collectionRecordsError || !collectionRecords || gamesError || !games) {
+        return <p>{collectionRecordsError ?? "Spellen niet gevonden."}</p>;
+    }
+
+    const gamesOptions: { value: number | undefined; label: string }[] = [{ value: undefined, label: "Kies een spel" }];
+    games.forEach((game) => gamesOptions.push({ value: Number(game.id), label: game.title }));
+
+    const collectionFields: AddGameFormField[] = [
+        {
+            name: "game",
+            label: "Spel",
+            options: gamesOptions
+        },
+        {
+            name: "condition",
+            label: "Staat",
+            options: [
+                { value: undefined, label: "Kies een staat" },
+                { value: Condition.NEW, label: "Nieuw" },
+                { value: Condition.GOOD_AS_NEW, label: "Zo goed als nieuw" },
+                { value: Condition.BAD, label: "Slecht" },
+            ],
+        },
+        {
+            name: "note",
+            label: "Notitie",
+            placeholder: "Notitie"
+        }
+    ];
+
+    async function addCollectionRecord(values: AddGameFormValues) {
+        const collectionRecordData: CreateCollectionRecordData = {
+            shelfId: Number(id),
+            gameId: Number(values.game),
+            condition: Number(values.condition) as Condition,
+            status: Status.NOT_PLAYED,
+            numberOfPlays: 0,
+            note: values.note
+        };
+
+        try {
+            const collectionRecord = await collectionRecordsApi.create(collectionRecordData);
+            setCollectionRecords([...collectionRecords!, collectionRecord]);
+            setSaveError(null);
+        } catch (err) {
+            setSaveError(
+                errorMessage(err, "Het spel kon niet opgeslagen worden"),
+            );
+        }
     }
 
     return (
@@ -73,16 +110,18 @@ export default function ShelfPage() {
                     onClick={() => setAddGameIsOpen(!addGameIsOpen) }
                 >Voeg spel toe</button>
 
-                <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={() => undefined} />
+                <AddGameForm fields={collectionFields} isOpen={addGameIsOpen} onAdd={addCollectionRecord} />
             </AddingForms>
+
+            {saveError && <p>{saveError}</p>}
 
             <main className={catalogueStyles.gameCatalogueContainer}>
                 {loadingGames ? (
                     <div className={catalogueStyles.loading}><i className="fa-solid fa-spinner fa-spin-pulse"></i> Bezig met ophalen van de spellen</div>
                 ) : gamesError ? (
                     <div className={catalogueStyles.error}><i className="fa-solid fa-exclamation-triangle"></i> Kon de spellen niet ophalen</div>
-                ) : (
-                    <GameList filteredGames={games!} />
+                    ) : (
+                    <GameList filteredGames={collectionRecords.map(collectionRecord => games.filter(game => Number(collectionRecord.gameId) == Number(game.id))[0])} />
                 )}
             </main>
         </>

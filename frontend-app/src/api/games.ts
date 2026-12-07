@@ -1,5 +1,5 @@
 import type { Game } from "../types/Game";
-import { baseUrl, errorFromResponse } from "./http";
+import { apiFetch, errorFromResponse } from "./http";
 
 // A game the way the server sends it (for now: public/games.json).
 export type GameResponse = {
@@ -20,7 +20,7 @@ export type GameResponse = {
 // Every page passes this to useFetch, so no page maps games itself.
 function toGame(raw: GameResponse): Game {
     return {
-        id: String(raw.id),
+        id: Number(raw.id),
         title: raw.title,
         publisher: raw.publisher,
         year: raw.year,
@@ -35,7 +35,7 @@ function toGame(raw: GameResponse): Game {
 }
 
 export async function getAll(): Promise<Game[]> {
-    const response = await fetch(`${baseUrl}/api/games`);
+    const response = await apiFetch(`/api/games`);
 
     if (!response.ok) {
         throw await errorFromResponse(response);
@@ -45,7 +45,7 @@ export async function getAll(): Promise<Game[]> {
 }
 
 export async function getById(id: number): Promise<Game> {
-    const response = await fetch(`${baseUrl}/api/games/${id}`);
+    const response = await apiFetch(`/api/games/${id}`);
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
@@ -54,7 +54,7 @@ export async function getById(id: number): Promise<Game> {
 }
 
 export async function create(game: GameResponse): Promise<Game> {
-    const response = await fetch(`${baseUrl}/api/games`, {
+    const response = await apiFetch(`/api/games`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -70,7 +70,7 @@ export async function create(game: GameResponse): Promise<Game> {
 
 // The API answers 204 No Content on success, so there is no body to read.
 export async function update(game: GameResponse): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/games/${game.id}`, {
+    const response = await apiFetch(`/api/games/${game.id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -83,7 +83,7 @@ export async function update(game: GameResponse): Promise<void> {
 }
 
 export async function deleteGame(id: number): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/games/${id}`, {
+    const response = await apiFetch(`/api/games/${id}`, {
         method: "DELETE",
     });
     if (!response.ok) {

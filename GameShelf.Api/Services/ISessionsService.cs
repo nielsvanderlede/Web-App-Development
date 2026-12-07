@@ -6,5 +6,5 @@ public interface ISessionService
 {
     Task<List<SessionDto>> GetAllAsync();
     Task<SessionDto?> GetByIdAsync(int id);
-    Task<SessionDto?> CreateAsync(CreateSessionDto createSessionDto);
+    Task<SessionDto?> CreateAsync(string organisator, CreateSessionDto createSessionDto);
 }

@@ -10,6 +10,7 @@ import * as wishesApi from "../../api/wishes";
 import * as gamesApi from "../../api/games";
 import type { Game } from "../../types/Game";
 import { useAuth } from "../../auth/useAuth";
+import { errorMessage } from "../../api/http";
 import { WishPriority, WishCondition, WishEdition } from "../../types/Wish";
 
 const priorityOrder = {
@@ -25,7 +26,7 @@ function WishlistPage() {
     const { data: games, error: gamesError } = useFetch<Game[]>(gamesApi.getAll, []);
 
     const { data: wishes, loading, error, setData: setWishes } =
-        useFetch(() => wishesApi.getWishesByUserId(user!.id), [user?.id]);
+        useFetch(wishesApi.getMine, [user?.id]);
 
     const wishlistFields: AddGameFormField[] = [
         {
@@ -71,11 +72,9 @@ function WishlistPage() {
 
     async function addWish(values: AddGameFormValues) {
         const { gameId, priority, condition, edition } = values;
-        if (!user) return;
         setSaveError(null);
         try {
             const created = await wishesApi.create({
-                userId: user.id,
                 gameId: Number(gameId),
                 priority: priority as WishPriority,
                 condition: condition as WishCondition,
@@ -85,7 +84,7 @@ function WishlistPage() {
             setWishes((current) => [...(current ?? []), created]);
             setAddGameIsOpen(false);
         } catch (err) {
-            setSaveError(err instanceof Error ? err.message : "Wens opslaan mislukt.");
+            setSaveError(errorMessage(err, "Wens opslaan mislukt."));
         }
     }
 

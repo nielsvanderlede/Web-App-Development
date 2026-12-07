@@ -1,0 +1,65 @@
+### Auth-regels testen (VS Code REST Client of JetBrains HTTP Client)
+### Seed-gebruikers: gebruiker@gmail.com (member) en beheerder@gmail.com (manager), wachtwoord "wachtwoord".
+
+@baseUrl = http://localhost:5001
+
+### Zonder token: 401
+GET {{baseUrl}}/api/games
+
+### Fout wachtwoord: 401 "Ongeldig e-mailadres of wachtwoord."
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "gebruiker@gmail.com", "password": "fout" }
+
+### Inloggen als lid
+# @name member
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "gebruiker@gmail.com", "password": "wachtwoord" }
+
+### Inloggen als manager
+# @name manager
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "beheerder@gmail.com", "password": "wachtwoord" }
+
+### Wie ben ik? (uit het token)
+GET {{baseUrl}}/api/users/me
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Lid mag de catalogus lezen: 200
+GET {{baseUrl}}/api/games
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Lid mag geen spel toevoegen: 403
+POST {{baseUrl}}/api/games
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "title": "Testspel", "publisher": "Test", "year": 2024, "description": "Test", "categories": ["Familie"], "imageUrl": "", "minPlayers": 2, "maxPlayers": 4, "playingTime": "30 min", "rating": 3 }
+
+### Manager mag wel een spel toevoegen: 201
+# @name created
+POST {{baseUrl}}/api/games
+Authorization: Bearer {{manager.response.body.$.token}}
+Content-Type: application/json
+
+{ "title": "Testspel", "publisher": "Test", "year": 2024, "description": "Test", "categories": ["Familie"], "imageUrl": "", "minPlayers": 2, "maxPlayers": 4, "playingTime": "30 min", "rating": 3 }
+
+### Lid mag geen spel verwijderen: 403
+DELETE {{baseUrl}}/api/games/{{created.response.body.$.id}}
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Manager mag wel verwijderen: 204
+DELETE {{baseUrl}}/api/games/{{created.response.body.$.id}}
+Authorization: Bearer {{manager.response.body.$.token}}
+
+### Wens komt altijd bij de ingelogde gebruiker, ook met een andere userId in de body
+POST {{baseUrl}}/api/wishes
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "userId": 999, "gameId": 1, "priority": "High", "condition": "New", "edition": "Dutch" }

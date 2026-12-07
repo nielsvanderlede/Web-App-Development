@@ -1,0 +1,80 @@
+### Uitleenlijst (dozen) testen (VS Code REST Client of JetBrains HTTP Client)
+### Seed-gebruikers: gebruiker@gmail.com (member) en beheerder@gmail.com (manager), wachtwoord "wachtwoord".
+
+@baseUrl = http://localhost:5001
+
+### Zonder token: 401
+GET {{baseUrl}}/api/boxes
+
+### Inloggen als lid
+# @name member
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "gebruiker@gmail.com", "password": "wachtwoord" }
+
+### Inloggen als manager (hier gewoon een ander lid)
+# @name other
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "beheerder@gmail.com", "password": "wachtwoord" }
+
+### Uitleenlijst: alle dozen van alle leden, eigenaar zonder e-mail: 200
+GET {{baseUrl}}/api/boxes
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Doos aanbieden: 201. De eigenaar komt uit het token; userId in de body wordt genegeerd
+# @name created
+POST {{baseUrl}}/api/boxes
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "userId": 999, "gameId": 9, "condition": "Tien jaar oud, doos ingedeukt, alles compleet." }
+
+### Onbekend spel: 400 met veldfout GameId
+POST {{baseUrl}}/api/boxes
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 9999, "condition": "Prima staat" }
+
+### Lege staat: 400 met veldfout Condition
+POST {{baseUrl}}/api/boxes
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 1, "condition": "" }
+
+### Een ander lid wijzigt de staat: 403
+PUT {{baseUrl}}/api/boxes/{{created.response.body.$.id}}
+Authorization: Bearer {{other.response.body.$.token}}
+Content-Type: application/json
+
+{ "condition": "Niet van mij" }
+
+### Een ander lid verwijdert de doos: 403
+DELETE {{baseUrl}}/api/boxes/{{created.response.body.$.id}}
+Authorization: Bearer {{other.response.body.$.token}}
+
+### Eigenaar wijzigt de staat: 200
+PUT {{baseUrl}}/api/boxes/{{created.response.body.$.id}}
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "condition": "Doos gerepareerd, alles compleet." }
+
+### Onbekende doos: 404
+PUT {{baseUrl}}/api/boxes/9999
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "condition": "x" }
+
+### Eigenaar haalt de doos van de lijst: 204 (archiveren: openstaande aanvragen vervallen, afgeronde blijven bestaan)
+DELETE {{baseUrl}}/api/boxes/{{created.response.body.$.id}}
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Nogmaals verwijderen: 404
+DELETE {{baseUrl}}/api/boxes/{{created.response.body.$.id}}
+Authorization: Bearer {{member.response.body.$.token}}

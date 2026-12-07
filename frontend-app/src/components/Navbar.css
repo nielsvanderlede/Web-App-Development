@@ -50,3 +50,17 @@
 .nav-profile p {
     margin: 0;
 }
+
+.nav-logout {
+    margin-top: 15px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: rgb(246, 246, 246);
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-logout:hover {
+    text-decoration: underline;
+}

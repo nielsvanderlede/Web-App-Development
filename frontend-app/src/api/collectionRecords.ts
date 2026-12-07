@@ -1,0 +1,94 @@
+import type { Condition, Status } from "../features/collection/collectionRecordEnums";
+import type { CollectionRecord } from "../types/CollectionRecord";
+import { baseUrl, errorFromResponse } from "./http";
+
+// A collectionRecord the way the server sends it.
+export type CollectionRecordResponse = {
+    id: number
+    gameId: number
+    shelfId: number
+    condition: Condition
+    status: Status
+    numberOfPlays: number
+    note: string
+};
+
+export type CreateCollectionRecordData = {
+    gameId: number
+    shelfId: number
+    condition: Condition
+    status: Status
+    numberOfPlays: number
+    note: string
+}
+
+// The one place where the server's shape is translated into ours.
+// Every page passes this to useFetch, so no page maps collectionRecords itself.
+export function toCollectionRecord(raw: CollectionRecordResponse): CollectionRecord {
+    return {
+        id: raw.id,
+        gameId: raw.gameId,
+        shelfId: raw.shelfId,
+        condition: raw.condition,
+        status: raw.status,
+        numberOfPlays: raw.numberOfPlays,
+        note: raw.note
+    };
+}
+
+export async function getAll(): Promise<CollectionRecord[]> {
+    const response = await fetch(`${baseUrl}/api/collectionrecords`);
+
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+    const raw: CollectionRecordResponse[] = await response.json();
+    return raw.map(toCollectionRecord);
+}
+
+export async function getById(id: number): Promise<CollectionRecord> {
+    const response = await fetch(`${baseUrl}/api/collectionrecords/${id}`);
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+    const raw: CollectionRecordResponse = await response.json();
+    return toCollectionRecord(raw);
+}
+
+export async function create(collectionRecord: CreateCollectionRecordData): Promise<CollectionRecord> {
+    const response = await fetch(`${baseUrl}/api/collectionrecords`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(collectionRecord),
+    });
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+    const raw: CollectionRecordResponse = await response.json();
+    return toCollectionRecord(raw);
+}
+
+// The API answers 204 No Content on success, so there is no body to read.
+export async function update(collectionRecord: CollectionRecordResponse): Promise<void> {
+    const response = await fetch(`${baseUrl}/api/collectionrecords/${collectionRecord.id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(collectionRecord),
+    });
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+}
+
+export async function deleteCollectionRecord(id: number): Promise<void> {
+    const response = await fetch(`${baseUrl}/api/collectionrecords/${id}`, {
+        method: "DELETE",
+    });
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+}

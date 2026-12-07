@@ -20,6 +20,9 @@ public record UserDto
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
+
+    // Alleen zodat de frontend knoppen kan verbergen; de server controleert de rol uit het token.
+    public string Role { get; set; } = string.Empty;
 }
 
 public record CreateUserDto
@@ -64,4 +67,12 @@ public record LoginDto
 
     [Required(ErrorMessage = "Wachtwoord is verplicht.")]
     public string Password { get; set; } = string.Empty;
+}
+
+// Antwoord op een geslaagde login: het token dat de frontend bij elk verzoek meestuurt,
+// plus de gegevens die de frontend toont (naam, id). Nooit het wachtwoord(-hash).
+public record LoginResponseDto
+{
+    public string Token { get; init; } = string.Empty;
+    public UserDto User { get; init; } = new();
 }

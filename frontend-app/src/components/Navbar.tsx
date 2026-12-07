@@ -1,10 +1,17 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import "./Navbar.css";
-import type { User } from "../types/User";
-export default function Navbar() {
+import { useAuth } from "../auth/useAuth";
 
-    const userRaw = localStorage.getItem("user");
-    const user = userRaw ? (JSON.parse(userRaw) as User) : null;    return (
+export default function Navbar() {
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
+
+    function handleLogout() {
+        logout(); // wist het token
+        navigate("/", { replace: true });
+    }
+
+    return (
         <div className="nav-container">
             <nav>
                 <header className="nav-header">
@@ -39,7 +46,9 @@ export default function Navbar() {
                     </li>
                     <li className="nav-li">
                         <i className="fa-solid fa-user"></i>
-                        <NavLink className="nav-link" to="/profile"> Profiel</NavLink>
+                        {user && (
+                        <NavLink className="nav-link" to={`/profile/${user.id}`}> Profiel</NavLink>
+                        )}
                     </li>
                 </ul>
                 <div className="nav-divider"></div>
@@ -50,6 +59,9 @@ export default function Navbar() {
                         <p className="nav-p">{user.name} <br />Lid #{user.id}</p>
                         )}
                     </div>
+                    <button type="button" className="nav-logout" onClick={handleLogout}>
+                        <i className="fa-solid fa-right-from-bracket"></i> Uitloggen
+                    </button>
                 </footer>
             </nav>
         </div>

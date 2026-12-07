@@ -45,21 +45,22 @@ public class WishService : IWishService
         return game is null ? null : ToDto(wish, game);
     }
 
-    public async Task<WishDto> CreateAsync(CreateWishDto dto)
+    public async Task<WishDto> CreateAsync(int userId, CreateWishDto dto)
     {
-        if (await _users.GetByIdAsync(dto.UserId) is null)
-            throw new ValidationFailedException(nameof(dto.UserId), "Gebruiker bestaat niet.");
+        // Het token kan nog geldig zijn terwijl het account inmiddels verwijderd is.
+        if (await _users.GetByIdAsync(userId) is null)
+            throw new UnauthorizedException("Je account bestaat niet meer. Log opnieuw in.");
 
         var game = await _games.GetByIdAsync(dto.GameId);
         if (game is null)
             throw new ValidationFailedException(nameof(dto.GameId), "Spel bestaat niet.");
 
-        if ((await _wishes.GetAllAsync()).Any(wish => wish.UserId == dto.UserId && wish.GameId == dto.GameId && wish.IsOpen))
+        if ((await _wishes.GetAllAsync()).Any(wish => wish.UserId == userId && wish.GameId == dto.GameId && wish.IsOpen))
             throw new ConflictException(nameof(dto.GameId), "Dit spel staat al open op je verlanglijst.");
 
         var wish = new Wish
         {
-            UserId = dto.UserId,
+            UserId = userId,
             GameId = dto.GameId,
             Priority = dto.Priority!.Value,
             Condition = dto.Condition!.Value,
