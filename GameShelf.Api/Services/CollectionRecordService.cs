@@ -35,13 +35,15 @@ public class CollectionRecordService : ICollectionRecordService
 
         var collectionRecord = new CollectionRecord
         {
+            UserId = dto.UserId,
             GameId = dto.GameId,
             ShelfId = dto.ShelfId,
             Shelf = shelf[0],
             Condition = (Condition)dto.Condition,
             Status = (Status)dto.Status,
             NumberOfPlays = dto.NumberOfPlays,
-            Note = dto.Note
+            Note = dto.Note,
+            IsArchived = false
         };
 
         _collectionRecords.Add(collectionRecord);

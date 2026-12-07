@@ -14,6 +14,7 @@ export type CollectionRecordResponse = {
 };
 
 export type CreateCollectionRecordData = {
+    userId: number
     gameId: number
     shelfId: number
     condition: Condition

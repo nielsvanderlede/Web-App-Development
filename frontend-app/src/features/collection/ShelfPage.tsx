@@ -4,7 +4,7 @@ import GameList from "../catalogue/GameList";
 import catalogueStyles from "../catalogue/Catalogue.module.css";
 import styles from "../../components/AddGameForm.module.css"
 import { useParams } from "react-router-dom";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import AddGameForm, { type AddGameFormField, type AddGameFormValues } from "../../components/AddGameForm";
 import { AddingForms } from "../../components/AddingForms/AddingForms";
 import * as shelvesApi from "../../api/shelves";
@@ -13,11 +13,13 @@ import * as collectionRecordsApi from "../../api/collectionRecords";
 import { Condition, Status } from "./collectionRecordEnums";
 import type { CreateCollectionRecordData } from "../../api/collectionRecords";
 import { errorMessage } from "../../api/http";
+import { AuthContext } from "../../auth/AuthContext";
 
 export default function ShelfPage() {
     const { id } = useParams();
     const [addGameIsOpen, setAddGameIsOpen] = useState(false);
     const [saveError, setSaveError] = useState<string | null>(null);
+    const user = useContext(AuthContext)!.user;
 
     const {
         data: collectionRecords,
@@ -82,6 +84,7 @@ export default function ShelfPage() {
 
     async function addCollectionRecord(values: AddGameFormValues) {
         const collectionRecordData: CreateCollectionRecordData = {
+            userId: user!.id,
             shelfId: Number(id),
             gameId: Number(values.game),
             condition: Number(values.condition) as Condition,
