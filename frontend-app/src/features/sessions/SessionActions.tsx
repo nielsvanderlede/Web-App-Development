@@ -9,6 +9,7 @@ import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
 import { errorMessage } from "../../api/http";
 import { useFetch } from "../../hooks/useFetch";
+import { useNavigate } from "react-router-dom";
 
 interface SessionRegisterProps {
     session: Session;
@@ -22,6 +23,7 @@ export default function SessionActions({ session, onSignedUp }: SessionRegisterP
     const [error, setError] = useState<string | null>(null);
     const startsAt = new Date(`${session.date}T${session.time}`);
     const isExpired = startsAt < new Date();
+    const navigate = useNavigate();
 
     const { data: signUps } = useFetch<SignUp[]>(
         () => signUpsApi.getBySessionId(Number(session.id)),
@@ -59,6 +61,7 @@ export default function SessionActions({ session, onSignedUp }: SessionRegisterP
         try{
             session.status = "ARCHIVED";
             await sessionsApi.update(Number(session.id), session);
+            navigate("/sessions");
         } catch (err) {
             setError(errorMessage(err, "Annuleren is niet gelukt"));
         }

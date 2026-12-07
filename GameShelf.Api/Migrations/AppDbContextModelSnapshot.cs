@@ -116,10 +116,6 @@ namespace GameShelf.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.PrimitiveCollection<string>("Participants")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("Room")
                         .IsRequired()
                         .HasColumnType("TEXT");

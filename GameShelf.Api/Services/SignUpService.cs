@@ -37,11 +37,11 @@ public class SignUpService : ISignUpService
     {
         //Get session
         var session = await _sessions.GetByIdAsync(sessionId);
-
+        var signUps = await _signUps.GetAllAsync();
         if(session is null)
             return null;
 
-        int playerCount = session.Participants.Count;
+        int playerCount = signUps.Where(s => s.SessionId == sessionId).ToList().Count;
         bool hasSpot = playerCount < session.MaxPlayers;
         var now = DateTime.UtcNow;
 

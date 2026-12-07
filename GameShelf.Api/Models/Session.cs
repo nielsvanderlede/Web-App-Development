@@ -8,7 +8,6 @@ public class Session : IEntity
     public TimeOnly Time { get; set; }
     public string Location { get; set; } = string.Empty;
     public string Room { get; set; } = string.Empty;
-    public List<string> Participants { get; set; } = [];
     public string ImageUrl { get; set; } = string.Empty;
     public int MinPlayers { get; set; }
     public int MaxPlayers { get; set; }

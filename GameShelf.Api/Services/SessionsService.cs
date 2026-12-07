@@ -17,7 +17,11 @@ public class SessionService : ISessionService
     public async Task<List<SessionDto>> GetAllAsync()
     {
         var sessions = await _sessions.GetAllAsync();
-        return sessions.Select(ToDto).ToList();
+
+        return sessions
+            .Where(s => s.Status != StatusTypes.ACTIVE)
+            .Select(ToDto)
+            .ToList();
     }
 
     public async Task<SessionDto?> GetByIdAsync(int id)
@@ -34,7 +38,6 @@ public class SessionService : ISessionService
         Time = session.Time,
         Location = session.Location,
         Room = session.Room,
-        Participants = session.Participants,
         ImageUrl = session.ImageUrl,
         MinPlayers = session.MinPlayers,
         MaxPlayers = session.MaxPlayers,
@@ -55,7 +58,6 @@ public class SessionService : ISessionService
             Time = dto.Time,
             Location = dto.Location,
             Room = dto.Room,
-            Participants = participants,
             ImageUrl = dto.ImageUrl,
             MinPlayers = dto.MinPlayers,
             MaxPlayers = dto.MaxPlayers,
