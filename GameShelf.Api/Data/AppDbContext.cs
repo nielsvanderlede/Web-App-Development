@@ -11,6 +11,7 @@ public class AppDbContext : DbContext
     public DbSet<Shelf> Shelves => Set<Shelf>();
     public DbSet<Session> Sessions => Set<Session>();
     public DbSet<Wish> Wishes => Set<Wish>();
+    public DbSet<Offer> Offers => Set<Offer>();
     public DbSet<CollectionRecord> CollectionRecords => Set<CollectionRecord>();
     public DbSet<Box> Boxes => Set<Box>();
     public DbSet<LoanRequest> LoanRequests => Set<LoanRequest>();

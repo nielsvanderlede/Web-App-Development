@@ -8,7 +8,10 @@ import Card, {
     CardFooter,
 } from "../../components/card";
 
-type WishCardProps = Pick<Wish, "title" | "priority" | "condition" | "edition" | "imageUrl">;
+type WishCardProps = Pick<Wish, "title" | "priority" | "condition" | "edition" | "imageUrl"> & {
+    onOffer?: () => void;
+    offerIsOpen?: boolean;
+};
 
 const priorityLabels = {
     [WishPriority.High]: "Hoge prioriteit",
@@ -38,6 +41,8 @@ function WishCard({
     condition,
     edition,
     imageUrl,
+    onOffer,
+    offerIsOpen,
 }: WishCardProps) {
     return (
         <Card hoverable={true} className="wish-card">
@@ -55,7 +60,13 @@ function WishCard({
                 <span className="Edition">Editie: {editionLabels[edition]}</span>
             </CardContent>
             <CardFooter>
-                <Link to="/trading">Bekijk aanbiedingen</Link>
+                {onOffer ? (
+                    <button type="button" onClick={onOffer} aria-expanded={offerIsOpen}>
+                        Aanbod doen
+                    </button>
+                ) : (
+                    <Link to="/trading">Bekijk aanbiedingen</Link>
+                )}
             </CardFooter>
         </Card>
     );
