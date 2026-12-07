@@ -25,14 +25,26 @@ const sessionFields: AddGameFormField[] = [
 function SessionsPage() {
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
     const {
-        data: sessions,
+    data: sessions,
         loading,
         error,
         setData: setSessions,
     } = useFetch<Session[]>(
-        sessionsApi.getAll, []);
+        async () => {
+            const sessions = await sessionsApi.getAll();
+
+            return await Promise.all(
+                sessions.map(async session => ({
+                    ...session,
+                    signUps: await signUpsApi.getBySessionId(Number(session.id))
+                }))
+            );
+        },
+        []
+    );
 
     const [saveError, setSaveError] = useState<string | null>(null);
+
 
     async function addSession(values: AddGameFormValues) {
         // Organisator en eerste deelnemer vult de API in met de ingelogde gebruiker.
@@ -49,11 +61,12 @@ function SessionsPage() {
         };
         try {
         const sessionCreated = await sessionsApi.create(session);
-        const signUp = await signUpsApi.create(Number(sessionCreated.id));
-
         setSessions([
             ...(sessions ?? []),
-            { ...sessionCreated, confirmedCount: signUp.status === "Confirmed" ? 1 : 0 },
+            {
+                ...sessionCreated,
+                signUps: []
+            },
         ]);
         setSaveError(null);
     } catch (err) {

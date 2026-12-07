@@ -1,6 +1,7 @@
-import type { SessionData } from "react-router-dom";
 import type { Session, SessionStatus } from "../types/Session";
 import { apiFetch, errorFromResponse } from "./http";
+import type { SignUp } from "../types/SignUp";
+import type { SessionData } from "react-router-dom";
 
 // A session the way the server sends it.
 // DateOnly and TimeOnly are serialized as strings by System.Text.Json.
@@ -17,6 +18,7 @@ type SessionResponse = {
     organizer: string;
     status: SessionStatus;
     confirmedCount: number;
+    signUps: SignUp[];
 };
 
 export type CreateSessionData = {
@@ -72,7 +74,7 @@ function toSession(raw: SessionResponse): Session {
         maxPlayers: raw.maxPlayers,
         organizer: raw.organizer,
         status: raw.status,
-        confirmedCount: raw.confirmedCount
+        signUps: raw.signUps ?? []
     };
 }
 

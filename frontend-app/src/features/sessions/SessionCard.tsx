@@ -4,9 +4,6 @@ import "./Sessions.css";
 import placeholder from "../../assets/images/placeholder.png";
 import Card, { CardContent, CardImage } from "../../components/card";
 import type { Session } from "../../types/Session";
-import * as signUpsApi from "../../api/signUp";
-import { useFetch } from "../../hooks/useFetch";
-import type { SignUp } from "../../types/SignUp";
 interface SessionCardProps {
     session: Session;
 }
@@ -23,12 +20,6 @@ function formatTime(time: string) {
 }
 
 export default function SessionCard({ session }: SessionCardProps) {
-    const { data: signUps } = useFetch<SignUp[]>(
-        () => signUpsApi.getBySessionId(Number(session.id)),
-        [session.id]
-    );
-    const confirmedCount =
-        signUps?.filter((s) => s.status === "Confirmed").length ?? 0;
     return (
         <Link to={`/session/${session.id}`}>
             <Card hoverable={true} className="session-container">
@@ -58,7 +49,7 @@ export default function SessionCard({ session }: SessionCardProps) {
                         </div>
                         <div className="session-player-size">
                             <p>
-                                {confirmedCount}/{session.maxPlayers} spelers
+                                {session.signUps.length}/{session.maxPlayers} spelers
                             </p>
                         </div>
                     </CardContent>

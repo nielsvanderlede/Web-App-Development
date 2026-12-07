@@ -1,10 +1,12 @@
+import type { SignUp } from "./SignUp";
+
 export type SessionStatus = "ACTIVE" | "INACTIVE" | "ARCHIVED";
 
 export type Session = {
     id: string;
     title: string;
-    date: string;          // "YYYY-MM-DD"
-    time: string;          // "HH:mm" (of "HH:mm:ss")
+    date: string;
+    time: string;
     location: string;
     room: string;
     imageUrl: string;
@@ -12,5 +14,5 @@ export type Session = {
     maxPlayers: number;
     organizer: string;
     status: SessionStatus;
-    confirmedCount: number;
+    signUps: SignUp[];
 };

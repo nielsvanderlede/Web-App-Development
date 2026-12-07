@@ -7,12 +7,15 @@ import * as signUpsApi from "../../api/signUp";
 import * as usersApi from "../../api/users";
 import type { SignUp } from "../../types/SignUp";
 import type { User } from "../../types/User";
+import { useAuth } from "../../auth/useAuth";
 
 interface SessionParticipantsProps {
     session: Session;
 }
 
 export default function SessionParticipants({ session }: SessionParticipantsProps) {
+    const { user } = useAuth();
+
     const { data: signUps } = useFetch<SignUp[]>(
         () => signUpsApi.getBySessionId(Number(session.id)),
         [session.id]
@@ -45,7 +48,7 @@ export default function SessionParticipants({ session }: SessionParticipantsProp
                                 <i className={`${styles["session-icon"]} fa-solid fa-circle-user fa-xl`}></i>
                                 <span className={styles["participant-info"]}>
                                     <span>{name}</span>
-                                    {members?.findIndex(member => member.name === name) == 0 && (
+                                    {s.memberId == user?.id && (
                                         <Badge text="Organisator" color="warning" />
                                     )}
                                 </span>
