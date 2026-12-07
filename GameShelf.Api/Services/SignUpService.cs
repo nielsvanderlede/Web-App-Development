@@ -7,6 +7,7 @@ namespace GameShelf.Api.Services;
 public class SignUpService : ISignUpService
 {
     private readonly IRepository<SignUp> _signUps;
+    private readonly IRepository<Session> _sessions;
 
     public SignUpService(IRepository<SignUp> signUps)
     {
@@ -31,12 +32,25 @@ public class SignUpService : ISignUpService
         return signUps.Select(ToDto).Where(signUp => signUp.SessionId == sessionId).ToList();
     }
 
-    public async Task<SignUpDto> CreateAsync(CreateSignUpDto dto)
+    public async Task<SignUpDto?> CreateAsync(int sessionId, int memberId)
     {
+        //Get session
+        var session = await _sessions.GetByIdAsync(sessionId);
+
+        if(session is null)
+            return null;
+
+        int playerCount = session.Participants.Count;
+        bool hasSpot = playerCount == session.MaxPlayers;
+        var now = DateTime.UtcNow;
+
         SignUp signUp = new()
         {
-            SessionId = dto.SessionId,
-            MemberId = dto.MemberId
+            SessionId = sessionId,
+            MemberId = memberId,
+            SignedUpAt = now,
+            Status = hasSpot ? SignUpStatusType.Confirmed : SignUpStatusType.Waiting,
+            ConfirmedAt = hasSpot ? now : null
         };
 
         _signUps.Add(signUp);

@@ -11,8 +11,8 @@ public class SignUp : IEntity
     public int MemberId { get; set; }
     [ForeignKey(nameof(MemberId))]
     public User Member { get; set; } = null!;
-    public SessionStatusType Status { get; set; }
+    public SignUpStatusType Status { get; set; }
     public DateTime SignedUpAt { get; set; }
-    public DateTime ConfirmedAt { get; set; }
+    public DateTime? ConfirmedAt { get; set; }
 
 }
