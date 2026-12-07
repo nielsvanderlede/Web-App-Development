@@ -28,8 +28,8 @@ public record CreateCollectionRecordDto
 {
     public int GameId { get; set; }
     public int ShelfId { get; set; }
-    public Condition Condition { get; set; }
-    public Status Status { get; set; }
+    public int Condition { get; set; }
+    public int Status { get; set; }
     public int NumberOfPlays { get; set; }
     public string Note { get; set; }
 }

@@ -109,14 +109,14 @@ export default function CollectionPage() {
     }
 
     if (gamesError || !games) {
-        return <p>{shelvesError ?? "Spellen niet gevonden"}</p>
+        return <p>{gamesError ?? "Spellen niet gevonden"}</p>
     }
 
-    const gamesOptions: { value: number | undefined; label: string }[] = [{ value: 0, label: "Kies een spel" }];
+    const gamesOptions: { value: number; label: string }[] = [{ value: 0, label: "Kies een spel" }];
     games.forEach((game) => gamesOptions.push({ value: Number(game.id), label: game.title }));
 
     const shelvesOptions: { value: number | undefined; label: string }[] = [{ value: 0, label: "Kies een plank" }];
-    shelves.forEach((shelf) => shelvesOptions.push({ value: Number(shelf.id), label: shelf.title }));
+    shelves.forEach((shelf) => shelvesOptions.push({ value: shelf.id, label: shelf.title }));
 
     const collectionFields: AddGameFormField[] = [
         {
@@ -147,22 +147,16 @@ export default function CollectionPage() {
     ];
 
     async function addCollectionRecord(values: AddGameFormValues) {
-        let condition = Condition.BAD;
-
-        for (const key in Condition) {
-            if (Condition[key as keyof typeof Condition] == values.condition) {
-                condition = Condition[key as keyof typeof Condition];
-            }
-        }
-
         const collectionRecord: CreateCollectionRecordData = {
-            shelfId: Number(values.shelfId),
-            gameId: Number(values.gameId),
-            condition: condition,
+            shelfId: Number(values.shelf),
+            gameId: Number(values.game),
+            condition: Number(values.condition) as Condition,
             status: Status.NOT_PLAYED,
             numberOfPlays: 0,
             note: values.note
         };
+
+        console.log(collectionRecord);
 
         try {
             await collectionRecordsApi.create(collectionRecord)

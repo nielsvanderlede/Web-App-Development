@@ -1,3 +1,4 @@
+using GameShelf.Api.Controllers;
 using GameShelf.Api.Dtos;
 using GameShelf.Api.Exceptions;
 using GameShelf.Api.Models;
@@ -8,10 +9,12 @@ namespace GameShelf.Api.Services;
 public class CollectionRecordService : ICollectionRecordService
 {
     private readonly IRepository<CollectionRecord> _collectionRecords;
+    private readonly IRepository<Shelf> _shelves;
 
-    public CollectionRecordService(IRepository<CollectionRecord> collectionRecords)
+    public CollectionRecordService(IRepository<CollectionRecord> collectionRecords, IRepository<Shelf> shelves)
     {
         _collectionRecords = collectionRecords;
+        _shelves = shelves;
     }
 
     public async Task<List<CollectionRecordDto>> GetAllAsync()
@@ -28,12 +31,15 @@ public class CollectionRecordService : ICollectionRecordService
 
     public async Task<CollectionRecordDto?> CreateAsync(CreateCollectionRecordDto dto)
     {
+        var shelf = await _shelves.FindAsync(shelf => shelf.Id == dto.ShelfId);
+
         var collectionRecord = new CollectionRecord
         {
             GameId = dto.GameId,
             ShelfId = dto.ShelfId,
-            Condition = dto.Condition,
-            Status = dto.Status,
+            Shelf = shelf[0],
+            Condition = (Condition)dto.Condition,
+            Status = (Status)dto.Status,
             NumberOfPlays = dto.NumberOfPlays,
             Note = dto.Note
         };

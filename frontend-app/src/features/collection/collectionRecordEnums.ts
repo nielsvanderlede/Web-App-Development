@@ -1,11 +1,11 @@
 export enum Condition {
-    NEW = "Nieuw",
-    GOOD_AS_NEW = "Zo goed als nieuw",
-    BAD = "Slecht"
+    NEW,
+    GOOD_AS_NEW,
+    BAD
 }
 
 export enum Status {
-    NOT_PLAYED = "Not played",
-    IN_PROGRESS = "In progress",
-    PLAYED = "Played"
+    NOT_PLAYED,
+    IN_PROGRESS,
+    PLAYED
 }
