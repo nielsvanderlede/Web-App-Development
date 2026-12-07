@@ -13,15 +13,6 @@ public record SignUpDto
     public DateTime? ConfirmedAt { get; init; }
 }
 
-public record CreateSignUpDto
-{
-    [Required]
-    public int SessionId { get; init; }
-
-    [Required]
-    public int MemberId { get; init; }
-}
-
 public record UpdateSignUpDto
 {
     [Required]
