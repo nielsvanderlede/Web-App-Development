@@ -24,6 +24,7 @@ builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddScoped<IWishService, WishService>();
 builder.Services.AddScoped<ICollectionRecordService, CollectionRecordService>();
 builder.Services.AddScoped<IBoxService, BoxService>();
+builder.Services.AddScoped<ILoanRequestService, LoanRequestService>();
 builder.Services.AddControllers(options =>
     options.Filters.Add<GameShelf.Api.Filters.ApiExceptionFilter>())
     .AddJsonOptions(o =>
