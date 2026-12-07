@@ -8,47 +8,53 @@ import { useAuth } from "../../auth/useAuth";
 import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
 import { errorMessage } from "../../api/http";
-import { useFetch } from "../../hooks/useFetch";
 import { useNavigate } from "react-router-dom";
 
-interface SessionRegisterProps {
+interface SessionActionsProps {
     session: Session;
+    signUps: SignUp[];
     onSignedUp: (signUp: SignUp) => void;
+    onCancelledSignUp: (signUpId: number) => void;
 }
 
-export default function SessionActions({ session, onSignedUp }: SessionRegisterProps) {
+export default function SessionActions({
+    session,
+    signUps,
+    onSignedUp,
+    onCancelledSignUp,
+}: SessionActionsProps) {
     const { user } = useAuth();
-    const [mySignUp, setMySignUp] = useState<SignUp | null>(null);
+    const navigate = useNavigate();
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
     const startsAt = new Date(`${session.date}T${session.time}`);
     const isExpired = startsAt < new Date();
-    const navigate = useNavigate();
 
-    const { data: signUps } = useFetch<SignUp[]>(
-        () => signUpsApi.getBySessionId(Number(session.id)),
-        [session.id]
-    );
-
-    const isRegistered = signUps?.find(s => s.memberId === user?.id);
+    const mySignUp = signUps.find((s) => s.memberId === user?.id) ?? null;
+    const isRegistered = mySignUp !== null;
     const isOrganisor = user?.name === session.organizer;
-    const isFull = false;
-    // const isFull = session.participants.length >= session.maxPlayers;
+
+    const confirmedCount = signUps.filter((s) => s.status === "Confirmed").length;
+    const isFull = confirmedCount >= session.maxPlayers;
 
     const headerText = isExpired
         ? "Sessie verlopen"
-        : isRegistered
-        ? "Je bent ingeschreven"
-        : isFull
-            ? "Sessie is vol"
-            : "Schrijf je in!";
+        : isOrganisor
+            ? "Beheer sessie"
+            : isRegistered
+                ? mySignUp?.status === "Waiting"
+                    ? "Je staat op de wachtlijst"
+                    : "Je bent ingeschreven"
+                : isFull
+                    ? "Sessie is vol"
+                    : "Schrijf je in!";
 
     async function handleSignUp() {
         setSubmitting(true);
         setError(null);
         try {
             const created = await signUpsApi.create(Number(session.id));
-            setMySignUp(created);
             onSignedUp(created);
         } catch (err) {
             setError(errorMessage(err, "Inschrijven is niet gelukt"));
@@ -57,14 +63,29 @@ export default function SessionActions({ session, onSignedUp }: SessionRegisterP
         }
     }
 
-    async function cancelSession() {
+    async function handleCancelSignUp() {
+        if (!mySignUp) return;
+        setSubmitting(true);
         setError(null);
-        try{
-            session.status = "ARCHIVED";
-            await sessionsApi.update(Number(session.id), session);
-            navigate("/sessions");
+        try {
+            await signUpsApi.remove(Number(session.id), Number(mySignUp.id));
+            onCancelledSignUp(Number(mySignUp.id));
         } catch (err) {
             setError(errorMessage(err, "Annuleren is niet gelukt"));
+        } finally {
+            setSubmitting(false);
+        }
+    }
+
+    async function cancelSession() {
+        setSubmitting(true);
+        setError(null);
+        try {
+            await sessionsApi.update(Number(session.id), { ...session, status: "ARCHIVED" });
+            navigate("/sessions");
+        } catch (err) {
+            setError(errorMessage(err, "Sessie annuleren is niet gelukt"));
+            setSubmitting(false);
         }
     }
 
@@ -74,28 +95,37 @@ export default function SessionActions({ session, onSignedUp }: SessionRegisterP
                 <CardTitle as="h3">{headerText}</CardTitle>
             </CardHeader>
             <CardContent>
-                {!session.signUps.some(s => s.memberId === user?.id) && (
-                    <Button
-                        text={submitting ? "Bezig..." : isFull ? "Op wachtlijst" : "Inschrijven"}
-                        size="lg"
-                        onClick={handleSignUp}
-                        disabled={submitting}
-                    />
-                )}
-                {/* {canSignUp && isRegistered ? (
-                    <Button
-                        text={submitting ? "Bezig..." : isFull ? "Op wachtlijst" : "Inschrijven"}
-                        size="lg"
-                        onClick={handleSignUp}
-                        disabled={submitting}
-                    />
-                ) : } */}
-                {session.organizer == user?.name && (
-                    <Button
-                        text="Annuleer sessie"
-                        size="lg"
-                        onClick={cancelSession}
-                    />
+                {!isExpired && (
+                    <>
+                        {isOrganisor ? (
+                            <Button
+                                text={submitting ? "Bezig..." : "Sessie annuleren"}
+                                size="lg"
+                                onClick={cancelSession}
+                                disabled={submitting}
+                            />
+                        ) : isRegistered ? (
+                            <Button
+                                text={submitting ? "Bezig..." : "Annuleren"}
+                                size="lg"
+                                onClick={handleCancelSignUp}
+                                disabled={submitting}
+                            />
+                        ) : (
+                            <Button
+                                text={
+                                    submitting
+                                        ? "Bezig..."
+                                        : isFull
+                                            ? "Zet me op wachtlijst"
+                                            : "Deelnemen"
+                                }
+                                size="lg"
+                                onClick={handleSignUp}
+                                disabled={submitting}
+                            />
+                        )}
+                    </>
                 )}
                 {error && <p>{error}</p>}
             </CardContent>
