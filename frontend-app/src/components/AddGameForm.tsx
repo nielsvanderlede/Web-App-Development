@@ -7,7 +7,7 @@ export type AddGameFormValues = Record<string, string>;
 export type AddGameFormField = {
     name: string;
     label: string;
-    options?: { value: string; label: string }[];
+    options?: { value: string | number | undefined; label: string }[];
     inputType?: "text" | "date" | "time" | "number";
     placeholder?: string;
     min?: number;

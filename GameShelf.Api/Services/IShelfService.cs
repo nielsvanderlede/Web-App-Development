@@ -1,4 +1,5 @@
 using GameShelf.Api.Dtos;
+using GameShelf.Api.Models;
 
 namespace GameShelf.Api.Services;
 

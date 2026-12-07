@@ -20,7 +20,7 @@ export type GameResponse = {
 // Every page passes this to useFetch, so no page maps games itself.
 function toGame(raw: GameResponse): Game {
     return {
-        id: String(raw.id),
+        id: Number(raw.id),
         title: raw.title,
         publisher: raw.publisher,
         year: raw.year,

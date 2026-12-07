@@ -118,7 +118,7 @@ public class GameService : IGameService
         }
     }
 
-    private static GameDto ToDto(Game game) => new()
+    public static GameDto ToDto(Game game) => new()
     {
         Id = game.Id,
         Title = game.Title,
