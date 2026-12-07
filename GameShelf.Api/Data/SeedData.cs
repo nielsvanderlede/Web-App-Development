@@ -31,10 +31,6 @@ public static class SeedData
         {
             await AddBoxesAsync(context);
         }
-        if (!await context.LoanRequests.AnyAsync())
-        {
-            await AddLoanRequestsAsync(context);
-        }
 
         if (!await context.Shelves.AnyAsync())
         {
