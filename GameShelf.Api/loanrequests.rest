@@ -69,3 +69,27 @@ Authorization: Bearer {{other.response.body.$.token}}
 #     Pandemic (Pending) en de afgewezen Catan-aanvraag (Rejected) blijft zichtbaar
 GET {{baseUrl}}/api/loanrequests/user/{{other.response.body.$.user.id}}
 Authorization: Bearer {{other.response.body.$.token}}
+
+### 13. Eigenaar haalt doos 1 (Catan) van de lijst -> 204 (archiveren, geen echte delete)
+DELETE {{baseUrl}}/api/boxes/1
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 14. Aanvragen van de beheerder -> 200: de openstaande Catan-aanvraag uit stap 9 is weg,
+# de afgewezen Catan-aanvraag blijft bestaan met box.isArchived = true; Pandemic (Pending) is ongewijzigd
+GET {{baseUrl}}/api/loanrequests/user/{{other.response.body.$.user.id}}
+Authorization: Bearer {{other.response.body.$.token}}
+
+### 15. Gearchiveerde doos aanvragen -> 404
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{other.response.body.$.token}}
+
+### 16. Gearchiveerde doos wijzigen -> 404
+PUT {{baseUrl}}/api/boxes/1
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "condition": "x" }
+
+### 17. Uitleenlijst -> 200, zonder doos 1
+GET {{baseUrl}}/api/boxes
+Authorization: Bearer {{member.response.body.$.token}}

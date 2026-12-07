@@ -43,7 +43,7 @@ public class LoanRequestService : ILoanRequestService
             .ToList();
     }
 
-    // null = onbekende doos (404).
+    // null = onbekende of gearchiveerde doos (404).
     public async Task<LoanRequestDto?> CreateAsync(int boxId, int userId)
     {
         // Het token kan nog geldig zijn terwijl het account inmiddels verwijderd is.
@@ -51,7 +51,7 @@ public class LoanRequestService : ILoanRequestService
             throw new UnauthorizedException("Je account bestaat niet meer. Log opnieuw in.");
 
         var box = await _boxes.GetByIdAsync(boxId);
-        if (box is null) return null;
+        if (box is null || box.IsArchived) return null;
 
         if (box.UserId == userId)
             throw new ValidationFailedException(nameof(LoanRequest.BoxId), "Je kunt je eigen doos niet aanvragen.");
@@ -88,7 +88,7 @@ public class LoanRequestService : ILoanRequestService
     private static LoanRequestDto ToDto(LoanRequest request, Box box, Game game, User owner) => new()
     {
         Id = request.Id,
-        Box = new LoanRequestBoxDto { Id = box.Id, Condition = box.Condition },
+        Box = new LoanRequestBoxDto { Id = box.Id, Condition = box.Condition, IsArchived = box.IsArchived },
         Game = new BoxGameDto { Id = game.Id, Title = game.Title, ImageUrl = game.ImageUrl },
         Owner = new BoxOwnerDto { Id = owner.Id, Name = owner.Name },
         Status = request.Status,

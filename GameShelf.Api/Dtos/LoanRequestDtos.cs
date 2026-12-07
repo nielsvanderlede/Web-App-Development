@@ -18,4 +18,6 @@ public record LoanRequestBoxDto
 {
     public int Id { get; init; }
     public string Condition { get; init; } = string.Empty;
+    // true = de eigenaar heeft de doos van de uitleenlijst gehaald.
+    public bool IsArchived { get; init; }
 }
