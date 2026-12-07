@@ -99,35 +99,6 @@ namespace GameShelf.Api.Migrations
                     b.ToTable("Games");
                 });
 
-            modelBuilder.Entity("GameShelf.Api.Models.LoanRequest", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("BoxId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId");
-
-                    b.HasIndex("BoxId", "UserId")
-                        .IsUnique()
-                        .HasFilter("Status = 0");
-
-                    b.ToTable("LoanRequests");
-                });
-
             modelBuilder.Entity("GameShelf.Api.Models.Session", b =>
                 {
                     b.Property<int>("Id")
@@ -256,6 +227,17 @@ namespace GameShelf.Api.Migrations
                         .HasFilter("IsOpen = 1");
 
                     b.ToTable("Wishes");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.CollectionRecord", b =>
+                {
+                    b.HasOne("GameShelf.Api.Models.Shelf", "Shelf")
+                        .WithMany("CollectionRecords")
+                        .HasForeignKey("ShelfId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Shelf");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Wish", b =>

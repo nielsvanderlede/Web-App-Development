@@ -13,7 +13,6 @@ public class AppDbContext : DbContext
     public DbSet<Wish> Wishes => Set<Wish>();
     public DbSet<CollectionRecord> CollectionRecords => Set<CollectionRecord>();
     public DbSet<Box> Boxes => Set<Box>();
-    public DbSet<LoanRequest> LoanRequests => Set<LoanRequest>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -21,11 +20,5 @@ public class AppDbContext : DbContext
             .HasIndex(wish => new { wish.UserId, wish.GameId })
             .IsUnique()
             .HasFilter("IsOpen = 1");
-
-        // Maximaal één openstaande aanvraag per doos per lid (Status 0 = Pending).
-        modelBuilder.Entity<LoanRequest>()
-            .HasIndex(request => new { request.BoxId, request.UserId })
-            .IsUnique()
-            .HasFilter("Status = 0");
     }
 }
