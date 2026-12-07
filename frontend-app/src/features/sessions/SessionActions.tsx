@@ -68,8 +68,6 @@ export default function SessionActions({ session, onSignedUp }: SessionRegisterP
         }
     }
 
-    const canSignUp = user && !isRegistered && !mySignUp;
-    console.log(session.signUps)
     return (
         <Card className={styles["content-box"]}>
             <CardHeader>

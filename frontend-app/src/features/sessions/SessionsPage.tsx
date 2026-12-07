@@ -60,18 +60,19 @@ function SessionsPage() {
             status: "ACTIVE"
         };
         try {
-        const sessionCreated = await sessionsApi.create(session);
-        setSessions([
-            ...(sessions ?? []),
-            {
-                ...sessionCreated,
-                signUps: []
-            },
-        ]);
-        setSaveError(null);
-    } catch (err) {
-        setSaveError(errorMessage(err, "De sessie kon niet opgeslagen worden"));
-    }
+            const sessionCreated = await sessionsApi.create(session);
+            const signUpCreated = await signUpsApi.create(Number(sessionCreated.id));
+            setSessions([
+                ...(sessions ?? []),
+                {
+                    ...sessionCreated,
+                    signUps: [signUpCreated]
+                },
+            ]);
+            setSaveError(null);
+        } catch (err) {
+            setSaveError(errorMessage(err, "De sessie kon niet opgeslagen worden"));
+        }
     }
 
     return (

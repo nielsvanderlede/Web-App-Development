@@ -31,7 +31,6 @@ export default function SessionParticipants({ session }: SessionParticipantsProp
 
     const confirmed = (signUps ?? []).filter((s) => s.status === "Confirmed");
     const waiting = (signUps ?? []).filter((s) => s.status === "Waiting");
-
     return (
         <Card className={styles["content-box"]}>
             <CardHeader>

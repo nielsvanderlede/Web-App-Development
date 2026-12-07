@@ -41,7 +41,7 @@ public class SessionService : ISessionService
         ImageUrl = session.ImageUrl,
         MinPlayers = session.MinPlayers,
         MaxPlayers = session.MaxPlayers,
-        Organisator = session.Organisator,
+        Organizer = session.Organizer,
         Status = session.Status,
     };
 
@@ -60,7 +60,7 @@ public class SessionService : ISessionService
             ImageUrl = dto.ImageUrl,
             MinPlayers = dto.MinPlayers,
             MaxPlayers = dto.MaxPlayers,
-            Organisator = organisator,
+            Organizer = dto.Organizer,
             Status = dto.Status
         };
 

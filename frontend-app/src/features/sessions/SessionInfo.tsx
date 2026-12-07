@@ -47,7 +47,7 @@ export default function SessionInfo({ session }: SessionInfoProps) {
                                 </tr>
                                 <tr className={styles["session-info-table-row"]}>
                                     <td>{session.location}, {session.room}</td>
-                                    <td>{session.organisator}</td>
+                                    <td>{session.organizer}</td>
                                 </tr>
                             </tbody>
                         </table>

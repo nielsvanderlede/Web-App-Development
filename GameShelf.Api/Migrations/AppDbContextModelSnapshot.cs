@@ -112,7 +112,7 @@ namespace GameShelf.Api.Migrations
                     b.Property<int>("MinPlayers")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Organisator")
+                    b.Property<string>("Organizer")
                         .IsRequired()
                         .HasColumnType("TEXT");
 

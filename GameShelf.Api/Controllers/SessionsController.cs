@@ -33,7 +33,7 @@ public class SessionsController : ControllerBase
     public async Task<ActionResult<SessionDto>> Create(CreateSessionDto dto)
     {
         // Zelfde "Naam (e-mail)"-label als de frontend gebruikt om te zien of je al ingeschreven bent.
-        var organisator = $"{User.GetUserName()} ({User.GetUserEmail()})";
+        var organisator = User.GetUserName();
         var created = await _sessions.CreateAsync(organisator, dto);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
