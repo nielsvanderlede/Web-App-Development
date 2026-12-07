@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GameShelf.Api.Models;
 
-public class SingUp : IEntity
+public class SignUp : IEntity
 {
     public int Id { get; init; }
     public int SessionId { get; set; }

@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GameShelf.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261207131757_AddSingUp")]
+    [Migration("20261207132600_AddSingUp")]
     partial class AddSingUp
     {
         /// <inheritdoc />
@@ -166,7 +166,7 @@ namespace GameShelf.Api.Migrations
                     b.ToTable("Shelves");
                 });
 
-            modelBuilder.Entity("GameShelf.Api.Models.SingUp", b =>
+            modelBuilder.Entity("GameShelf.Api.Models.SignUp", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -193,7 +193,7 @@ namespace GameShelf.Api.Migrations
 
                     b.HasIndex("SessionId");
 
-                    b.ToTable("SingUps");
+                    b.ToTable("SignUps");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.User", b =>
@@ -291,7 +291,7 @@ namespace GameShelf.Api.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("GameShelf.Api.Models.SingUp", b =>
+            modelBuilder.Entity("GameShelf.Api.Models.SignUp", b =>
                 {
                     b.HasOne("GameShelf.Api.Models.User", "Member")
                         .WithMany()

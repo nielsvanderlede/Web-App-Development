@@ -12,7 +12,7 @@ namespace GameShelf.Api.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "SingUps",
+                name: "SignUps",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -25,15 +25,15 @@ namespace GameShelf.Api.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_SingUps", x => x.Id);
+                    table.PrimaryKey("PK_SignUps", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_SingUps_Sessions_SessionId",
+                        name: "FK_SignUps_Sessions_SessionId",
                         column: x => x.SessionId,
                         principalTable: "Sessions",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_SingUps_Users_MemberId",
+                        name: "FK_SignUps_Users_MemberId",
                         column: x => x.MemberId,
                         principalTable: "Users",
                         principalColumn: "Id",
@@ -41,13 +41,13 @@ namespace GameShelf.Api.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_SingUps_MemberId",
-                table: "SingUps",
+                name: "IX_SignUps_MemberId",
+                table: "SignUps",
                 column: "MemberId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_SingUps_SessionId",
-                table: "SingUps",
+                name: "IX_SignUps_SessionId",
+                table: "SignUps",
                 column: "SessionId");
         }
 
@@ -55,7 +55,7 @@ namespace GameShelf.Api.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "SingUps");
+                name: "SignUps");
         }
     }
 }
