@@ -156,8 +156,6 @@ export default function CollectionPage() {
             note: values.note
         };
 
-        console.log(collectionRecord);
-
         try {
             await collectionRecordsApi.create(collectionRecord)
             setSaveError(null);

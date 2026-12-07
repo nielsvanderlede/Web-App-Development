@@ -23,6 +23,7 @@ export default function ShelfPage() {
         data: collectionRecords,
         loading: loadingCollectionRecords,
         error: collectionRecordsError,
+        setData: setCollectionRecords
     } = useFetch(() => shelvesApi.getCollectionRecords(Number(id)), []);
 
     const {
@@ -80,7 +81,7 @@ export default function ShelfPage() {
     ];
 
     async function addCollectionRecord(values: AddGameFormValues) {
-        const collectionRecord: CreateCollectionRecordData = {
+        const collectionRecordData: CreateCollectionRecordData = {
             shelfId: Number(id),
             gameId: Number(values.game),
             condition: Number(values.condition) as Condition,
@@ -89,10 +90,9 @@ export default function ShelfPage() {
             note: values.note
         };
 
-        console.log(collectionRecord);
-
         try {
-            await collectionRecordsApi.create(collectionRecord)
+            const collectionRecord = await collectionRecordsApi.create(collectionRecordData);
+            setCollectionRecords([...collectionRecords!, collectionRecord]);
             setSaveError(null);
         } catch (err) {
             setSaveError(
