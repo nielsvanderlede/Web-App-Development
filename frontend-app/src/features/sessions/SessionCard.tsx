@@ -56,6 +56,11 @@ export default function SessionCard({ session }: SessionCardProps) {
                                 {session.location}, {session.room}
                             </p>
                         </div>
+                        <div className="session-location">
+                            <p>
+                                {session.status}
+                            </p>
+                        </div>
                         <div className="session-player-size">
                             <p>
                                 {confirmedCount}/{session.maxPlayers} spelers

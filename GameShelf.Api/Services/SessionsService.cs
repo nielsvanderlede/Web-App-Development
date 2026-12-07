@@ -19,7 +19,7 @@ public class SessionService : ISessionService
         var sessions = await _sessions.GetAllAsync();
 
         return sessions
-            .Where(s => s.Status != StatusTypes.ACTIVE)
+            .Where(s => s.Status != StatusTypes.ARCHIVED)
             .Select(ToDto)
             .ToList();
     }
