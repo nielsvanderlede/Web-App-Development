@@ -12,6 +12,7 @@ public class AppDbContext : DbContext
     public DbSet<Session> Sessions => Set<Session>();
     public DbSet<Wish> Wishes => Set<Wish>();
     public DbSet<Box> Boxes => Set<Box>();
+    public DbSet<SingUp> SingUps => Set<SingUp>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
