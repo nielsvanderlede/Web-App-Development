@@ -43,10 +43,6 @@ namespace GameShelf.Api.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Status")
-                    b.Property<bool>("IsArchived")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("UserId")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");

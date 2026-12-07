@@ -10,21 +10,18 @@ public class BoxService : IBoxService
     private readonly IRepository<Box> _boxes;
     private readonly IRepository<Game> _games;
     private readonly IRepository<User> _users;
-    private readonly IRepository<LoanRequest> _requests;
 
-    public BoxService(IRepository<Box> boxes, IRepository<Game> games, IRepository<User> users,
-        IRepository<LoanRequest> requests)
+    public BoxService(IRepository<Box> boxes, IRepository<Game> games, IRepository<User> users)
     {
         _boxes = boxes;
         _games = games;
         _users = users;
-        _requests = requests;
     }
 
-    // De uitleenlijst: alle (niet-gearchiveerde) dozen van alle leden.
+    // De uitleenlijst: alle dozen van alle leden.
     public async Task<List<BoxDto>> GetAllAsync()
     {
-        var boxes = (await _boxes.GetAllAsync()).Where(box => !box.IsArchived);
+        var boxes = await _boxes.GetAllAsync();
         var games = (await _games.GetAllAsync()).ToDictionary(game => game.Id);
         var users = (await _users.GetAllAsync()).ToDictionary(user => user.Id);
         return boxes
@@ -35,7 +32,7 @@ public class BoxService : IBoxService
 
     public async Task<BoxDto?> GetByIdAsync(int id)
     {
-        var box = await GetActiveAsync(id);
+        var box = await _boxes.GetByIdAsync(id);
         return box is null ? null : await ToDtoAsync(box);
     }
 
@@ -62,10 +59,10 @@ public class BoxService : IBoxService
         return ToDto(box, game, user);
     }
 
-    // null = onbekende of gearchiveerde doos (404); een ander dan de eigenaar krijgt een ForbiddenException (403).
+    // null = onbekende doos (404); een ander dan de eigenaar krijgt een ForbiddenException (403).
     public async Task<BoxDto?> UpdateAsync(int id, int userId, UpdateBoxDto dto)
     {
-        var box = await GetActiveAsync(id);
+        var box = await _boxes.GetByIdAsync(id);
         if (box is null) return null;
         EnsureOwner(box, userId);
 
@@ -74,30 +71,15 @@ public class BoxService : IBoxService
         return await ToDtoAsync(box);
     }
 
-    // Van de lijst halen = archiveren (soft delete). Openstaande aanvragen vervallen;
-    // afgeronde aanvragen (Approved/Rejected) blijven bestaan, met de doos erbij.
     public async Task<bool> DeleteAsync(int id, int userId)
     {
-        var box = await GetActiveAsync(id);
+        var box = await _boxes.GetByIdAsync(id);
         if (box is null) return false;
         EnsureOwner(box, userId);
 
-        box.IsArchived = true;
-        var pending = (await _requests.GetAllAsync())
-            .Where(request => request.BoxId == box.Id && request.Status == LoanRequestStatus.Pending);
-        foreach (var request in pending)
-            _requests.Delete(request);
-
-        // Eén DbContext voor alle repositories: dit slaat het archiveren en verwijderen in één keer op.
+        _boxes.Delete(box);
         await _boxes.SaveChangesAsync();
         return true;
-    }
-
-    // Een gearchiveerde doos bestaat voor de uitleenlijst niet meer (404).
-    private async Task<Box?> GetActiveAsync(int id)
-    {
-        var box = await _boxes.GetByIdAsync(id);
-        return box is null || box.IsArchived ? null : box;
     }
 
     private static void EnsureOwner(Box box, int userId)
