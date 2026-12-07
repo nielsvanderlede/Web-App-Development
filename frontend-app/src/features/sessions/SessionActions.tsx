@@ -29,8 +29,9 @@ export default function SessionActions({ session, onSignedUp }: SessionRegisterP
         () => signUpsApi.getBySessionId(Number(session.id)),
         [session.id]
     );
+
     const isRegistered = signUps?.find(s => s.memberId === user?.id);
-    const isOrganisor = signUps?.findIndex(member => member.memberId === user?.id) == 0;
+    const isOrganisor = user?.name === session.organizer;
     const isFull = false;
     // const isFull = session.participants.length >= session.maxPlayers;
 
@@ -68,14 +69,14 @@ export default function SessionActions({ session, onSignedUp }: SessionRegisterP
     }
 
     const canSignUp = user && !isRegistered && !mySignUp;
-
+    console.log(session.signUps)
     return (
         <Card className={styles["content-box"]}>
             <CardHeader>
                 <CardTitle as="h3">{headerText}</CardTitle>
             </CardHeader>
             <CardContent>
-                {canSignUp && (
+                {!session.signUps.some(s => s.memberId === user?.id) && (
                     <Button
                         text={submitting ? "Bezig..." : isFull ? "Op wachtlijst" : "Inschrijven"}
                         size="lg"
@@ -91,7 +92,7 @@ export default function SessionActions({ session, onSignedUp }: SessionRegisterP
                         disabled={submitting}
                     />
                 ) : } */}
-                {isOrganisor && (
+                {session.organizer == user?.name && (
                     <Button
                         text="Annuleer sessie"
                         size="lg"
