@@ -1,0 +1,51 @@
+### Leenaanvragen testen (VS Code REST Client of JetBrains HTTP Client)
+### Seed: gebruiker (id 1) heeft dozen 1 (Catan) en 2 (Pandemic), beheerder (id 2) heeft doos 3 (Root).
+### Seed-aanvragen: gebruiker -> doos 3 (Pending), beheerder -> doos 2 (Pending), beheerder -> doos 1 (Rejected).
+### Op een verse database; na een keer draaien staan er extra aanvragen in.
+
+@baseUrl = http://localhost:5001
+
+### Zonder token: 401
+POST {{baseUrl}}/api/boxes/3/requests
+
+### Inloggen als gebruiker (id 1)
+# @name member
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "gebruiker@gmail.com", "password": "wachtwoord" }
+
+### Inloggen als beheerder (id 2, hier gewoon een ander lid)
+# @name other
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "beheerder@gmail.com", "password": "wachtwoord" }
+
+### Mijn aanvragen: 200 (doos, spel, eigenaar zonder e-mail, status)
+GET {{baseUrl}}/api/loanrequests/user/{{member.response.body.$.user.id}}
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Aanvragen van een ander lid: 403
+GET {{baseUrl}}/api/loanrequests/user/2
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Eigen doos aanvragen: 400
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Tweede openstaande aanvraag voor dezelfde doos: 400
+POST {{baseUrl}}/api/boxes/3/requests
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Opnieuw aanvragen na een afgewezen aanvraag: 201, status Pending.
+### De aanvrager komt uit het token; userId en status in de body worden genegeerd.
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{other.response.body.$.token}}
+Content-Type: application/json
+
+{ "userId": 999, "status": "Approved" }
+
+### Onbekende doos: 404
+POST {{baseUrl}}/api/boxes/9999/requests
+Authorization: Bearer {{other.response.body.$.token}}
