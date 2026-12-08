@@ -25,3 +25,8 @@ export async function create(wish: CreateWish): Promise<Wish> {
     if (!response.ok) throw await errorFromResponse(response);
     return await response.json() as Wish;
 }
+
+export async function remove(id: number): Promise<void> {
+    const response = await apiFetch(`/api/wishlist/${id}`, { method: "DELETE" });
+    if (!response.ok) throw await errorFromResponse(response);
+}
