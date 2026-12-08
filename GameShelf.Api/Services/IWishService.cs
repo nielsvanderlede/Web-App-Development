@@ -8,4 +8,5 @@ public interface IWishService
     Task<List<WishDto>> GetWishesByUserIdAsync(int userId);
     Task<WishDto?> GetByIdAsync(int id);
     Task<WishDto> CreateAsync(int userId, CreateWishDto dto);
+    Task<bool> DeleteAsync(int id, int userId);
 }
