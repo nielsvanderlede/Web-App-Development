@@ -88,6 +88,17 @@ function WishlistPage() {
         }
     }
 
+    async function deleteWish(id: number) {
+        if (!window.confirm("Weet je zeker dat je deze wens wilt verwijderen?")) return;
+        setSaveError(null);
+        try {
+            await wishesApi.remove(id);
+            setWishes((current) => (current ?? []).filter((wish) => wish.id !== id));
+        } catch (err) {
+            setSaveError(errorMessage(err, "Wens verwijderen mislukt."));
+        }
+    }
+
     return (
         <section className="wishlist-page">
             <AddingForms heading="Mijn verlanglijst" description="Laat andere leden weten welke spellen je zoekt.">
@@ -112,7 +123,7 @@ function WishlistPage() {
             <div className="wish-grid">
                 {/* rendering of wishcards */}
                 {[...(wishes ?? [])].sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]).map((wish) => (
-                    <WishCard key={wish.id} {...wish} />
+                    <WishCard key={wish.id} {...wish} onDelete={deleteWish} />
                 ))}
             </div>
         </section>

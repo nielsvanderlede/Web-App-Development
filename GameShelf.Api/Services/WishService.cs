@@ -79,6 +79,18 @@ public class WishService : IWishService
         return ToDto(wish, game);
     }
 
+    public async Task<bool> DeleteAsync(int id, int userId)
+    {
+        var wish = await _wishes.GetByIdAsync(id);
+        if (wish is null) return false;
+        if (wish.UserId != userId)
+            throw new ForbiddenException("Alleen de eigenaar mag deze wens verwijderen.");
+
+        _wishes.Delete(wish);
+        await _wishes.SaveChangesAsync();
+        return true;
+    }
+
     //wens met titel en afbeelding uit spelentabel voor de frontend.
     private static WishDto ToDto(Wish wish, Game game) => new()
     {
