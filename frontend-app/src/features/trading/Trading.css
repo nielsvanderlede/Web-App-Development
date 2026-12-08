@@ -30,6 +30,10 @@
     margin: 8px 0 16px;
 }
 
+.trade-empty {
+    color: #537356;
+}
+
 .trade-list {
     display: grid;
     gap: 16px;

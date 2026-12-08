@@ -22,6 +22,7 @@ builder.Services.AddScoped<IGameService, GameService>();
 builder.Services.AddScoped<IShelfService, ShelfService>();
 builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddScoped<IWishService, WishService>();
+builder.Services.AddScoped<IOfferService, OfferService>();
 builder.Services.AddScoped<ICollectionRecordService, CollectionRecordService>();
 builder.Services.AddScoped<ILoanRequestService, LoanRequestService>();
 builder.Services.AddControllers(options =>

@@ -74,6 +74,24 @@
     text-decoration: underline;
 }
 
+.wish-card footer button {
+    color: var(--primary-color);
+    font: inherit;
+    font-weight: bold;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.wish-card footer .wish-delete {
+    background: none;
+    border: 0;
+    color: #a32121;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+}
+
 @media (max-width: 1300px) {
     .wish-grid {
         grid-template-columns: repeat(2, 1fr);
