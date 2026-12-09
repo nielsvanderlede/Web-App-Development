@@ -1,12 +1,13 @@
 import type { Condition, Status } from "../features/collection/collectionRecordEnums";
 import type { CollectionRecord } from "../types/CollectionRecord";
+import type { Shelf } from "../types/Shelf";
 import { baseUrl, errorFromResponse } from "./http";
 
 // A collectionRecord the way the server sends it.
 export type CollectionRecordResponse = {
     id: number
     gameId: number
-    shelfId: number
+    shelf: Shelf
     condition: Condition
     status: Status
     numberOfPlays: number
@@ -29,7 +30,7 @@ export function toCollectionRecord(raw: CollectionRecordResponse): CollectionRec
     return {
         id: raw.id,
         gameId: raw.gameId,
-        shelfId: raw.shelfId,
+        shelf: raw.shelf,
         condition: raw.condition,
         status: raw.status,
         numberOfPlays: raw.numberOfPlays,

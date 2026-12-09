@@ -1,33 +1,42 @@
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import "../catalogue/GameDetail.css";
-import Button from "../../components/Button";
 import { useFetch } from "../../hooks/useFetch";
 import { type Game } from "../../types/Game";
 import * as gamesApi from "../../api/games";
+import * as collectionRecordsApi from "../../api/collectionRecords";
+import { type CollectionRecord } from "../../types/CollectionRecord";
+import styles from "../../components/AddGameForm.module.css"
 
 export default function CollectionRecordPage() {
     const { id } = useParams();
 
-    const { data: games, loading, error } = useFetch<Game[]>(
-        gamesApi.getAll, []);
+    const { data: collectionRecord, loading: collectionRecordLoading, error: collectionRecordError } = useFetch<CollectionRecord>(() => collectionRecordsApi.getById(Number(id)), []);
+    const { data: game, loading: gameLoading, error: gameError } = useFetch<Game>(() => gamesApi.getById(collectionRecord!.gameId), [collectionRecord]);
 
-    if (loading) {
-        return <p>Spel laden...</p>;
+    const navigate = useNavigate();
+
+    if (collectionRecordLoading || gameLoading) {
+        return <p>Spel laden...</p>
     }
 
-    // games.json is one list, so we pick the game out of it here, during render.
-    // That way it stays correct when the id in the URL changes.
-    const game = games?.find((item) => item.id == id);
+    if (collectionRecordError || !collectionRecord) {
+        return <p>{collectionRecordError ?? "Spel niet gevonden"}</p>
+    }
 
-    if (error || !game) {
-        return <p>{error ?? "Spel niet gevonden."}</p>;
+    if (gameError || !game) {
+        return <p>{gameError ?? "Spel niet gevonden."}</p>;
+    }
+
+    async function deleteCollectionRecord() {
+        await collectionRecordsApi.deleteCollectionRecord(Number(id));
+        navigate(`/shelf/${collectionRecord?.shelf.id}`)
     }
 
     return (
         <>
             <h1 className="game-name">{game.title}</h1>
             <div className="game-information">
-                <img className="game-image" src="https:external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.oD4XDWvYQ4xiIuehCuNlBwHaGJ%3Fr%3D0%26pid%3DApi&f=1&ipt=88e296e4ed09acee75f52b6f4044036d1478177722e855c9ffc00416eaa153bc&ipo=images" alt="Boardgame Box" />
+                <img className="game-image" src={game.imageUrl} alt="Boardgame Box" />
                 <div className="data-and-buttons">
                     <table className="game-table">
                         <tr className="game-table-row">
@@ -51,24 +60,12 @@ export default function CollectionRecordPage() {
                             <td className="dark-row">{game.playingTime}</td>
                         </tr>
                     </table>
-                    <Button text="Toevoegen aan collectie" navigateTo="" size="lg" />
-                    <Button text="Toevoegen aan verlanglijst" navigateTo="" size="lg" />
+
+                    <button className={styles.primaryButton} type="button">Notitie aanpassen</button>
+                    <button className={styles.primaryButton} type="button">Uitlenen</button>
+                    <button className={styles.primaryButton} type="button" onClick={deleteCollectionRecord} >Verwijderen uit verzameling</button>
                 </div>
             </div>
-
-            <table className="owners">
-                <tr className="game-table-row"><th colSpan={3}>Wie heeft dit spel?</th></tr>
-                <tr className="game-table-row">
-                    <td className="dark-row"><b>Eigenaar</b></td>
-                    <td className="dark-row"><Button text="Lenen" navigateTo="" size="sm" /></td>
-                    <td className="dark-row"><Button text="Ruilen" navigateTo="" size="sm" /></td>
-                </tr>
-                <tr className="game-table-row">
-                    <td className="light-row"><b>Eigenaar</b></td>
-                    <td className="dark-row"><Button text="Lenen" navigateTo="" size="sm" /></td>
-                    <td className="dark-row"><Button text="Ruilen" navigateTo="" size="sm" /></td>
-                </tr>
-            </table>
         </>
     );
  }

@@ -25,8 +25,8 @@ public class CollectionRecordService : ICollectionRecordService
 
     public async Task<CollectionRecordDto?> GetByIdAsync(int id)
     {
-        var collectionRecord = await _collectionRecords.GetByIdAsync(id);
-        return collectionRecord is null ? null : ToDto(collectionRecord);
+        var collectionRecord = await _collectionRecords.FindAsync(collectionRecord => collectionRecord.Id == id, collectionRecord => collectionRecord.Shelf);
+        return collectionRecord is null ? null : ToDto(collectionRecord[0]);
     }
 
     public async Task<CollectionRecordDto?> CreateAsync(CreateCollectionRecordDto dto)

@@ -8,7 +8,7 @@ interface GameCardProps {
 
 export default function GameCard({ game, handleRedirect }: GameCardProps) {
     return (
-        <Card hoverable={true} onClick={() => handleRedirect?.(game.id)}>
+        <Card hoverable={true} onClick={() => handleRedirect?.(String(game.id))}>
             <CardImage
                 src={game.imageUrl}
                 alt={game.title}
