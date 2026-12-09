@@ -208,13 +208,8 @@ namespace GameShelf.Api.Migrations
                     b.Property<int>("MinPlayers")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Organisator")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.PrimitiveCollection<string>("Participants")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("OrganizerId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Room")
                         .IsRequired()
@@ -257,6 +252,37 @@ namespace GameShelf.Api.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Shelves");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.SignUp", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("ConfirmedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MemberId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SessionId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("SignedUpAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MemberId");
+
+                    b.HasIndex("SessionId", "MemberId")
+                        .IsUnique();
+
+                    b.ToTable("SignUps");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.User", b =>
@@ -409,6 +435,25 @@ namespace GameShelf.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.SignUp", b =>
+                {
+                    b.HasOne("GameShelf.Api.Models.User", "Member")
+                        .WithMany()
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameShelf.Api.Models.Session", "Session")
+                        .WithMany()
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Member");
+
+                    b.Navigation("Session");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Wish", b =>

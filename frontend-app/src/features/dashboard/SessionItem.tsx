@@ -16,7 +16,7 @@ function SessionItem({ session }: SessionItemProps) {
             </div>
 
             <p className={styles.participantCount}>
-                {session.participants}/{session.maxParticipants}
+                {/* {session.participants}/{session.maxParticipants} */}
             </p>
         </div>
     );
