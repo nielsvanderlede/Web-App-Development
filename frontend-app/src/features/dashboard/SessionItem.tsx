@@ -1,22 +1,24 @@
-import type { UpcomingSession } from "../../types/Dashboard";
+import type { Session } from "../../types/Session";
+import placeholder from "../../../../images/placeholder.png"
 import styles from "./Dashboard.module.css";
 
 type SessionItemProps = {
-    session: UpcomingSession;
+    session: Session;
 };
 
-function SessionItem({ session }: SessionItemProps) {
+function SessionItem({ session}: SessionItemProps) {
+
     return (
         <div className={styles.item}>
-            <img className={styles.itemImage} src={session.imageUrl} alt={session.gameTitle} />
+            <img className={styles.itemImage} src={session.imageUrl || placeholder} alt={session.title} />
 
             <div className={styles.itemInfo}>
-                <h5>{session.gameTitle}</h5>
+                <h5>{session.title}</h5>
                 <p>{session.location}</p>
             </div>
 
             <p className={styles.participantCount}>
-                {/* {session.participants}/{session.maxParticipants} */}
+                {session.signUps.length}/{session.maxPlayers}
             </p>
         </div>
     );

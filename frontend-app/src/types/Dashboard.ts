@@ -14,6 +14,15 @@ export type UpcomingSession = {
     maxParticipants: number;
 };
 
+export type SessionSignUps = {
+    id: number;
+    sessionId: number;
+    memberId: number;
+    status: string;
+    participants: number;
+    maxParticipants: number;
+};
+
 export type PopularGame = {
     id: number;
     title: string;
