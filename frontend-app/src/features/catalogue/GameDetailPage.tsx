@@ -17,7 +17,7 @@ export default function GameDetailPage() {
 
     // games.json is one list, so we pick the game out of it here, during render.
     // That way it stays correct when the id in the URL changes.
-    const game = games?.find((item) => item.id === id);
+    const game = games?.find((item) => item.id == id);
 
     if (error || !game) {
         return <p>{error ?? "Spel niet gevonden."}</p>;

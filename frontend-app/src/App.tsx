@@ -18,6 +18,7 @@ import ShelfPage from "./features/collection/ShelfPage";
 import { AuthProvider } from "./auth/AuthProvider";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import ProfilePage from "./features/profile/ProfilePage";
+import CollectionRecordPage from "./features/collection/CollectionRecordPage";
 
 function App() {
     return (
@@ -37,6 +38,7 @@ function App() {
                             <Route path="/" element={<DashboardPage />} />
                             <Route path="/collection" element={<CollectionPage />} />
                             <Route path="/shelf/:id" element={<ShelfPage />} />
+                            <Route path="/collectionrecord/:id" element={<CollectionRecordPage />} />
                             <Route path="/catalogue" element={<CataloguePage />} />
                             <Route path="/lending" element={<LendingPage />} />
                             <Route path="/loans" element={<LoansPage />} />
