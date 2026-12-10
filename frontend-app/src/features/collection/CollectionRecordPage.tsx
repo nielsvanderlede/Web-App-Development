@@ -5,13 +5,17 @@ import { type Game } from "../../types/Game";
 import * as gamesApi from "../../api/games";
 import * as collectionRecordsApi from "../../api/collectionRecords";
 import { type CollectionRecord } from "../../types/CollectionRecord";
-import styles from "../../components/AddGameForm.module.css"
+import styles from "../../components/AddGameForm.module.css";
+import { useState } from "react";
 
 export default function CollectionRecordPage() {
     const { id } = useParams();
 
-    const { data: collectionRecord, loading: collectionRecordLoading, error: collectionRecordError } = useFetch<CollectionRecord>(() => collectionRecordsApi.getById(Number(id)), []);
-    const { data: game, loading: gameLoading, error: gameError } = useFetch<Game>(() => gamesApi.getById(collectionRecord!.gameId), [collectionRecord]);
+    const { data: collectionRecord, loading: collectionRecordLoading, error: collectionRecordError, setData: setCollectionRecord } = useFetch<CollectionRecord>(() => collectionRecordsApi.getById(Number(id)), []);
+    const { data: game, loading: gameLoading, error: gameError } = useFetch<Game>(() => gamesApi.getById(collectionRecord?.gameId), [collectionRecord]);
+
+    const [saveError, setSaveError] = useState<string | null>(null);
+    const [newNote, setNewNote] = useState(collectionRecord?.note ?? "");
 
     const navigate = useNavigate();
 
@@ -25,6 +29,30 @@ export default function CollectionRecordPage() {
 
     if (gameError || !game) {
         return <p>{gameError ?? "Spel niet gevonden."}</p>;
+    }
+
+    async function handleSubmit(event: ChangeEvent) {
+        event.preventDefault();
+
+        const collectionRecordData: UpdateCollectionRecordData = {
+            userId: collectionRecord.userId,
+            gameId: collectionRecord.gameId,
+            shelfId: collectionRecord.shelf.id,
+            condition: collectionRecord.condition,
+            status: collectionRecord.status,
+            numberOfPlays: collectionRecord.numberOfPlays,
+            note: newNote
+        };
+
+        try {
+            const updated = collectionRecordsApi.update(collectionRecord.id, collectionRecordData)
+            if (updated) {
+                setCollectionRecord({ ...collectionRecord!, note: newNote });
+            }
+            setSaveError(null);
+        } catch (err) {
+            setSaveError(errorMessage(err, "De notitie kon niet worden opgeslagen"));
+        }
     }
 
     async function deleteCollectionRecord() {
@@ -61,9 +89,19 @@ export default function CollectionRecordPage() {
                         </tr>
                     </table>
 
-                    <button className={styles.primaryButton} type="button">Notitie aanpassen</button>
+                    <form className={styles.form} onSubmit={handleSubmit}>
+                        <label>
+                            Notitie
+                            <input type="text" value={newNote} onChange={(event) => setNewNote(event.target.value)} />
+                        </label>
+
+                        <button className={styles.primaryButton} type="submit">Notitie aanpassen</button>
+                    </form>
+
+                    {saveError && <p>{saveError}</p>}
+
                     <button className={styles.primaryButton} type="button">Uitlenen</button>
-                    <button className={styles.primaryButton} type="button" onClick={deleteCollectionRecord} >Verwijderen uit verzameling</button>
+                    <button className={styles.primaryButton} type="button" onClick={deleteCollectionRecord}>Verwijderen uit verzameling</button>
                 </div>
             </div>
         </>

@@ -53,9 +53,11 @@ public class CollectionRecordService : ICollectionRecordService
 
     public async Task<CollectionRecordDto?> UpdateAsync(int id, UpdateCollectionRecordDto dto)
     {
-        var collectionRecord = await _collectionRecords.GetByIdAsync(id);
+        var collectionRecords = await _collectionRecords.FindAsync(collectionRecord => collectionRecord.Id == id, collectionRecord => collectionRecord.Shelf);
+        var collectionRecord = collectionRecords[0];
         if (collectionRecord is null) return null;
 
+        collectionRecord.UserId = dto.UserId;
         collectionRecord.GameId = dto.GameId;
         collectionRecord.ShelfId = dto.ShelfId;
         collectionRecord.Condition = dto.Condition;
@@ -81,6 +83,7 @@ public class CollectionRecordService : ICollectionRecordService
     private static CollectionRecordDto ToDto(CollectionRecord collectionRecord) => new()
     {
         Id = collectionRecord.Id,
+        UserId = collectionRecord.UserId,
         GameId = collectionRecord.GameId,
         Shelf = ShelfService.ToCollectionRecordShelfDto(collectionRecord.Shelf),
         Condition = collectionRecord.Condition,
@@ -92,6 +95,7 @@ public class CollectionRecordService : ICollectionRecordService
     public static CollectionRecordListDto ToCollectionRecordListDto(CollectionRecord collectionRecord) => new()
     {
         Id = collectionRecord.Id,
+        UserId = collectionRecord.UserId,
         GameId = collectionRecord.GameId,
         Condition = collectionRecord.Condition,
         Status = collectionRecord.Status,

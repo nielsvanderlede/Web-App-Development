@@ -3,6 +3,7 @@ import type { Shelf } from "./Shelf";
 
 export type CollectionRecord = {
     id: number;
+    userId: number,
     gameId: number;
     shelf: Shelf;
     condition: Condition;

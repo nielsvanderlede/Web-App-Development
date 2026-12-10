@@ -41,6 +41,7 @@ public record CreateCollectionRecordDto
 
 public record UpdateCollectionRecordDto
 {
+    public int UserId { get; set; }
     public int GameId { get; set; }
     public int ShelfId { get; set; }
     public Condition Condition { get; set; }

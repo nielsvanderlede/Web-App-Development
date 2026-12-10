@@ -91,7 +91,7 @@ export default function CollectionPage() {
         setAddShelfIsOpen(false);
     }
 
-    // Loading data for the form that adds a colleciton record to a shelf
+    // Loading data for the form that adds a collection record to a shelf
     const {
         data: games,
         loading: loadingGames,
