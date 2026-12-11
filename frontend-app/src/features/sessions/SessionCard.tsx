@@ -4,7 +4,6 @@ import "./Sessions.css";
 import placeholder from "../../assets/images/placeholder.png";
 import Card, { CardContent, CardImage } from "../../components/card";
 import type { Session } from "../../types/Session";
-
 interface SessionCardProps {
     session: Session;
 }
@@ -50,7 +49,7 @@ export default function SessionCard({ session }: SessionCardProps) {
                         </div>
                         <div className="session-player-size">
                             <p>
-                                {session.participants.length}/{session.maxPlayers} spelers
+                                {session.signUps.length}/{session.maxPlayers} spelers
                             </p>
                         </div>
                     </CardContent>

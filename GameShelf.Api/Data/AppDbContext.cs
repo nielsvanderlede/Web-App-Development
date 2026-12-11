@@ -14,6 +14,7 @@ public class AppDbContext : DbContext
     public DbSet<Offer> Offers => Set<Offer>();
     public DbSet<CollectionRecord> CollectionRecords => Set<CollectionRecord>();
     public DbSet<Box> Boxes => Set<Box>();
+    public DbSet<SignUp> SignUps => Set<SignUp>();
     public DbSet<LoanRequest> LoanRequests => Set<LoanRequest>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -23,6 +24,9 @@ public class AppDbContext : DbContext
             .IsUnique()
             .HasFilter("IsOpen = 1");
 
+        modelBuilder.Entity<SignUp>()
+            .HasIndex(s => new { s.SessionId, s.MemberId })
+            .IsUnique();
         // Maximaal één openstaande aanvraag per doos per lid (Status 0 = Pending).
         modelBuilder.Entity<LoanRequest>()
             .HasIndex(request => new { request.BoxId, request.UserId })

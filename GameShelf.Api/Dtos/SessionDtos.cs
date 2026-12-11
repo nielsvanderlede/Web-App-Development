@@ -14,7 +14,7 @@ public record SessionDto
     public string ImageUrl { get; init; } = string.Empty;
     public int MinPlayers { get; init; }
     public int MaxPlayers { get; init; }
-    public string Organisator { get; init; } = string.Empty;
+    public int OrganizerId { get; init; }
     public StatusTypes Status { get; init; } = StatusTypes.ACTIVE;
 
 }
@@ -30,6 +30,7 @@ public record CreateSessionDto
     public string ImageUrl { get; init; } = string.Empty;
     public int MinPlayers { get; init; }
     public int MaxPlayers { get; init; }
+
     public StatusTypes Status { get; init; } = StatusTypes.ACTIVE;
 
 }

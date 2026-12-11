@@ -7,8 +7,10 @@ import SessionCard from "./SessionCard";
 import styles from "../../components/AddGameForm.module.css";
 import { useState } from "react";
 import * as sessionsApi from "../../api/sessions";
+import * as signUpsApi from "../../api/signUp";
 import type { CreateSessionData } from "../../api/sessions";
 import { errorMessage } from "../../api/http";
+import { useAuth } from "../../auth/useAuth";
 
 const sessionFields: AddGameFormField[] = [
     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
@@ -20,17 +22,31 @@ const sessionFields: AddGameFormField[] = [
     { name: "maxPlayers", label: "Max. spelers", inputType: "number", min: 1, placeholder: "Max aantal spelers" },
     { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
 
+
 function SessionsPage() {
+    const { user } = useAuth();
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
     const {
-        data: sessions,
+    data: sessions,
         loading,
         error,
         setData: setSessions,
     } = useFetch<Session[]>(
-        sessionsApi.getAll, []);
+        async () => {
+            const sessions = await sessionsApi.getAll();
+
+            return await Promise.all(
+                sessions.map(async session => ({
+                    ...session,
+                    signUps: await signUpsApi.getBySessionId(Number(session.id))
+                }))
+            );
+        },
+        []
+    );
 
     const [saveError, setSaveError] = useState<string | null>(null);
+
 
     async function addSession(values: AddGameFormValues) {
         // Organisator en eerste deelnemer vult de API in met de ingelogde gebruiker.
@@ -46,14 +62,18 @@ function SessionsPage() {
             status: "ACTIVE"
         };
         try {
-            const created = await sessionsApi.create(session)
-
-            setSessions([...(sessions ?? []), created]);
+            const sessionCreated = await sessionsApi.create(session);
+            const signUpCreated = await signUpsApi.create(Number(sessionCreated.id));
+            setSessions([
+                ...(sessions ?? []),
+                {
+                    ...sessionCreated,
+                    signUps: [signUpCreated]
+                },
+            ]);
             setSaveError(null);
         } catch (err) {
-            setSaveError(
-                errorMessage(err, "De sessie kon niet opgeslagen worden"),
-            );
+            setSaveError(errorMessage(err, "De sessie kon niet opgeslagen worden"));
         }
     }
 
