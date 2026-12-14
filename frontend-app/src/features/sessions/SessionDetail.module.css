@@ -41,6 +41,20 @@
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
 }
 
+.session-img {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.session-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .participants {
     margin: 10px;
 }
