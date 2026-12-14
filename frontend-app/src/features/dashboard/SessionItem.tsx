@@ -6,6 +6,17 @@ type SessionItemProps = {
     session: Session;
 };
 
+function formatDate(date: string) {
+    return new Date(date).toLocaleDateString("nl-NL", {
+        day: "numeric",
+        month: "long",
+    });
+}
+
+function formatTime(time: string) {
+    return time.slice(0, 5); // "HH:mm:ss" -> "HH:mm"
+}
+
 function SessionItem({ session}: SessionItemProps) {
 
     return (
@@ -13,8 +24,19 @@ function SessionItem({ session}: SessionItemProps) {
             <img className={styles.itemImage} src={session.imageUrl || placeholder} alt={session.title} />
 
             <div className={styles.itemInfo}>
-                <h5>{session.title}</h5>
-                <p>{session.location}</p>
+                <div className={styles.itemInfoText}>
+                    <h5>{session.title}</h5>
+                    <p>
+                        <i className="sessions-icon fa-solid fa-map-pin"></i>
+                        {session.location}, {session.room}
+                    </p>
+                </div>
+                <div className={styles.itemInfoText}>
+                    <p>
+                        <i className="sessions-icon fa-solid fa-calendar-days"></i>
+                        {formatDate(session.date)} {formatTime(session.time)}
+                    </p>
+                </div>
             </div>
 
             <p className={styles.participantCount}>

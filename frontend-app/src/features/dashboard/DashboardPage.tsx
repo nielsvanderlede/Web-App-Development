@@ -53,19 +53,26 @@ function DashboardPage() {
         loading,
         error,
         setData: setSessions,
-        } = useFetch<Session[]>(
-            async () => {
-                const sessions = await sessionsApi.getAll();
-                
-                return await Promise.all(
-                    sessions.map(async session => ({
-                        ...session,
-                        signUps: await signUpsApi.getBySessionId(Number(session.id))
-                    }))
-                );
-            },
-            []
-        );
+    } = useFetch<Session[]>(
+        async () => {
+            const allSessions = await sessionsApi.getAll();
+            const now = new Date();
+            const start = (s: Session) => new Date(`${s.date}T${s.time}`);
+
+            const upcoming = allSessions
+                .filter(s => s.status === "ACTIVE" && start(s) >= now)
+                .sort((a, b) => start(a).getTime() - start(b).getTime())
+                .slice(0, 3);
+
+            return Promise.all(
+                upcoming.map(async session => ({
+                    ...session,
+                    signUps: await signUpsApi.getBySessionId(Number(session.id)),
+                }))
+            );
+        },
+        []
+);
     return (
         <>
             <TitleHeader title="Dashboard" subtitle="Welkom terug, [voornaam] - hier is het overzicht" />
