@@ -13,7 +13,6 @@ public class AppDbContext : DbContext
     public DbSet<Wish> Wishes => Set<Wish>();
     public DbSet<Offer> Offers => Set<Offer>();
     public DbSet<CollectionRecord> CollectionRecords => Set<CollectionRecord>();
-    public DbSet<Box> Boxes => Set<Box>();
     public DbSet<SignUp> SignUps => Set<SignUp>();
     public DbSet<LoanRequest> LoanRequests => Set<LoanRequest>();
 
@@ -29,7 +28,7 @@ public class AppDbContext : DbContext
             .IsUnique();
         // Maximaal één openstaande aanvraag per doos per lid (Status 0 = Pending).
         modelBuilder.Entity<LoanRequest>()
-            .HasIndex(request => new { request.BoxId, request.UserId })
+            .HasIndex(request => new { request.CollectionRecordId, request.UserId })
             .IsUnique()
             .HasFilter("Status = 0");
     }

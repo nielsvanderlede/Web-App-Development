@@ -9,13 +9,14 @@ import type { Shelf } from "../../types/Shelf";
 import placeholder from "../../assets/images/placeholder.png";
 import { useNavigate } from "react-router-dom";
 import styles from "../../components/AddGameForm.module.css";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import * as shelvesApi from "../../api/shelves";
 import * as collectionRecordsApi from "../../api/collectionRecords";
 import * as gamesApi from "../../api/games";
 import { errorMessage } from "../../api/http";
 import type { CreateCollectionRecordData } from "../../api/collectionRecords";
 import { Condition, Status } from "./collectionRecordEnums";
+import { AuthContext } from "../../auth/AuthContext";
 
 export default function CollectionPage() {
     const [addGameIsOpen, setAddGameIsOpen] = useState<boolean>(false);
@@ -36,6 +37,7 @@ export default function CollectionPage() {
 
     const [editingShelf, setEditingShelf] = useState<Shelf | null>(null);
     const [saveError, setSaveError] = useState<string | null>(null);
+    const user = useContext(AuthContext)!.user;
 
     async function addShelf(title: string, imageUrl: string) {
         try {
@@ -89,7 +91,7 @@ export default function CollectionPage() {
         setAddShelfIsOpen(false);
     }
 
-    // Loading data for the form that adds a colleciton record to a shelf
+    // Loading data for the form that adds a collection record to a shelf
     const {
         data: games,
         loading: loadingGames,
@@ -148,6 +150,7 @@ export default function CollectionPage() {
 
     async function addCollectionRecord(values: AddGameFormValues) {
         const collectionRecord: CreateCollectionRecordData = {
+            userId: user!.id,
             shelfId: Number(values.shelf),
             gameId: Number(values.game),
             condition: Number(values.condition) as Condition,
