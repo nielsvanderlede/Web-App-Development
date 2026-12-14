@@ -2,6 +2,7 @@ import placeholder from "../../assets/images/placeholder.png";
 import TitleHeader from "../../components/TitleHeader";
 import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
+import * as gamesApi from "../../api/games";
 
 import {
     OverviewPanel,
@@ -12,13 +13,12 @@ import {
 } from ".";
 import type {
     DashboardSummary,
-    PopularGame,
     QuickAction,
-    UpcomingSession,
 } from "../../types/Dashboard";
 import styles from "./DashboardPage.module.css";
 import type { Session } from "../../types/Session";
 import { useFetch } from "../../hooks/useFetch";
+import type { Game } from "../../types/Game";
 
 // Tijdelijke voorbeelddata totdat het dashboard aan de backend gekoppeld is
 const summaryItems: DashboardSummary[] = [
@@ -26,17 +26,6 @@ const summaryItems: DashboardSummary[] = [
     { id: 2, icon: "fa-solid fa-folder-open", title: "Item", description: "Sum van items" },
     { id: 3, icon: "fa-solid fa-folder-open", title: "Item", description: "Sum van items" },
     { id: 4, icon: "fa-solid fa-folder-open", title: "Item", description: "Sum van items" },
-];
-
-const popularGames: PopularGame[] = [
-    {
-        id: 1,
-        title: "Titel spel",
-        imageUrl: placeholder,
-        players: "[x]-[x]",
-        duration: "[x]",
-        rating: 4,
-    },
 ];
 
 const quickActions: QuickAction[] = [
@@ -50,8 +39,8 @@ function DashboardPage() {
 
     const {
         data: sessions,
-        loading,
-        error,
+        loading: sessionsLoading,
+        error: sessionsError,
         setData: setSessions,
     } = useFetch<Session[]>(
         async () => {
@@ -72,7 +61,21 @@ function DashboardPage() {
             );
         },
         []
-);
+    );
+
+    const {
+        data: games,
+        loading: gamesLoading,
+        error: gamesError,
+    } = useFetch<Game[]>(
+        async () => {
+            const allGames = await gamesApi.getAll();
+            const topGames = allGames.sort((a, b) => b.rating - a.rating).slice(0, 3);
+            return topGames
+        },
+        []
+    );
+
     return (
         <>
             <TitleHeader title="Dashboard" subtitle="Welkom terug, [voornaam] - hier is het overzicht" />
@@ -85,13 +88,17 @@ function DashboardPage() {
 
             <div className={styles.panels}>
                 <OverviewPanel title="Komende sessies" linkText="Alles" linkTo="/sessions">
+                    {sessionsLoading && <p>Laden...</p>}
+                    {sessionsError && <p>{sessionsError}</p>}
                     {sessions?.map((session) => (
                         <SessionItem key={session.id} session={session} />
                     ))}
                 </OverviewPanel>
 
                 <OverviewPanel title="Populaire spellen" linkText="Catalogus" linkTo="/catalogue">
-                    {popularGames.map((game) => (
+                    {gamesLoading && <p>Laden...</p>}
+                    {gamesError && <p>{gamesError}</p>}
+                    {games?.map((game) => (
                         <PopularGameItem key={game.id} game={game} />
                     ))}
                 </OverviewPanel>
