@@ -1,9 +1,13 @@
-export type DashboardSummary = {
+type SummaryKey = "catalog" | "owned" | "available" | "sessions";
+
+export interface DashboardSummary {
     id: number;
+    key: SummaryKey;
     icon: string;
-    title: string;
     description: string;
-};
+}
+
+export type SummaryCounts = Record<SummaryKey, number | undefined>;
 
 export type UpcomingSession = {
     id: number;
