@@ -4,14 +4,15 @@ import styles from "./Dashboard.module.css";
 
 type SummaryCardProps = {
     item: DashboardSummary;
+    value: number | undefined
 };
 
-function SummaryCard({ item }: SummaryCardProps) {
+function SummaryCard({ item, value }: SummaryCardProps) {
     return (
         <Card hoverable={true} className={styles.summaryCard}>
             <CardHeader>
                 <i className={`${item.icon} fa-xl ${styles.summaryIcon}`} aria-hidden="true"></i>
-                <CardTitle>{item.title}</CardTitle>
+                <CardTitle>{value}</CardTitle>
                 <CardDescription>{item.description}</CardDescription>
             </CardHeader>
         </Card>

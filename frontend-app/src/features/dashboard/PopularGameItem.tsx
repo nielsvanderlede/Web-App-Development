@@ -1,10 +1,10 @@
-import type { PopularGame } from "../../types/Dashboard";
+import type { Game } from "../../types/Game";
 import styles from "./Dashboard.module.css";
 
 const MAX_RATING = 5;
 
 type PopularGameItemProps = {
-    game: PopularGame;
+    game: Game;
 };
 
 function PopularGameItem({ game }: PopularGameItemProps) {
@@ -14,7 +14,7 @@ function PopularGameItem({ game }: PopularGameItemProps) {
 
             <div className={styles.itemInfo}>
                 <h5>{game.title}</h5>
-                <p>{game.players} spelers | {game.duration} min</p>
+                <p>{game.minPlayers} tot {game.maxPlayers} spelers | {game.playingTime} min</p>
             </div>
 
             {/* Gevulde sterren voor de beoordeling, lege sterren voor de rest */}

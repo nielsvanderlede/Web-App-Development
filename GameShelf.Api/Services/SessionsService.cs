@@ -17,7 +17,11 @@ public class SessionService : ISessionService
     public async Task<List<SessionDto>> GetAllAsync()
     {
         var sessions = await _sessions.GetAllAsync();
-        return sessions.Select(ToDto).ToList();
+
+        return sessions
+            .Where(s => s.Status != StatusTypes.ARCHIVED)
+            .Select(ToDto)
+            .ToList();
     }
 
     public async Task<SessionDto?> GetByIdAsync(int id)
@@ -34,20 +38,18 @@ public class SessionService : ISessionService
         Time = session.Time,
         Location = session.Location,
         Room = session.Room,
-        Participants = session.Participants,
         ImageUrl = session.ImageUrl,
         MinPlayers = session.MinPlayers,
         MaxPlayers = session.MaxPlayers,
-        Organisator = session.Organisator,
+        OrganizerId = session.OrganizerId,
         Status = session.Status,
     };
 
     // organisator komt van de controller, uit het token van de ingelogde gebruiker.
     // De organisator is automatisch de eerste deelnemer.
-    public async Task<SessionDto?> CreateAsync(string organisator, CreateSessionDto dto)
+    public async Task<SessionDto?> CreateAsync(CreateSessionDto dto, int organizerId)
     {
-        List<string> participants = [organisator];
-        await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room, dto.MinPlayers, dto.MaxPlayers, participants.Count);
+        await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room, dto.MinPlayers, dto.MaxPlayers);
         var session = new Session
         {
             Title = dto.Title.Trim(),
@@ -55,11 +57,10 @@ public class SessionService : ISessionService
             Time = dto.Time,
             Location = dto.Location,
             Room = dto.Room,
-            Participants = participants,
+            OrganizerId = organizerId,
             ImageUrl = dto.ImageUrl,
             MinPlayers = dto.MinPlayers,
             MaxPlayers = dto.MaxPlayers,
-            Organisator = organisator,
             Status = dto.Status
         };
 
@@ -70,7 +71,7 @@ public class SessionService : ISessionService
 
     // Business rules that need more than one field or the database.
     // Input-shape rules (required, length, range) live on the DTOs as attributes.
-    private async Task ValidateRulesAsync(string title, DateOnly date, TimeOnly time, string location, string room, int minPlayers, int maxPlayers, int participantCount)
+    private async Task ValidateRulesAsync(string title, DateOnly date, TimeOnly time, string location, string room, int minPlayers, int maxPlayers)
     {
         // Een sessie mag niet in het verleden gepland worden.
         var now = DateTime.Now;
@@ -113,13 +114,6 @@ public class SessionService : ISessionService
                 "Maximum aantal spelers mag niet lager zijn dan het minimum.");
         }
 
-        if (participantCount > maxPlayers)
-        {
-            throw new ValidationFailedException(
-                nameof(CreateSessionDto.MaxPlayers),
-                $"Er zijn {participantCount} deelnemers, maar het maximum is {maxPlayers}.");
-        }
-
         // Dezelfde ruimte mag niet twee keer op hetzelfde moment geboekt zijn.
         var sessions = await _sessions.GetAllAsync();
         var conflict = sessions.Any(s =>
@@ -135,6 +129,16 @@ public class SessionService : ISessionService
                 nameof(CreateSessionDto.Room),
                 $"Ruimte \"{room.Trim()}\" in {location.Trim()} is al geboekt op {date:dd-MM-yyyy} om {time:HH:mm}.");
         }
+    }
+
+    public async Task<SessionDto?> UpdateAsync(int id, UpdateSessionDto dto)
+    {
+        var session = await _sessions.GetByIdAsync(id);
+        if (session is null) return null;
+
+        session.Status = dto.Status;
+        await _sessions.SaveChangesAsync();
+        return ToDto(session);
     }
 }
 
