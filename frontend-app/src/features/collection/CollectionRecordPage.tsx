@@ -14,7 +14,7 @@ export default function CollectionRecordPage() {
     const { id } = useParams();
 
     const { data: collectionRecord, loading: collectionRecordLoading, error: collectionRecordError, setData: setCollectionRecord } = useFetch<CollectionRecord>(() => collectionRecordsApi.getById(Number(id)), []);
-    const { data: game, loading: gameLoading, error: gameError } = useFetch<Game>(() => gamesApi.getById(collectionRecord.gameId), [collectionRecord]);
+    const { data: game, loading: gameLoading, error: gameError } = useFetch<Game>(() => gamesApi.getById(collectionRecord?.gameId), [collectionRecord]);
 
     const [saveError, setSaveError] = useState<string | null>(null);
     const [newNote, setNewNote] = useState(collectionRecord?.note ?? "");
