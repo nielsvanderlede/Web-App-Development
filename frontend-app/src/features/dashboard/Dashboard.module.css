@@ -51,6 +51,9 @@
     margin: 0;
 }
 
+.itemInfoText i{
+    margin-right: 5px;
+}
 .participantCount {
     margin: 0;
     justify-self: end;
