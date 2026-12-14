@@ -49,8 +49,8 @@ public static class SeedData
 
         if (!await context.Sessions.AnyAsync())
         {
-            AddSessions(context);
-            AddSignUps(context);
+            await AddSessions(context);
+            await AddSignUps(context);
         }
 
         await context.SaveChangesAsync();
@@ -497,7 +497,7 @@ public static class SeedData
             new Session // 6 (inactief)
             {
                 Title = "Root avond",
-                Date = today.AddDays(9),
+                Date = today.AddDays(-9),
                 Time = new TimeOnly(20, 0),
                 Location = "Dorpsweg 34, Domburg",
                 Room = "2A",
@@ -574,7 +574,7 @@ public static class SeedData
 
             // 6: Root (inactief)
             Create(6, 5, SignUpStatusType.Confirmed),
-            Create(6, 7, SignUpStatusType.Waiting),
+            Create(6, 7, SignUpStatusType.Confirmed),
 
             // 7: Carcassonne (gearchiveerd)
             Create(7, 3, SignUpStatusType.Confirmed),

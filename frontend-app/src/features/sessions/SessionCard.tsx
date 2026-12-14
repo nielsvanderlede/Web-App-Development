@@ -25,7 +25,7 @@ export default function SessionCard({ session }: SessionCardProps) {
             <Card hoverable={true} className="session-container">
                 <div className="session-row">
                     <CardImage
-                        height="250px"
+                        height="150px"
                         src={session.imageUrl || placeholder}
                         alt={`Afbeelding van ${session.title}`}
                     />
@@ -44,7 +44,13 @@ export default function SessionCard({ session }: SessionCardProps) {
                         <div className="session-location">
                             <p>
                                 <i className="sessions-icon fa-solid fa-map-pin"></i>
-                                {session.location}, {session.room}
+                                {session.location}
+                            </p>
+                        </div>
+                        <div className="session-room">
+                            <p>
+                                <i className="sessions-icon fa-solid fa-door-closed"></i>
+                                kamer {session.room}
                             </p>
                         </div>
                         <div className="session-player-size">

@@ -17,7 +17,17 @@ public class SessionService : ISessionService
     public async Task<List<SessionDto>> GetAllAsync()
     {
         var sessions = await _sessions.GetAllAsync();
+        var now = DateTime.Now;
 
+        sessions.ForEach(s =>
+        {
+            var start = s.Date.ToDateTime(s.Time);
+
+            if (start < now && s.Status == StatusTypes.ACTIVE)
+            {
+                s.Status = StatusTypes.INACTIVE;
+            }
+        });
         return sessions
             .Where(s => s.Status != StatusTypes.ARCHIVED)
             .Select(ToDto)
@@ -27,6 +37,13 @@ public class SessionService : ISessionService
     public async Task<SessionDto?> GetByIdAsync(int id)
     {
         var session = await _sessions.GetByIdAsync(id);
+        var now = DateTime.Now;
+        var start = session.Date.ToDateTime(session.Time);
+
+        if (start < now && session.Status == StatusTypes.ACTIVE)
+        {
+            session.Status = StatusTypes.INACTIVE;
+        }
         return session is null ? null : ToDto(session);
     }
 
