@@ -6,13 +6,15 @@ import * as gamesApi from "../../api/games";
 import * as collectionRecordsApi from "../../api/collectionRecords";
 import { type CollectionRecord } from "../../types/CollectionRecord";
 import styles from "../../components/AddGameForm.module.css";
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
+import type { UpdateCollectionRecordData } from "../../api/collectionRecords";
+import { errorMessage } from "../../api/http";
 
 export default function CollectionRecordPage() {
     const { id } = useParams();
 
     const { data: collectionRecord, loading: collectionRecordLoading, error: collectionRecordError, setData: setCollectionRecord } = useFetch<CollectionRecord>(() => collectionRecordsApi.getById(Number(id)), []);
-    const { data: game, loading: gameLoading, error: gameError } = useFetch<Game>(() => gamesApi.getById(collectionRecord?.gameId), [collectionRecord]);
+    const { data: game, loading: gameLoading, error: gameError } = useFetch<Game>(() => gamesApi.getById(collectionRecord.gameId), [collectionRecord]);
 
     const [saveError, setSaveError] = useState<string | null>(null);
     const [newNote, setNewNote] = useState(collectionRecord?.note ?? "");
@@ -35,20 +37,18 @@ export default function CollectionRecordPage() {
         event.preventDefault();
 
         const collectionRecordData: UpdateCollectionRecordData = {
-            userId: collectionRecord.userId,
-            gameId: collectionRecord.gameId,
-            shelfId: collectionRecord.shelf.id,
-            condition: collectionRecord.condition,
-            status: collectionRecord.status,
-            numberOfPlays: collectionRecord.numberOfPlays,
+            userId: collectionRecord!.userId,
+            gameId: collectionRecord!.gameId,
+            shelfId: collectionRecord!.shelf.id,
+            condition: collectionRecord!.condition,
+            status: collectionRecord!.status,
+            numberOfPlays: collectionRecord!.numberOfPlays,
             note: newNote
         };
 
         try {
-            const updated = collectionRecordsApi.update(collectionRecord.id, collectionRecordData)
-            if (updated) {
-                setCollectionRecord({ ...collectionRecord!, note: newNote });
-            }
+            collectionRecordsApi.update(collectionRecord!.id, collectionRecordData)
+            setCollectionRecord({ ...collectionRecord!, note: newNote });
             setSaveError(null);
         } catch (err) {
             setSaveError(errorMessage(err, "De notitie kon niet worden opgeslagen"));
