@@ -8,7 +8,7 @@ import Card, {
     CardFooter,
 } from "../../components/card";
 
-type WishCardProps = Pick<Wish, "id" | "title" | "priority" | "condition" | "edition" | "imageUrl"> & {
+type WishCardProps = Pick<Wish, "id" | "title" | "priority" | "condition" | "edition" | "imageUrl" | "isOpen"> & {
     onOffer?: () => void;
     offerIsOpen?: boolean;
     onDelete?: (id: number) => void;
@@ -43,6 +43,7 @@ function WishCard({
     condition,
     edition,
     imageUrl,
+    isOpen,
     onOffer,
     offerIsOpen,
     onDelete,
@@ -63,11 +64,12 @@ function WishCard({
                 <span className="Edition">Editie: {editionLabels[edition]}</span>
             </CardContent>
             <CardFooter>
-                {onOffer ? (
+                {isOpen && onOffer && (
                     <button type="button" onClick={onOffer} aria-expanded={offerIsOpen}>
                         Aanbod doen
                     </button>
-                ) : (
+                )}
+                {isOpen && !onOffer && (
                     <Link to="/trading">Bekijk aanbiedingen</Link>
                 )}
                 {onDelete && (

@@ -11,7 +11,7 @@ export type CreateWish = {
 
 // The wishes of the logged-in user.
 export async function getMine(): Promise<Wish[]> {
-    const response = await apiFetch(`/api/wishes/me`);
+    const response = await apiFetch(`/api/wishlist`);
     if (!response.ok) throw await errorFromResponse(response);
     return await response.json() as Wish[];
 }

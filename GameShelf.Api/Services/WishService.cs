@@ -27,6 +27,16 @@ public class WishService : IWishService
             .ToList();
     }
 
+    public async Task<List<WishDto>> GetMyWishlistAsync(int userId)
+    {
+        var wishes = await _wishes.GetAllAsync();
+        var games = await _games.GetAllAsync();
+        return wishes.Where(wish => wish.UserId == userId)
+            .OrderBy(wish => wish.Priority)
+            .Join(games, wish => wish.GameId, game => game.Id, ToDto)
+            .ToList();
+    }
+
     public async Task<List<WishDto>> GetWishesByUserIdAsync(int userId)
     {
         var wishes = await _wishes.GetAllAsync();

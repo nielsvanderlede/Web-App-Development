@@ -27,6 +27,10 @@ function WishlistPage() {
 
     const { data: wishes, loading, error, setData: setWishes } =
         useFetch(wishesApi.getMine, [user?.id]);
+    const openWishes = [...(wishes ?? [])]
+        .filter((wish) => wish.isOpen)
+        .sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+    const fulfilledWishes = (wishes ?? []).filter((wish) => !wish.isOpen);
 
     const wishlistFields: AddGameFormField[] = [
         {
@@ -114,18 +118,31 @@ function WishlistPage() {
                 {gamesError && <p role="alert">Spellen laden mislukt.</p>}
             </AddingForms>
 
-            <h2>Mijn wensen</h2>
             {loading && <p>Wensen laden...</p>}
-            {error && <p>{error}</p>}
-            {saveError && <p>{saveError}</p>}
-            <p className="wishlist-count">{wishes?.length ?? 0} open wensen</p>
+            {error && <p role="alert">Wensen laden mislukt.</p>}
+            {saveError && <p role="alert">{saveError}</p>}
+            {!loading && !error && wishes?.length === 0 && <p>Je hebt nog geen wensen.</p>}
 
-            <div className="wish-grid">
-                {/* rendering of wishcards */}
-                {[...(wishes ?? [])].sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]).map((wish) => (
-                    <WishCard key={wish.id} {...wish} onDelete={deleteWish} />
-                ))}
-            </div>
+            {!loading && !error && wishes && wishes.length > 0 && (
+                <>
+                    <h2>Open wensen</h2>
+                    <p className="wishlist-count">{openWishes.length} open wensen</p>
+                    {openWishes.length === 0 && <p>Je hebt geen open wensen.</p>}
+                    <div className="wish-grid">
+                        {openWishes.map((wish) => (
+                            <WishCard key={wish.id} {...wish} onDelete={deleteWish} />
+                        ))}
+                    </div>
+
+                    <h2>Vervulde wensen</h2>
+                    {fulfilledWishes.length === 0 && <p>Je hebt nog geen vervulde wensen.</p>}
+                    <div className="wish-grid">
+                        {fulfilledWishes.map((wish) => (
+                            <WishCard key={wish.id} {...wish} onDelete={deleteWish} />
+                        ))}
+                    </div>
+                </>
+            )}
         </section>
     );
 }
