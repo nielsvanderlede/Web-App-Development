@@ -56,17 +56,16 @@ public class SessionService : ISessionService
         Location = session.Location,
         Room = session.Room,
         ImageUrl = session.ImageUrl,
-        MinPlayers = session.MinPlayers,
-        MaxPlayers = session.MaxPlayers,
-        OrganizerId = session.OrganizerId,
+        Capacity = session.Capacity,
+        HostId = session.HostId,
         Status = session.Status,
     };
 
     // organisator komt van de controller, uit het token van de ingelogde gebruiker.
     // De organisator is automatisch de eerste deelnemer.
-    public async Task<SessionDto?> CreateAsync(CreateSessionDto dto, int organizerId)
+    public async Task<SessionDto?> CreateAsync(CreateSessionDto dto, int hostId)
     {
-        await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room, dto.MinPlayers, dto.MaxPlayers);
+        await ValidateRulesAsync(dto.Title, dto.Date, dto.Time, dto.Location, dto.Room);
         var session = new Session
         {
             Title = dto.Title.Trim(),
@@ -74,10 +73,9 @@ public class SessionService : ISessionService
             Time = dto.Time,
             Location = dto.Location,
             Room = dto.Room,
-            OrganizerId = organizerId,
             ImageUrl = dto.ImageUrl,
-            MinPlayers = dto.MinPlayers,
-            MaxPlayers = dto.MaxPlayers,
+            HostId = hostId,
+            Capacity = dto.Capacity,
             Status = dto.Status
         };
 
@@ -88,7 +86,7 @@ public class SessionService : ISessionService
 
     // Business rules that need more than one field or the database.
     // Input-shape rules (required, length, range) live on the DTOs as attributes.
-    private async Task ValidateRulesAsync(string title, DateOnly date, TimeOnly time, string location, string room, int minPlayers, int maxPlayers)
+    private async Task ValidateRulesAsync(string title, DateOnly date, TimeOnly time, string location, string room)
     {
         // Een sessie mag niet in het verleden gepland worden.
         var now = DateTime.Now;
@@ -115,20 +113,6 @@ public class SessionService : ISessionService
             throw new ValidationFailedException(
                 nameof(CreateSessionDto.Title),
                 "Titel is verplicht.");
-        }
-
-        if (minPlayers < 1)
-        {
-            throw new ValidationFailedException(
-                nameof(CreateSessionDto.MinPlayers),
-                "Minimum aantal spelers moet minstens 1 zijn.");
-        }
-
-        if (maxPlayers < minPlayers)
-        {
-            throw new ValidationFailedException(
-                nameof(CreateSessionDto.MaxPlayers),
-                "Maximum aantal spelers mag niet lager zijn dan het minimum.");
         }
 
         // Dezelfde ruimte mag niet twee keer op hetzelfde moment geboekt zijn.

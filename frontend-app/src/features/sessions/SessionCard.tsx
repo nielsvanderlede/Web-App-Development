@@ -55,7 +55,7 @@ export default function SessionCard({ session }: SessionCardProps) {
                         </div>
                         <div className="session-player-size">
                             <p>
-                                {session.signUps.length}/{session.maxPlayers} spelers
+                                {session.signUps.length}/{session.capacity} spelers
                             </p>
                         </div>
                     </CardContent>

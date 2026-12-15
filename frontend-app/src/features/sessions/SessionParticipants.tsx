@@ -29,7 +29,7 @@ export default function SessionParticipants({ session, signUps }: SessionPartici
         <Card className={styles["content-box"]}>
             <CardHeader>
                 <CardTitle as="h3">
-                    Deelnemers ({confirmed.length}/{session.maxPlayers})
+                    Deelnemers ({confirmed.length}/{session.capacity})
                 </CardTitle>
             </CardHeader>
             <CardContent>
@@ -41,7 +41,7 @@ export default function SessionParticipants({ session, signUps }: SessionPartici
                                 <i className={`${styles["session-icon"]} fa-solid fa-circle-user fa-xl`}></i>
                                 <span className={styles["participant-info"]}>
                                     <span>{name}</span>
-                                    {s.memberId == session.organizerId && (
+                                    {s.memberId == session.hostId && (
                                         <Badge text="Organisator" color="warning" />
                                     )}
                                 </span>

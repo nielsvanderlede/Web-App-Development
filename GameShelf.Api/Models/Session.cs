@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace GameShelf.Api.Models;
 
 public class Session : IEntity
@@ -9,8 +11,9 @@ public class Session : IEntity
     public string Location { get; set; } = string.Empty;
     public string Room { get; set; } = string.Empty;
     public string ImageUrl { get; set; } = string.Empty;
-    public int MinPlayers { get; set; }
-    public int MaxPlayers { get; set; }
-    public int OrganizerId { get; set; }
+    public int Capacity { get; set; }
+    public int HostId { get; set; }
+    [ForeignKey(nameof(HostId))]
+    public User Host { get; set; } = null!;
     public StatusTypes Status { get; set; } = StatusTypes.ACTIVE;
 }
