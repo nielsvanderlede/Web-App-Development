@@ -6,7 +6,6 @@ namespace GameShelf.Api.Data;
 
 public static class SeedData
 {
-
     public static async Task InitializeAsync(WebApplication app)
     {
         using var scope = app.Services.CreateScope();
@@ -20,6 +19,8 @@ public static class SeedData
         await AddUserAsync(context, "Herman", "herman@gmail.com", "wachtwoord", Roles.Member); // 6
         await AddUserAsync(context, "Ron", "ron@gmail.com", "wachtwoord", Roles.Member); // 7
 
+        await context.SaveChangesAsync();
+
         if (!await context.Games.AnyAsync())
         {
             AddGames(context);
@@ -27,14 +28,10 @@ public static class SeedData
 
         //eerst nieuwe games opslaan, voor de id
         await context.SaveChangesAsync();
+
         if (!await context.Wishes.AnyAsync())
         {
             await AddWishesAsync(context);
-        }
-
-        if (!await context.Boxes.AnyAsync())
-        {
-            await AddBoxesAsync(context);
         }
 
         if (!await context.Shelves.AnyAsync())
@@ -68,6 +65,7 @@ public static class SeedData
             Password = BCrypt.Net.BCrypt.HashPassword(password),
             Role = role
         });
+
         await context.SaveChangesAsync();
     }
 
@@ -97,39 +95,7 @@ public static class SeedData
                 Edition = WishEdition.English
             }
         );
-        await context.SaveChangesAsync();
-    }
 
-    // Een paar dozen op de uitleenlijst, van verschillende leden.
-    public static async Task AddBoxesAsync(AppDbContext context)
-    {
-        var member = await context.Users.FirstOrDefaultAsync(u => u.Email == "gebruiker@gmail.com");
-        var manager = await context.Users.FirstOrDefaultAsync(u => u.Email == "beheerder@gmail.com");
-        var catan = await context.Games.FirstOrDefaultAsync(g => g.Title == "Catan");
-        var pandemic = await context.Games.FirstOrDefaultAsync(g => g.Title == "Pandemic");
-        var root = await context.Games.FirstOrDefaultAsync(g => g.Title == "Root");
-        if (member is null || manager is null || catan is null || pandemic is null || root is null) return;
-
-        context.Boxes.AddRange(
-            new Box
-            {
-                UserId = member.Id,
-                GameId = catan.Id,
-                Condition = "Tien jaar oud, doos ingedeukt, alles compleet."
-            },
-            new Box
-            {
-                UserId = member.Id,
-                GameId = pandemic.Id,
-                Condition = "Zo goed als nieuw, één keer gespeeld."
-            },
-            new Box
-            {
-                UserId = manager.Id,
-                GameId = root.Id,
-                Condition = "Hoeken van de doos versleten, kaarten in sleeves."
-            }
-        );
         await context.SaveChangesAsync();
     }
 
@@ -319,6 +285,8 @@ public static class SeedData
                 Rating = 4
             }
         );
+
+        context.SaveChangesAsync();
     }
 
     public static void AddShelves(AppDbContext context)
@@ -361,6 +329,7 @@ public static class SeedData
                 UserId = 1
             }
         );
+
         context.SaveChangesAsync();
     }
 
@@ -369,6 +338,7 @@ public static class SeedData
         context.CollectionRecords.AddRange(
             new CollectionRecord
             {
+                UserId = 1,
                 GameId = 1,
                 ShelfId = 1,
                 Condition = Condition.NEW,
@@ -378,6 +348,7 @@ public static class SeedData
             },
             new CollectionRecord
             {
+                UserId = 1,
                 GameId = 2,
                 ShelfId = 2,
                 Condition = Condition.NEW,
@@ -387,6 +358,7 @@ public static class SeedData
             },
             new CollectionRecord
             {
+                UserId = 1,
                 GameId = 3,
                 ShelfId = 3,
                 Condition = Condition.GOOD_AS_NEW,
@@ -396,6 +368,7 @@ public static class SeedData
             },
             new CollectionRecord
             {
+                UserId = 1,
                 GameId = 4,
                 ShelfId = 4,
                 Condition = Condition.GOOD_AS_NEW,
@@ -405,6 +378,7 @@ public static class SeedData
             },
             new CollectionRecord
             {
+                UserId = 1,
                 GameId = 5,
                 ShelfId = 5,
                 Condition = Condition.BAD,
@@ -414,6 +388,7 @@ public static class SeedData
             },
             new CollectionRecord
             {
+                UserId = 1,
                 GameId = 6,
                 ShelfId = 6,
                 Condition = Condition.BAD,
@@ -422,6 +397,8 @@ public static class SeedData
                 Note = "Note 6"
             }
         );
+
+        context.SaveChangesAsync();
     }
 
     public static async Task AddSessions(AppDbContext context)

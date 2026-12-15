@@ -25,8 +25,8 @@ public class CollectionRecordService : ICollectionRecordService
 
     public async Task<CollectionRecordDto?> GetByIdAsync(int id)
     {
-        var collectionRecord = await _collectionRecords.GetByIdAsync(id);
-        return collectionRecord is null ? null : ToDto(collectionRecord);
+        var collectionRecord = await _collectionRecords.FindAsync(collectionRecord => collectionRecord.Id == id, collectionRecord => collectionRecord.Shelf);
+        return collectionRecord is null ? null : ToDto(collectionRecord[0]);
     }
 
     public async Task<CollectionRecordDto?> CreateAsync(CreateCollectionRecordDto dto)
@@ -35,13 +35,15 @@ public class CollectionRecordService : ICollectionRecordService
 
         var collectionRecord = new CollectionRecord
         {
+            UserId = dto.UserId,
             GameId = dto.GameId,
             ShelfId = dto.ShelfId,
             Shelf = shelf[0],
             Condition = (Condition)dto.Condition,
             Status = (Status)dto.Status,
             NumberOfPlays = dto.NumberOfPlays,
-            Note = dto.Note
+            Note = dto.Note,
+            IsArchived = false
         };
 
         _collectionRecords.Add(collectionRecord);
@@ -51,9 +53,11 @@ public class CollectionRecordService : ICollectionRecordService
 
     public async Task<CollectionRecordDto?> UpdateAsync(int id, UpdateCollectionRecordDto dto)
     {
-        var collectionRecord = await _collectionRecords.GetByIdAsync(id);
+        var collectionRecords = await _collectionRecords.FindAsync(collectionRecord => collectionRecord.Id == id, collectionRecord => collectionRecord.Shelf);
+        var collectionRecord = collectionRecords[0];
         if (collectionRecord is null) return null;
 
+        collectionRecord.UserId = dto.UserId;
         collectionRecord.GameId = dto.GameId;
         collectionRecord.ShelfId = dto.ShelfId;
         collectionRecord.Condition = dto.Condition;
@@ -79,6 +83,7 @@ public class CollectionRecordService : ICollectionRecordService
     private static CollectionRecordDto ToDto(CollectionRecord collectionRecord) => new()
     {
         Id = collectionRecord.Id,
+        UserId = collectionRecord.UserId,
         GameId = collectionRecord.GameId,
         Shelf = ShelfService.ToCollectionRecordShelfDto(collectionRecord.Shelf),
         Condition = collectionRecord.Condition,
@@ -90,6 +95,7 @@ public class CollectionRecordService : ICollectionRecordService
     public static CollectionRecordListDto ToCollectionRecordListDto(CollectionRecord collectionRecord) => new()
     {
         Id = collectionRecord.Id,
+        UserId = collectionRecord.UserId,
         GameId = collectionRecord.GameId,
         Condition = collectionRecord.Condition,
         Status = collectionRecord.Status,

@@ -7,8 +7,8 @@ public class LoanRequest : IEntity
 {
     public int Id { get; set; }
 
-    public int BoxId { get; set; }
-    public Box Box { get; set; } = null!;
+    public int CollectionRecordId { get; set; }
+    public CollectionRecord CollectionRecord { get; set; } = null!;
 
     // De aanvrager; komt altijd uit het token.
     public int UserId { get; set; }

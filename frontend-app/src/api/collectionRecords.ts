@@ -1,12 +1,14 @@
 import type { Condition, Status } from "../features/collection/collectionRecordEnums";
 import type { CollectionRecord } from "../types/CollectionRecord";
+import type { Shelf } from "../types/Shelf";
 import { baseUrl, errorFromResponse } from "./http";
 
 // A collectionRecord the way the server sends it.
 export type CollectionRecordResponse = {
     id: number
+    userId: number
     gameId: number
-    shelfId: number
+    shelf: Shelf
     condition: Condition
     status: Status
     numberOfPlays: number
@@ -14,6 +16,17 @@ export type CollectionRecordResponse = {
 };
 
 export type CreateCollectionRecordData = {
+    userId: number
+    gameId: number
+    shelfId: number
+    condition: Condition
+    status: Status
+    numberOfPlays: number
+    note: string
+}
+
+export type UpdateCollectionRecordData = {
+    userId: number
     gameId: number
     shelfId: number
     condition: Condition
@@ -27,8 +40,9 @@ export type CreateCollectionRecordData = {
 export function toCollectionRecord(raw: CollectionRecordResponse): CollectionRecord {
     return {
         id: raw.id,
+        userId: raw.userId,
         gameId: raw.gameId,
-        shelfId: raw.shelfId,
+        shelf: raw.shelf,
         condition: raw.condition,
         status: raw.status,
         numberOfPlays: raw.numberOfPlays,
@@ -70,9 +84,8 @@ export async function create(collectionRecord: CreateCollectionRecordData): Prom
     return toCollectionRecord(raw);
 }
 
-// The API answers 204 No Content on success, so there is no body to read.
-export async function update(collectionRecord: CollectionRecordResponse): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/collectionrecords/${collectionRecord.id}`, {
+export async function update(id:number, collectionRecord: UpdateCollectionRecordData): Promise<CollectionRecord> {
+    const response = await fetch(`${baseUrl}/api/collectionrecords/${id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -82,8 +95,12 @@ export async function update(collectionRecord: CollectionRecordResponse): Promis
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
+
+    const raw: CollectionRecordResponse = await response.json();
+    return toCollectionRecord(raw);
 }
 
+// The API answers 204 No Content on success, so there is no body to read.
 export async function deleteCollectionRecord(id: number): Promise<void> {
     const response = await fetch(`${baseUrl}/api/collectionrecords/${id}`, {
         method: "DELETE",

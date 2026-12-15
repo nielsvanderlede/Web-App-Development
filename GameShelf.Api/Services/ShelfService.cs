@@ -9,6 +9,7 @@ public class ShelfService : IShelfService
     private readonly IRepository<Shelf> _shelves;
     private readonly IRepository<Game> _games;
     private readonly IRepository<User> _users;
+
     public ShelfService(IRepository<Shelf> shelves)
     {
         _shelves = shelves;
