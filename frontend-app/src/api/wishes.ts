@@ -16,6 +16,12 @@ export async function getMine(): Promise<Wish[]> {
     return await response.json() as Wish[];
 }
 
+export async function getWishesByUserId(userId: number): Promise<Wish[]> {
+    const response = await apiFetch(`/api/users/${userId}/wishlist`);
+    if (!response.ok) throw await errorFromResponse(response);
+    return await response.json() as Wish[];
+}
+
 export async function create(wish: CreateWish): Promise<Wish> {
     const response = await apiFetch(`/api/wishes`, {
         method: "POST",

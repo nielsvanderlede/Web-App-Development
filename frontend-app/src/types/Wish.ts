@@ -26,4 +26,5 @@ export type Wish = {
     condition: WishCondition;
     edition: WishEdition;
     isOpen: boolean;
+    openOfferCount: number;
 };

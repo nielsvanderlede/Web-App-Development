@@ -130,7 +130,7 @@ function WishlistPage() {
                     {openWishes.length === 0 && <p>Je hebt geen open wensen.</p>}
                     <div className="wish-grid">
                         {openWishes.map((wish) => (
-                            <WishCard key={wish.id} {...wish} onDelete={deleteWish} />
+                            <WishCard key={wish.id} {...wish} offerCount={wish.openOfferCount} onDelete={deleteWish} />
                         ))}
                     </div>
 
@@ -138,7 +138,7 @@ function WishlistPage() {
                     {fulfilledWishes.length === 0 && <p>Je hebt nog geen vervulde wensen.</p>}
                     <div className="wish-grid">
                         {fulfilledWishes.map((wish) => (
-                            <WishCard key={wish.id} {...wish} onDelete={deleteWish} />
+                            <WishCard key={wish.id} {...wish} offerCount={wish.openOfferCount} onDelete={deleteWish} />
                         ))}
                     </div>
                 </>

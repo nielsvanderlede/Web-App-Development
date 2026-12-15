@@ -19,6 +19,10 @@ public class WishesController : ControllerBase
     public async Task<ActionResult<List<WishDto>>> GetMyWishlist()
         => Ok(await _wishes.GetMyWishlistAsync(User.GetUserId()));
 
+    [HttpGet("/api/users/{userId:int}/wishlist")]
+    public async Task<ActionResult<List<WishDto>>> GetByUserId(int userId)
+        => Ok(await _wishes.GetWishesByUserIdAsync(userId));
+
     [HttpGet]
     public async Task<ActionResult<List<WishDto>>> GetAll()
         => Ok(await _wishes.GetAllAsync());

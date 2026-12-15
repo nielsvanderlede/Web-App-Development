@@ -11,6 +11,7 @@ import Card, {
 type WishCardProps = Pick<Wish, "id" | "title" | "priority" | "condition" | "edition" | "imageUrl" | "isOpen"> & {
     onOffer?: () => void;
     offerIsOpen?: boolean;
+    offerCount?: number;
     onDelete?: (id: number) => void;
 };
 
@@ -46,6 +47,7 @@ function WishCard({
     isOpen,
     onOffer,
     offerIsOpen,
+    offerCount,
     onDelete,
 }: WishCardProps) {
     return (
@@ -62,6 +64,9 @@ function WishCard({
                 <CardDescription className="wish-note">Een spel op mijn verlanglijst.</CardDescription>
                 <p className="New">Staat: {conditionLabels[condition]}</p>
                 <span className="Edition">Editie: {editionLabels[edition]}</span>
+                {offerCount !== undefined && (
+                    <p>{offerCount} {offerCount === 1 ? "open aanbieding" : "open aanbiedingen"}</p>
+                )}
             </CardContent>
             <CardFooter>
                 {isOpen && onOffer && (
@@ -69,8 +74,8 @@ function WishCard({
                         Aanbod doen
                     </button>
                 )}
-                {isOpen && !onOffer && (
-                    <Link to="/trading">Bekijk aanbiedingen</Link>
+                {!onOffer && (
+                    <Link to="/trading">Bekijk op de ruilpagina</Link>
                 )}
                 {onDelete && (
                     <button type="button" className="wish-delete" onClick={() => onDelete(id)}>
