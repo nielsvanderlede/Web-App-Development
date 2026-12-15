@@ -10,16 +10,13 @@ public record SessionDto
     public TimeOnly Time { get; init; }
     public string Location { get; init; } = string.Empty;
     public string Room { get; init; } = string.Empty;
-    public List<string> Participants { get; init; } = [];
     public string ImageUrl { get; init; } = string.Empty;
-    public int MinPlayers { get; init; }
-    public int MaxPlayers { get; init; }
-    public int OrganizerId { get; init; }
+    public int Capacity { get; set; }
+    public int HostId { get; set; }
     public StatusTypes Status { get; init; } = StatusTypes.ACTIVE;
 
 }
 
-// Geen Organisator en Participants: de server vult die met de ingelogde gebruiker (uit het token).
 public record CreateSessionDto
 {
     public string Title { get; init; } = string.Empty;
@@ -28,9 +25,7 @@ public record CreateSessionDto
     public string Location { get; init; } = string.Empty;
     public string Room { get; init; } = string.Empty;
     public string ImageUrl { get; init; } = string.Empty;
-    public int MinPlayers { get; init; }
-    public int MaxPlayers { get; init; }
-
+    public int Capacity { get; set; }
     public StatusTypes Status { get; init; } = StatusTypes.ACTIVE;
 
 }

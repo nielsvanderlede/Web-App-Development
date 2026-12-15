@@ -11,6 +11,7 @@ import * as signUpsApi from "../../api/signUp";
 import type { CreateSessionData } from "../../api/sessions";
 import { errorMessage } from "../../api/http";
 import { useAuth } from "../../auth/useAuth";
+import Tabs from "../../components/Tabs";
 
 const sessionFields: AddGameFormField[] = [
     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
@@ -22,10 +23,18 @@ const sessionFields: AddGameFormField[] = [
     { name: "maxPlayers", label: "Max. spelers", inputType: "number", min: 1, placeholder: "Max aantal spelers" },
     { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
 
+const CATEGORIES = [
+    "Actieve sessies",
+    "Verlopen sessies",
+] as const;
+
+type Category = (typeof CATEGORIES)[number];
 
 function SessionsPage() {
     const { user } = useAuth();
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
+    const [selectedCategory, setSelectedCategory] = useState<Category>("Actieve sessies");
+
     const {
     data: sessions,
         loading,
@@ -46,7 +55,11 @@ function SessionsPage() {
     );
 
     const [saveError, setSaveError] = useState<string | null>(null);
+    const activeSessions = sessions?.filter(s => s.status === "ACTIVE") ?? [];
+    const expiredSessions = sessions?.filter(s => s.status === "INACTIVE") ?? [];
 
+    const visibleSessions =
+        selectedCategory === "Actieve sessies" ? activeSessions : expiredSessions;
 
     async function addSession(values: AddGameFormValues) {
         // Organisator en eerste deelnemer vult de API in met de ingelogde gebruiker.
@@ -93,6 +106,13 @@ function SessionsPage() {
                     onAdd={addSession}
                 />
             </AddingForms>
+                <div className={styles.tabsWrapper}>
+                <Tabs<Category>
+                    tabs={CATEGORIES}
+                    activeTab={selectedCategory}
+                    onChange={setSelectedCategory}
+                />
+            </div>
             {saveError && <p>{saveError}</p>}
 
             {loading && <p className="subtitle">Laden...</p>}
@@ -100,10 +120,15 @@ function SessionsPage() {
 
             {sessions && (
                 <>
-                    <p className="subtitle">{sessions.length} sessies gepland</p>
+                    <h3 className="subtitle">
+                        {visibleSessions.length}{" "}
+                        {selectedCategory === "Actieve sessies"
+                            ? "sessies gepland"
+                            : "verlopen sessies"}
+                    </h3>
 
                     <div className="sessions">
-                    {sessions.map((session) => (
+                        {visibleSessions.map((session) => (
                             <SessionCard key={session.id} session={session} />
                         ))}
                     </div>

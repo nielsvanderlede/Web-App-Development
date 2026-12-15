@@ -10,9 +10,8 @@ export type Session = {
     location: string;
     room: string;
     imageUrl: string;
-    minPlayers: number;
-    maxPlayers: number;
-    organizerId: number;
+    capacity: number;
+    hostId: number;
     status: SessionStatus;
     signUps: SignUp[];
 };

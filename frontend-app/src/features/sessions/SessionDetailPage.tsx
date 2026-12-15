@@ -34,7 +34,8 @@ export default function SessionDetailPage() {
     useEffect(() => {
         if (fetchedSignUps) setSignUps(fetchedSignUps);
     }, [fetchedSignUps]);
-    const organizer = members?.find(m => m.id == session?.organizerId)?.name;
+    const organizer = members?.find(m => m.id == session?.hostId)?.name;
+    console.log(organizer)
     function handleSignedUp(created: SignUp) {
         setSignUps((prev) => [...prev, created]);
     }

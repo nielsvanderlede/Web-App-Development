@@ -171,8 +171,14 @@ namespace GameShelf.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("Capacity")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateOnly>("Date")
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("HostId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()
@@ -181,15 +187,6 @@ namespace GameShelf.Api.Migrations
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasColumnType("TEXT");
-
-                    b.Property<int>("MaxPlayers")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("MinPlayers")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("OrganizerId")
-                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Room")
                         .IsRequired()
@@ -206,6 +203,8 @@ namespace GameShelf.Api.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("HostId");
 
                     b.ToTable("Sessions");
                 });
@@ -393,6 +392,17 @@ namespace GameShelf.Api.Migrations
                     b.Navigation("RequestedGame");
 
                     b.Navigation("Wish");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.Session", b =>
+                {
+                    b.HasOne("GameShelf.Api.Models.User", "Host")
+                        .WithMany()
+                        .HasForeignKey("HostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Host");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.Shelf", b =>

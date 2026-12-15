@@ -11,8 +11,13 @@ public static class SeedData
         using var scope = app.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        await AddUserAsync(context, "gebruiker", "gebruiker@gmail.com", "wachtwoord", Roles.Member);
-        await AddUserAsync(context, "beheerder", "beheerder@gmail.com", "wachtwoord", Roles.Manager);
+        await AddUserAsync(context, "gebruiker", "gebruiker@gmail.com", "wachtwoord", Roles.Member); // 1
+        await AddUserAsync(context, "beheerder", "beheerder@gmail.com", "wachtwoord", Roles.Manager); // 2
+        await AddUserAsync(context, "Jan", "jan@gmail.com", "wachtwoord", Roles.Member); // 3
+        await AddUserAsync(context, "Kees", "kees@gmail.com", "wachtwoord", Roles.Member); // 4
+        await AddUserAsync(context, "Pieter", "pieter@gmail.com", "wachtwoord", Roles.Member); // 5
+        await AddUserAsync(context, "Herman", "herman@gmail.com", "wachtwoord", Roles.Member); // 6
+        await AddUserAsync(context, "Ron", "ron@gmail.com", "wachtwoord", Roles.Member); // 7
 
         await context.SaveChangesAsync();
 
@@ -37,6 +42,12 @@ public static class SeedData
         if (!await context.CollectionRecords.AnyAsync())
         {
             AddCollectionRecords(context);
+        }
+
+        if (!await context.Sessions.AnyAsync())
+        {
+            await AddSessions(context);
+            await AddSignUps(context);
         }
 
         await context.SaveChangesAsync();
@@ -388,5 +399,159 @@ public static class SeedData
         );
 
         context.SaveChangesAsync();
+    }
+
+    public static async Task AddSessions(AppDbContext context)
+    {
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+
+        context.Sessions.AddRange(
+            new Session // 1
+            {
+                Title = "Middagje Catan",
+                Date = today.AddDays(1),
+                Time = new TimeOnly(12, 0),
+                Location = "Havenstraat 1a, Urk",
+                Room = "2",
+                Capacity = 6,
+                HostId = 1,
+                ImageUrl = "/assets/images/games/catan.jpg",
+                Status = StatusTypes.ACTIVE
+            },
+            new Session // 2
+            {
+                Title = "Wingspan avond",
+                Date = today.AddDays(2),
+                Time = new TimeOnly(20, 0),
+                Location = "Dorpsweg 34, Domburg",
+                Room = "4B",
+                Capacity = 4,
+                HostId = 1,
+                ImageUrl = "/assets/images/games/wingspan.jpg",
+                Status = StatusTypes.ACTIVE
+            },
+            new Session // 3
+            {
+                Title = "Ticket to Ride middag",
+                Date = today.AddDays(4),
+                Time = new TimeOnly(14, 0),
+                Location = "Kerkstraat 12, Goes",
+                Room = "1",
+                Capacity = 5,
+                HostId = 3,
+                ImageUrl = "/assets/images/games/ticket-to-ride.jpg",
+                Status = StatusTypes.ACTIVE
+            },
+            new Session // 4
+            {
+                Title = "Pandemic: red de wereld",
+                Date = today.AddDays(5),
+                Time = new TimeOnly(19, 30),
+                Location = "Markt 5, Middelburg",
+                Room = "3A",
+                Capacity = 4,
+                HostId = 4,
+                ImageUrl = "/assets/images/games/pandemic.jpg",
+                Status = StatusTypes.ACTIVE
+            },
+            new Session // 5
+            {
+                Title = "7 Wonders zaterdag",
+                Date = today.AddDays(7),
+                Time = new TimeOnly(13, 0),
+                Location = "Havenstraat 1a, Urk",
+                Room = "1",
+                Capacity = 7,
+                HostId = 2,
+                ImageUrl = "/assets/images/games/7-wonders.jpg",
+                Status = StatusTypes.ACTIVE
+            },
+            new Session // 6 (inactief)
+            {
+                Title = "Root avond",
+                Date = today.AddDays(-9),
+                Time = new TimeOnly(20, 0),
+                Location = "Dorpsweg 34, Domburg",
+                Room = "2A",
+                Capacity = 4,
+                HostId = 5,
+                ImageUrl = "/assets/images/games/root.jpg",
+                Status = StatusTypes.INACTIVE
+            },
+            new Session // 7 (gearchiveerd)
+            {
+                Title = "Carcassonne middag",
+                Date = today.AddDays(-7),
+                Time = new TimeOnly(15, 0),
+                Location = "Kerkstraat 12, Goes",
+                Room = "1",
+                Capacity = 5,
+                HostId = 3,
+                ImageUrl = "/assets/images/games/catan.jpg",
+                Status = StatusTypes.ARCHIVED
+            }
+        );
+
+        await context.SaveChangesAsync();
+    }
+
+    public static async Task AddSignUps(AppDbContext context)
+    {
+        var now = DateTime.UtcNow;
+
+        SignUp Create(int sessionId, int memberId, SignUpStatusType status) => new()
+        {
+            SessionId = sessionId,
+            MemberId = memberId,
+            SignedUpAt = now,
+            ConfirmedAt = status == SignUpStatusType.Confirmed ? now : null,
+            Status = status
+        };
+
+        context.SignUps.AddRange(
+            // 1: Catan (max 6)
+            Create(1, 1, SignUpStatusType.Confirmed),
+            Create(1, 3, SignUpStatusType.Confirmed),
+            Create(1, 4, SignUpStatusType.Confirmed),
+            Create(1, 5, SignUpStatusType.Confirmed),
+
+            // 2: Wingspan (max 4, vol, dus wachtlijst)
+            Create(2, 1, SignUpStatusType.Confirmed),
+            Create(2, 3, SignUpStatusType.Confirmed),
+            Create(2, 4, SignUpStatusType.Confirmed),
+            Create(2, 5, SignUpStatusType.Confirmed),
+            Create(2, 6, SignUpStatusType.Waiting),
+            Create(2, 7, SignUpStatusType.Waiting),
+
+            // 3: Ticket to Ride (max 5)
+            Create(3, 3, SignUpStatusType.Confirmed),
+            Create(3, 1, SignUpStatusType.Confirmed),
+            Create(3, 6, SignUpStatusType.Confirmed),
+
+            // 4: Pandemic (max 4, vol)
+            Create(4, 4, SignUpStatusType.Confirmed),
+            Create(4, 5, SignUpStatusType.Confirmed),
+            Create(4, 6, SignUpStatusType.Confirmed),
+            Create(4, 7, SignUpStatusType.Confirmed),
+            Create(4, 1, SignUpStatusType.Waiting),
+
+            // 5: 7 Wonders (max 7)
+            Create(5, 2, SignUpStatusType.Confirmed),
+            Create(5, 3, SignUpStatusType.Confirmed),
+            Create(5, 4, SignUpStatusType.Confirmed),
+            Create(5, 5, SignUpStatusType.Confirmed),
+            Create(5, 6, SignUpStatusType.Confirmed),
+
+            // 6: Root (inactief)
+            Create(6, 5, SignUpStatusType.Confirmed),
+            Create(6, 7, SignUpStatusType.Confirmed),
+
+            // 7: Carcassonne (gearchiveerd)
+            Create(7, 3, SignUpStatusType.Confirmed),
+            Create(7, 4, SignUpStatusType.Confirmed),
+            Create(7, 6, SignUpStatusType.Confirmed)
+        );
+
+        await context.SaveChangesAsync();
     }
 }

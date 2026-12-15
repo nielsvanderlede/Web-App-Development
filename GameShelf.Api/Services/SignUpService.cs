@@ -47,7 +47,7 @@ public class SignUpService : ISignUpService
             return null; // of gooi een exception / geef een Conflict terug
 
         int confirmedCount = sessionSignUps.Count(s => s.Status == SignUpStatusType.Confirmed);
-        bool hasSpot = confirmedCount < session.MaxPlayers;
+        bool hasSpot = confirmedCount < session.Capacity;
         var now = DateTime.UtcNow;
 
         SignUp signUp = new()
