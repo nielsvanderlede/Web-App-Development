@@ -11,12 +11,15 @@ public class WishService : IWishService
     private readonly IRepository<Wish> _wishes;
     private readonly IRepository<Game> _games;
     private readonly IRepository<User> _users;
+    private readonly IRepository<Offer> _offers;
 
-    public WishService(IRepository<Wish> wishes, IRepository<Game> games, IRepository<User> users)
+    public WishService(IRepository<Wish> wishes, IRepository<Game> games, IRepository<User> users,
+        IRepository<Offer> offers)
     {
         _wishes = wishes;
         _games = games;
         _users = users;
+        _offers = offers;
     }
 
     public async Task<List<WishDto>> GetAllAsync()
@@ -25,6 +28,25 @@ public class WishService : IWishService
         var games = await _games.GetAllAsync();
         return wishes.Join(games, wish => wish.GameId, game => game.Id, ToDto)
             .ToList();
+    }
+
+    public async Task<List<WishDto>> GetMyWishlistAsync(int userId)
+    {
+        var wishes = await _wishes.GetAllAsync();
+        var games = await _games.GetAllAsync();
+        var offers = await _offers.GetAllAsync();
+        var result = wishes.Where(wish => wish.UserId == userId)
+            .OrderBy(wish => wish.Priority)
+            .Join(games, wish => wish.GameId, game => game.Id, ToDto)
+            .ToList();
+
+        foreach (var wish in result)
+        {
+            wish.OpenOfferCount = offers.Count(offer =>
+                offer.WishId == wish.Id && offer.Status == OfferStatus.Open);
+        }
+
+        return result;
     }
 
     public async Task<List<WishDto>> GetWishesByUserIdAsync(int userId)

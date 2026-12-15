@@ -13,6 +13,7 @@ public record WishDto
     public WishCondition Condition { get; init; }
     public WishEdition Edition { get; init; }
     public bool IsOpen { get; init; }
+    public int OpenOfferCount { get; set; }
 }
 
 // Geen UserId: de wens hoort altijd bij de ingelogde gebruiker (uit het token).
