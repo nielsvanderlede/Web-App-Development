@@ -37,6 +37,7 @@ export type UpdateSessionData = {
     time: string;
     location: string;
     room: string;
+    hostId: number;
     imageUrl: string;
     status: SessionStatus;
 };
@@ -48,6 +49,7 @@ function toRequestBody(data: SessionData) {
         time: data.time,
         location: data.location,
         room: data.room,
+        hostId: data.hostId,
         imageUrl: data.imageUrl,
         status: data.status,
     };

@@ -22,7 +22,7 @@ interface SessionActionsProps {
     signUps: SignUp[];
     onSignedUp: (signUp: SignUp) => void;
     onCancelledSignUp: (signUpId: number) => void;
-    onToggleUpdate: () => void;
+    onToggleUpdateSession: () => void;
 }
 
 
@@ -32,7 +32,7 @@ export default function SessionActions({
     signUps,
     onSignedUp,
     onCancelledSignUp,
-    onToggleUpdate,
+    onToggleUpdateSession,
 
 }: SessionActionsProps) {
     const { user } = useAuth();
@@ -130,6 +130,7 @@ async function handleSignUp(values: AddGameFormValues) {
             time: session.time,
             location: session.location,
             room: session.room,
+            hostId: session.hostId,
             imageUrl: session.imageUrl,
             status: "ARCHIVED"
         });
@@ -160,7 +161,7 @@ async function handleSignUp(values: AddGameFormValues) {
                                 <Button
                                     text={submitting ? "Bezig..." : "Sessie aanpassen"}
                                     size="lg"
-                                    onClick={onToggleUpdate}
+                                    onClick={onToggleUpdateSession}
                                     disabled={submitting}
                                 />
                             </>

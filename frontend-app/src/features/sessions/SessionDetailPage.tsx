@@ -14,14 +14,6 @@ import AddGameForm, { type AddGameFormField, type AddGameFormValues } from "../.
 import { useState } from "react";
 import type { UpdateSessionData } from "../../api/sessions";
 
-const updateSessionFields: AddGameFormField[] = [
-    { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
-    { name: "date", label: "Datum", inputType: "date" },
-    { name: "time", label: "Tijd", inputType: "time" },
-    { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club" },
-    { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
-    { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
-
 export default function SessionDetailPage() {
     const { id } = useParams();
     const sessionId = Number(id);
@@ -44,10 +36,35 @@ export default function SessionDetailPage() {
     const signUps = fetchedSignUps ?? [];
     const { data: members } = useFetch<User[]>(() => usersApi.getAll(), []);
 
-    const organizer = members?.find(m => m.id == currentSession?.hostId)?.name;
+    const organizer = members?.find(m => m.id == currentSession?.hostId);
     function handleSignedUp(created: SignUp) {
         setSignUps((prev) => [...(prev ?? []), created]);
     }
+    const hostOptions = (signUps ?? [])
+    .map(signUp => {
+        const member = members?.find(m => m.id === signUp.memberId);
+        return member
+            ? { value: String(member.id), label: member.name }
+            : null;
+    })
+
+    .filter((o): o is { value: string; label: string } => o !== null);
+    const updateSessionFields: AddGameFormField[] = [
+    { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
+    { name: "date", label: "Datum", inputType: "date" },
+    { name: "time", label: "Tijd", inputType: "time" },
+    { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club" },
+    { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
+    { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },
+    {
+        name: "hostId",
+        label: "Beheerder",
+        options: [
+            { value: "", label: "Selecteer deelnemer" },
+            ...hostOptions,
+        ],
+    },
+];
 
     async function handleCancelledSignUp() {
         const updated = await signUpsApi.getBySessionId(sessionId);
@@ -63,6 +80,7 @@ export default function SessionDetailPage() {
             time: values.time,
             location: values.location,
             room: values.room,
+            hostId: Number(values.hostId),
             imageUrl: values.imageUrl ?? "",
             status: currentSession.status
         };
@@ -74,6 +92,7 @@ export default function SessionDetailPage() {
             );
 
             setUpdatedSession(updated);
+            setUpdateSessionIsOpen(!open);
         } catch (error) {
             console.error("Sessie aanpassen mislukt:", error);
         }
@@ -111,7 +130,7 @@ export default function SessionDetailPage() {
             {currentSession && (
                 <div className={styles["session-info-container"]}>
                     <div className={styles["session-col-1"]}>
-                        <SessionInfo session={currentSession} organizer={organizer}/>
+                        <SessionInfo session={currentSession} organizer={organizer?.name}/>
                         <SessionParticipants session={currentSession} signUps={signUps} />
                     </div>
                     <div className={styles["session-col-2"]}>
@@ -120,7 +139,7 @@ export default function SessionDetailPage() {
                             signUps={signUps}
                             onSignedUp={handleSignedUp}
                             onCancelledSignUp={handleCancelledSignUp}
-                            onToggleUpdate={() => setUpdateSessionIsOpen((open) => !open)}
+                            onToggleUpdateSession={() => setUpdateSessionIsOpen((open) => !open)}
                         />
                     </div>
                 </div>
