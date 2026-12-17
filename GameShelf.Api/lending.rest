@@ -1,0 +1,70 @@
+### Uitleenlijst (#114) testen (VS Code REST Client of JetBrains HTTP Client)
+# Een doos is een collection record. Achter elke request staat de verwachte statuscode.
+#
+# Draai op een VERSE database (de verwachte codes gaan uit van de seed):
+#   gebruiker (id 1) heeft collection records 1 t/m 6 en planken 1 t/m 6; Jan (id 3) heeft nog geen plank.
+
+@baseUrl = http://localhost:5001
+
+### 1. Zonder token: uitleenlijst -> 401
+GET {{baseUrl}}/api/collectionrecords/lending
+
+### 2. Zonder token: doos aanbieden -> 401
+POST {{baseUrl}}/api/collectionrecords/lending
+Content-Type: application/json
+
+{ "gameId": 1, "shelfId": 1, "condition": "NEW" }
+
+### 3a. Inloggen als gebruiker (id 1)
+# @name member
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "gebruiker@gmail.com", "password": "wachtwoord" }
+
+### 3b. Inloggen als Jan (id 3)
+# @name jan
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "jan@gmail.com", "password": "wachtwoord" }
+
+### 4. Uitleenlijst -> 200: zes dozen op titel, met spel (id, titel, afbeelding) en eigenaar (id, naam; geen e-mail)
+GET {{baseUrl}}/api/collectionrecords/lending
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 5. Leeg formulier -> 400 met veldfouten GameId, ShelfId en Condition
+POST {{baseUrl}}/api/collectionrecords/lending
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{}
+
+### 6. Onbekend spel -> 400 { "GameId": ["Dit spel bestaat niet."] }
+POST {{baseUrl}}/api/collectionrecords/lending
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 9999, "shelfId": 1, "condition": "NEW" }
+
+### 7. Plank van een ander lid (Jan op plank 1) -> 400 { "ShelfId": ["Kies een van je eigen planken."] }
+POST {{baseUrl}}/api/collectionrecords/lending
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 1, "shelfId": 1, "condition": "NEW" }
+
+### 8. Doos aanbieden -> 201; eigenaar is de ingelogde gebruiker, userId in de body wordt genegeerd
+POST {{baseUrl}}/api/collectionrecords/lending
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 2, "shelfId": 1, "condition": "GOOD_AS_NEW", "note": "Kaarten in sleeves", "userId": 5 }
+
+### 9. Jan vraagt doos 1 aan (bestaand endpoint uit #113) -> 201
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 10. Nog een keer -> 400 "Je hebt al een openstaande aanvraag voor deze doos."
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{jan.response.body.$.token}}
