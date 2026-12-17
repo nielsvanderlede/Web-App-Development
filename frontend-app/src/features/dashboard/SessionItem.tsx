@@ -1,7 +1,11 @@
 import type { Session } from "../../types/Session";
 import placeholder from "../../../../images/placeholder.png"
 import styles from "./Dashboard.module.css";
-
+import * as signUpsApi from "../../api/signUp";
+import * as gamesApi from "../../api/games";
+import { useFetch } from "../../hooks/useFetch";
+import type { SignUp } from "../../types/SignUp";
+import type { Game } from "../../types/Game";
 type SessionItemProps = {
     session: Session;
 };
@@ -18,7 +22,16 @@ function formatTime(time: string) {
 }
 
 function SessionItem({ session}: SessionItemProps) {
-
+    const { data: signUps } = useFetch<SignUp[]>(
+                () => signUpsApi.getBySessionId(Number(session.id)),
+                []
+            );
+    const { data: games } = useFetch<Game[]>(() => gamesApi.getAll(), []);
+    const getGame = (gameId: number | string) =>
+    games?.find((g) => String(g.id) === String(gameId));
+    const maximumPlayers = signUps?.filter(s => s.status === "Confirmed")
+        .map(s => getGame(s.gameId)?.maxPlayers ?? 0)
+        .reduce((sum, max) => sum + max, 0);
     return (
         <div className={styles.item}>
             <img className={styles.itemImage} src={session.imageUrl || placeholder} alt={session.title} />
@@ -40,7 +53,7 @@ function SessionItem({ session}: SessionItemProps) {
             </div>
 
             <p className={styles.participantCount}>
-                {session.signUps.length}/{session.capacity}
+                {session.signUps.length}/{maximumPlayers}
             </p>
         </div>
     );
