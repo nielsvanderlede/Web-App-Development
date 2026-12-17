@@ -12,6 +12,7 @@ type SignUpResponse = {
 };
 
 export type UpdateSignUpData = {
+    gameId: number;
     status: SignUpStatus;
 };
 
@@ -75,7 +76,6 @@ export async function create(sessionId: number, gameId: number): Promise<SignUp>
 
 export async function update(
     sessionId: number,
-    gameId: number,
     id: number,
     data: UpdateSignUpData
 ): Promise<SignUp> {

@@ -33,7 +33,7 @@ public class SignUpService : ISignUpService
         return signUps.Select(ToDto).Where(signUp => signUp.SessionId == sessionId).ToList();
     }
 
-    public async Task<SignUpDto?> CreateAsync(int sessionId, int memberId)
+    public async Task<SignUpDto?> CreateAsync(int sessionId, int memberId, int gameId)
     {
         var session = await _sessions.GetByIdAsync(sessionId);
         if (session is null)
@@ -47,13 +47,16 @@ public class SignUpService : ISignUpService
             return null; // of gooi een exception / geef een Conflict terug
 
         int confirmedCount = sessionSignUps.Count(s => s.Status == SignUpStatusType.Confirmed);
-        bool hasSpot = confirmedCount < session.Capacity;
+        // TODO: correct berekenen
+        // bool hasSpot = confirmedCount < session.Capacity;
+        bool hasSpot = true;
         var now = DateTime.UtcNow;
 
         SignUp signUp = new()
         {
             SessionId = sessionId,
             MemberId = memberId,
+            GameId = gameId,
             SignedUpAt = now,
             Status = hasSpot ? SignUpStatusType.Confirmed : SignUpStatusType.Waiting,
             ConfirmedAt = hasSpot ? now : null
@@ -112,6 +115,7 @@ public class SignUpService : ISignUpService
         Id = signUp.Id,
         SessionId = signUp.SessionId,
         MemberId = signUp.MemberId,
+        GameId = signUp.GameId,
         Status = signUp.Status,
         SignedUpAt = signUp.SignedUpAt,
         ConfirmedAt = signUp.ConfirmedAt

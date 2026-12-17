@@ -4,8 +4,10 @@ import Badge from "../../components/Badge";
 import type { Session } from "../../types/Session";
 import { useFetch } from "../../hooks/useFetch";
 import * as usersApi from "../../api/users";
+import * as gamesApi from "../../api/games";
 import type { SignUp } from "../../types/SignUp";
 import type { User } from "../../types/User";
+import type { Game } from "../../types/Game";
 
 interface SessionParticipantsProps {
     session: Session;
@@ -14,12 +16,16 @@ interface SessionParticipantsProps {
 
 export default function SessionParticipants({ session, signUps }: SessionParticipantsProps) {
     const { data: members } = useFetch<User[]>(() => usersApi.getAll(), []);
-
+    const { data: games } = useFetch<Game[]>(() => gamesApi.getAll(), []);
     const memberNames = new Map<number, string>(
         (members ?? []).map((m) => [m.id, m.name])
     );
     const getName = (memberId: number) => memberNames.get(memberId) ?? "Onbekend";
-
+    const getGame = (gameId: number | string) =>
+    games?.find((g) => String(g.id) === String(gameId));
+    const capacity = signUps
+        .map((s) => getGame(s.gameId)?.maxPlayers ?? 0)
+        .reduce((sum, max) => sum + max, 0);
     const confirmed = signUps.filter((s) => s.status === "Confirmed");
     const waiting = signUps
         .filter((s) => s.status === "Waiting")
@@ -29,23 +35,29 @@ export default function SessionParticipants({ session, signUps }: SessionPartici
         <Card className={styles["content-box"]}>
             <CardHeader>
                 <CardTitle as="h3">
-                    Deelnemers ({confirmed.length}/{session.capacity})
+                    Deelnemers ({confirmed.length}/{capacity})
                 </CardTitle>
             </CardHeader>
             <CardContent>
                 <div className={styles["participants"]}>
                     {confirmed.map((s) => {
                         const name = getName(s.memberId);
+                        const game = getGame(s.gameId);
                         return (
-                            <p className={styles["participant"]} key={s.id}>
-                                <i className={`${styles["session-icon"]} fa-solid fa-circle-user fa-xl`}></i>
-                                <span className={styles["participant-info"]}>
-                                    <span>{name}</span>
-                                    {s.memberId == session.hostId && (
-                                        <Badge text="Organisator" color="warning" />
-                                    )}
-                                </span>
-                            </p>
+                            <>
+                                <p className={styles["participant"]} key={s.id}>
+                                    <i className={`${styles["session-icon"]} fa-solid fa-circle-user fa-xl`}></i>
+                                    <span className={styles["participant-info"]}>
+                                        <span>{name}</span>
+                                        {s.memberId == session.hostId && (
+                                            <Badge text="Organisator" color="warning" />
+                                        )}
+                                    </span>
+                                </p>
+                                {game && (
+                                    <p>Spel: {game?.title} (max {game?.maxPlayers} spelers)</p>
+                                )}
+                            </>
                         );
                     })}
                 </div>

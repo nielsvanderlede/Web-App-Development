@@ -11,7 +11,6 @@ public class Session : IEntity
     public string Location { get; set; } = string.Empty;
     public string Room { get; set; } = string.Empty;
     public string ImageUrl { get; set; } = string.Empty;
-    public int Capacity { get; set; }
     public int HostId { get; set; }
     [ForeignKey(nameof(HostId))]
     public User Host { get; set; } = null!;

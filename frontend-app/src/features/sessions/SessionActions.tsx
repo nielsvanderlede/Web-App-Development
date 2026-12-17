@@ -14,8 +14,8 @@ import { useNavigate } from "react-router-dom";
 import type { CollectionRecord } from "../../types/CollectionRecord";
 import { useFetch } from "../../hooks/useFetch";
 import AddGameForm from "../../components/AddGameForm";
-import type { AddGameFormField } from "../../components/AddGameForm";
 import type { Game } from "../../types/Game";
+import type { AddGameFormField, AddGameFormValues } from "../../components/AddGameForm";
 
 interface SessionActionsProps {
     session: Session;
@@ -58,7 +58,8 @@ export default function SessionActions({
     const isOrganisor = user?.id === session.hostId;
 
     const confirmedCount = signUps.filter((s) => s.status === "Confirmed").length;
-    const isFull = confirmedCount >= session.capacity;
+    const isFull = false // TODO: aanpassen naar spel maxspelers van totale signups
+    // const isFull = confirmedCount >= session.capacity;
 
     const headerText = isExpired
         ? "Sessie verlopen"
@@ -84,18 +85,21 @@ export default function SessionActions({
         },
     ];
 
-    async function handleSignUp() {
-        setSubmitting(true);
-        setError(null);
-        try {
-            const created = await signUpsApi.create(Number(session.id));
-            onSignedUp(created);
-        } catch (err) {
-            setError(errorMessage(err, "Inschrijven is niet gelukt"));
-        } finally {
-            setSubmitting(false);
-        }
+async function handleSignUp(values: AddGameFormValues) {
+    const record = collectionRecords?.find((r) => String(r.id) === values.gameId);
+    const gameId = record?.gameId;
+
+    setSubmitting(true);
+    setError(null);
+    try {
+        const created = await signUpsApi.create(Number(session.id), Number(gameId));
+        onSignedUp(created);
+    } catch (err) {
+        setError(errorMessage(err, "Inschrijven is niet gelukt"));
+    } finally {
+        setSubmitting(false);
     }
+}
 
     async function handleCancelSignUp() {
         if (!mySignUp) return;
@@ -154,23 +158,14 @@ export default function SessionActions({
                                 disabled={submitting}
                             />
                         ) : (
-                            <Button
-                                text={
-                                    submitting
-                                        ? "Bezig..."
-                                        : isFull
-                                            ? "Zet me op wachtlijst"
-                                            : "Deelnemen"
-                                }
-                                size="lg"
-                                onClick={handleSignUp}
-                                disabled={submitting}
+                            <AddGameForm
+                                fields={collectionRecordsFields}
+                                submitLabel={submitting ? "Bezig..." : isFull ? "Zet me op wachtlijst" : "Deelnemen"}
+                                isOpen={true}
+                                onAdd={handleSignUp}
                             />
                         )}
                     </>
-                )}
-                {!isOrganisor && (
-                    <AddGameForm fields={collectionRecordsFields} isOpen={true} onAdd={() => undefined}/>
                 )}
                 {error && <p>{error}</p>}
             </CardContent>

@@ -413,7 +413,6 @@ public static class SeedData
                 Time = new TimeOnly(12, 0),
                 Location = "Havenstraat 1a, Urk",
                 Room = "2",
-                Capacity = 6,
                 HostId = 1,
                 ImageUrl = "/assets/images/games/catan.jpg",
                 Status = StatusTypes.ACTIVE
@@ -425,7 +424,6 @@ public static class SeedData
                 Time = new TimeOnly(20, 0),
                 Location = "Dorpsweg 34, Domburg",
                 Room = "4B",
-                Capacity = 4,
                 HostId = 1,
                 ImageUrl = "/assets/images/games/wingspan.jpg",
                 Status = StatusTypes.ACTIVE
@@ -437,7 +435,6 @@ public static class SeedData
                 Time = new TimeOnly(14, 0),
                 Location = "Kerkstraat 12, Goes",
                 Room = "1",
-                Capacity = 5,
                 HostId = 3,
                 ImageUrl = "/assets/images/games/ticket-to-ride.jpg",
                 Status = StatusTypes.ACTIVE
@@ -449,7 +446,6 @@ public static class SeedData
                 Time = new TimeOnly(19, 30),
                 Location = "Markt 5, Middelburg",
                 Room = "3A",
-                Capacity = 4,
                 HostId = 4,
                 ImageUrl = "/assets/images/games/pandemic.jpg",
                 Status = StatusTypes.ACTIVE
@@ -461,7 +457,6 @@ public static class SeedData
                 Time = new TimeOnly(13, 0),
                 Location = "Havenstraat 1a, Urk",
                 Room = "1",
-                Capacity = 7,
                 HostId = 2,
                 ImageUrl = "/assets/images/games/7-wonders.jpg",
                 Status = StatusTypes.ACTIVE
@@ -473,7 +468,6 @@ public static class SeedData
                 Time = new TimeOnly(20, 0),
                 Location = "Dorpsweg 34, Domburg",
                 Room = "2A",
-                Capacity = 4,
                 HostId = 5,
                 ImageUrl = "/assets/images/games/root.jpg",
                 Status = StatusTypes.INACTIVE
@@ -485,7 +479,6 @@ public static class SeedData
                 Time = new TimeOnly(15, 0),
                 Location = "Kerkstraat 12, Goes",
                 Room = "1",
-                Capacity = 5,
                 HostId = 3,
                 ImageUrl = "/assets/images/games/catan.jpg",
                 Status = StatusTypes.ARCHIVED
@@ -499,58 +492,59 @@ public static class SeedData
     {
         var now = DateTime.UtcNow;
 
-        SignUp Create(int sessionId, int memberId, SignUpStatusType status) => new()
+        SignUp Create(int sessionId, int memberId, int? gameId, SignUpStatusType status) => new()
         {
             SessionId = sessionId,
             MemberId = memberId,
+            GameId = gameId,
             SignedUpAt = now,
             ConfirmedAt = status == SignUpStatusType.Confirmed ? now : null,
             Status = status
         };
 
         context.SignUps.AddRange(
-            // 1: Catan (max 6)
-            Create(1, 1, SignUpStatusType.Confirmed),
-            Create(1, 3, SignUpStatusType.Confirmed),
-            Create(1, 4, SignUpStatusType.Confirmed),
-            Create(1, 5, SignUpStatusType.Confirmed),
+        // 1: Catan (max 6), tweede speler (3) neemt ook een spel mee
+        Create(1, 1, 1,    SignUpStatusType.Confirmed),   // host
+        Create(1, 3, 3,    SignUpStatusType.Confirmed),   // Ticket to Ride
+        Create(1, 4, null, SignUpStatusType.Confirmed),
+        Create(1, 5, null, SignUpStatusType.Confirmed),
 
-            // 2: Wingspan (max 4, vol, dus wachtlijst)
-            Create(2, 1, SignUpStatusType.Confirmed),
-            Create(2, 3, SignUpStatusType.Confirmed),
-            Create(2, 4, SignUpStatusType.Confirmed),
-            Create(2, 5, SignUpStatusType.Confirmed),
-            Create(2, 6, SignUpStatusType.Waiting),
-            Create(2, 7, SignUpStatusType.Waiting),
+        // 2: Wingspan (max 4, vol, dus wachtlijst)
+        Create(2, 1, 2,    SignUpStatusType.Confirmed),   // host
+        Create(2, 3, null, SignUpStatusType.Confirmed),
+        Create(2, 4, null, SignUpStatusType.Confirmed),
+        Create(2, 5, null, SignUpStatusType.Confirmed),
+        Create(2, 6, null, SignUpStatusType.Waiting),
+        Create(2, 7, null, SignUpStatusType.Waiting),
 
-            // 3: Ticket to Ride (max 5)
-            Create(3, 3, SignUpStatusType.Confirmed),
-            Create(3, 1, SignUpStatusType.Confirmed),
-            Create(3, 6, SignUpStatusType.Confirmed),
+        // 3: Ticket to Ride (max 5), tweede speler (1) neemt ook een spel mee
+        Create(3, 3, 3,    SignUpStatusType.Confirmed),   // host
+        Create(3, 1, 1,    SignUpStatusType.Confirmed),   // Catan
+        Create(3, 6, null, SignUpStatusType.Confirmed),
 
-            // 4: Pandemic (max 4, vol)
-            Create(4, 4, SignUpStatusType.Confirmed),
-            Create(4, 5, SignUpStatusType.Confirmed),
-            Create(4, 6, SignUpStatusType.Confirmed),
-            Create(4, 7, SignUpStatusType.Confirmed),
-            Create(4, 1, SignUpStatusType.Waiting),
+        // 4: Pandemic (max 4, vol)
+        Create(4, 4, 4,    SignUpStatusType.Confirmed),   // host
+        Create(4, 5, null, SignUpStatusType.Confirmed),
+        Create(4, 6, null, SignUpStatusType.Confirmed),
+        Create(4, 7, null, SignUpStatusType.Confirmed),
+        Create(4, 1, null, SignUpStatusType.Waiting),
 
-            // 5: 7 Wonders (max 7)
-            Create(5, 2, SignUpStatusType.Confirmed),
-            Create(5, 3, SignUpStatusType.Confirmed),
-            Create(5, 4, SignUpStatusType.Confirmed),
-            Create(5, 5, SignUpStatusType.Confirmed),
-            Create(5, 6, SignUpStatusType.Confirmed),
+        // 5: 7 Wonders (max 7)
+        Create(5, 2, 5,    SignUpStatusType.Confirmed),   // host
+        Create(5, 3, null, SignUpStatusType.Confirmed),
+        Create(5, 4, null, SignUpStatusType.Confirmed),
+        Create(5, 5, null, SignUpStatusType.Confirmed),
+        Create(5, 6, null, SignUpStatusType.Confirmed),
 
-            // 6: Root (inactief)
-            Create(6, 5, SignUpStatusType.Confirmed),
-            Create(6, 7, SignUpStatusType.Confirmed),
+        // 6: Root (inactief)
+        Create(6, 5, 6,    SignUpStatusType.Confirmed),   // host
+        Create(6, 7, null, SignUpStatusType.Confirmed),
 
-            // 7: Carcassonne (gearchiveerd)
-            Create(7, 3, SignUpStatusType.Confirmed),
-            Create(7, 4, SignUpStatusType.Confirmed),
-            Create(7, 6, SignUpStatusType.Confirmed)
-        );
+        // 7: Carcassonne (gearchiveerd)
+        Create(7, 3, 7,    SignUpStatusType.Confirmed),   // host
+        Create(7, 4, null, SignUpStatusType.Confirmed),
+        Create(7, 6, null, SignUpStatusType.Confirmed)
+    );
 
         await context.SaveChangesAsync();
     }

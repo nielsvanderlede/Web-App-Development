@@ -11,7 +11,6 @@ public record SessionDto
     public string Location { get; init; } = string.Empty;
     public string Room { get; init; } = string.Empty;
     public string ImageUrl { get; init; } = string.Empty;
-    public int Capacity { get; set; }
     public int HostId { get; set; }
     public StatusTypes Status { get; init; } = StatusTypes.ACTIVE;
 
@@ -25,7 +24,6 @@ public record CreateSessionDto
     public string Location { get; init; } = string.Empty;
     public string Room { get; init; } = string.Empty;
     public string ImageUrl { get; init; } = string.Empty;
-    public int Capacity { get; set; }
     public StatusTypes Status { get; init; } = StatusTypes.ACTIVE;
 
 }

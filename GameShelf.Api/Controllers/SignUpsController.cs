@@ -1,5 +1,6 @@
 using GameShelf.Api.Dtos;
 using GameShelf.Api.Extensions;
+using GameShelf.Api.Models;
 using GameShelf.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -36,10 +37,10 @@ public class SignUpsController : ControllerBase
 
     // POST /api/sessions/1/signups
     [HttpPost]
-    public async Task<ActionResult<SignUpDto>> Create(int sessionId)
+    public async Task<ActionResult<SignUpDto>> Create(int sessionId, int gameId)
     {
         var memberId = User.GetUserId();
-        var created = await _signUps.CreateAsync(sessionId, memberId);
+        var created = await _signUps.CreateAsync(sessionId, memberId, gameId);
 
         if (created is null)
             return NotFound();
