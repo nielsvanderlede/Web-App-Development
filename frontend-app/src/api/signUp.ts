@@ -5,6 +5,7 @@ type SignUpResponse = {
     id: number;
     sessionId: number;
     memberId: number;
+    gameId: number;
     status: SignUpStatus;
     signedUpAt: string;
     confirmedAt: string | null;
@@ -19,6 +20,7 @@ function toSignUp(raw: SignUpResponse): SignUp {
         id: raw.id,
         sessionId: raw.sessionId,
         memberId: raw.memberId,
+        gameId: raw.gameId,
         status: raw.status,
         signedUpAt: new Date(raw.signedUpAt),
         confirmedAt: raw.confirmedAt ? new Date(raw.confirmedAt) : null,
@@ -28,6 +30,12 @@ function toSignUp(raw: SignUpResponse): SignUp {
 function toUpdateRequestBody(data: UpdateSignUpData) {
     return {
         status: data.status,
+    };
+}
+
+function toCreateRequestBody(gameId: number) {
+    return {
+        gameId: gameId
     };
 }
 
@@ -51,9 +59,12 @@ export async function getById(sessionId: number, id: number): Promise<SignUp> {
 
 // Signs the logged-in user up (the API takes the member from the token).
 // The API decides the status: Confirmed while there are spots left, otherwise Waiting.
-export async function create(sessionId: number): Promise<SignUp> {
+export async function create(sessionId: number, gameId: number): Promise<SignUp> {
     const response = await apiFetch(`/api/sessions/${sessionId}/signups`, {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(toCreateRequestBody(gameId)),
+
     });
     if (!response.ok) {
         throw await errorFromResponse(response);
@@ -64,6 +75,7 @@ export async function create(sessionId: number): Promise<SignUp> {
 
 export async function update(
     sessionId: number,
+    gameId: number,
     id: number,
     data: UpdateSignUpData
 ): Promise<SignUp> {

@@ -112,12 +112,11 @@ function SessionsPage() {
             location: values.location,
             room: values.room,
             capacity: game.maxPlayers,
-            gameId: game.id,
             status: "ACTIVE",
         };
         try {
             const sessionCreated = await sessionsApi.create(session);
-            const signUpCreated = await signUpsApi.create(Number(sessionCreated.id));
+            const signUpCreated = await signUpsApi.create(Number(sessionCreated.id), Number(game.id));
             setSessions([
                 ...(sessions ?? []),
                 {
