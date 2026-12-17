@@ -66,6 +66,13 @@ header.title-header {
     color: #000;
 }
 
+/* Een <button> met dezelfde globale klassen als de link "Mijn aanvragen" ernaast;
+   zonder deze regel krijgt hij de rand en kleinere letter van de browser. */
+.lending-header-button {
+    border: 0;
+    font-size: inherit;
+}
+
 /* Lending List */
 .lending-list {
     display: flex;
@@ -90,6 +97,16 @@ header.title-header {
     border-color: var(--secondary-color);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     transform: translateY(-2px);
+}
+
+/* Stond eerst inline; als class kan de media query hieronder hem op mobiel stapelen. */
+.lending-item-content {
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .lending-item-main {
@@ -135,7 +152,26 @@ header.title-header {
 .lending-item-status {
     display: flex;
     align-items: center;
+    gap: 10px;
     flex-shrink: 0;
+}
+
+/* Melding bij een doos of de lijst, bijv. een 400 van de API bij "Lenen". */
+.lending-error {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: #dc2626;
+}
+
+.lending-empty {
+    margin-top: 24px;
+}
+
+.lending-empty > * {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
 }
 
 @media (max-width: 768px) {
@@ -146,7 +182,19 @@ header.title-header {
         padding: 16px;
     }
 
+    .lending-item-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .lending-item-main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .lending-item-status {
         align-self: flex-start;
+        flex-wrap: wrap;
     }
 }
