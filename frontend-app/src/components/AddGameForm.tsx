@@ -12,6 +12,7 @@ export type AddGameFormField = {
     placeholder?: string;
     min?: number;
     required?: boolean;
+    disabled?: boolean;
 };
 
 type AddGameFormProps = {
@@ -80,6 +81,7 @@ function AddGameForm({
                                     placeholder={field.placeholder}
                                     min={field.min}
                                     required={field.required ?? true}
+                                    disabled={field.disabled ?? false}
                                     onChange={(event) =>
                                         setValues({ ...values, [field.name]: event.target.value })
                                     }
