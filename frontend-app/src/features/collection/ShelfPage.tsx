@@ -1,6 +1,5 @@
 import "../catalogue/GameDetail.css";
 import { useFetch } from "../../hooks/useFetch";
-import GameList from "../catalogue/GameList";
 import catalogueStyles from "../catalogue/Catalogue.module.css";
 import styles from "../../components/AddGameForm.module.css"
 import { useNavigate, useParams } from "react-router-dom";

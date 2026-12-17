@@ -40,7 +40,7 @@ function SessionItem({ session}: SessionItemProps) {
             </div>
 
             <p className={styles.participantCount}>
-                {session.signUps.length}/{session.maxPlayers}
+                {session.signUps.length}/{session.capacity}
             </p>
         </div>
     );

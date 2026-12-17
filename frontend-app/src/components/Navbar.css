@@ -19,6 +19,20 @@
 .nav-header{
     margin-bottom: 15px;
     padding: 15px var(--nav-padding-x);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Menuknop: alleen zichtbaar op mobiel (zie onderaan). */
+.nav-toggle {
+    display: none;
+    padding: 4px 8px;
+    border: none;
+    background: none;
+    color: rgb(246, 246, 246);
+    font-size: 22px;
+    cursor: pointer;
 }
 
 .nav-footer {
@@ -63,4 +77,44 @@
 
 .nav-logout:hover {
     text-decoration: underline;
+}
+
+/* Mobiel: de zijbalk wordt een balk bovenaan; de links klappen uit met de menuknop. */
+@media (max-width: 768px) {
+    .nav-container {
+        width: 100%;
+        min-height: 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .nav-header {
+        margin-bottom: 0;
+    }
+
+    .nav-header .nav-title,
+    .nav-header .nav-p {
+        margin: 0;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .nav-menu-open {
+        display: block;
+    }
+
+    .nav-ul {
+        padding-top: 10px;
+    }
+
+    .nav-li {
+        margin-bottom: 20px;
+    }
 }

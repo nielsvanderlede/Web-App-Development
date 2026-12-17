@@ -6,7 +6,7 @@ import * as gamesApi from "../../api/games";
 import * as collectionRecordsApi from "../../api/collectionRecords";
 import { type CollectionRecord } from "../../types/CollectionRecord";
 import styles from "../../components/AddGameForm.module.css";
-import { useState, type ChangeEvent, useEffect } from "react";
+import { useState, type ChangeEvent } from "react";
 import type { UpdateCollectionRecordData } from "../../api/collectionRecords";
 import { errorMessage } from "../../api/http";
 
@@ -14,16 +14,12 @@ export default function CollectionRecordPage() {
     const { id } = useParams();
 
     const { data: collectionRecord, loading: collectionRecordLoading, error: collectionRecordError, setData: setCollectionRecord } = useFetch<CollectionRecord>(() => collectionRecordsApi.getById(Number(id)), []);
-    const { data: game, loading: gameLoading, error: gameError } = useFetch<Game>(collectionRecord == null ? () => { } : () => gamesApi.getById(collectionRecord.gameId), [collectionRecord]);
+    const { data: game, loading: gameLoading, error: gameError } = useFetch<Game | null>(() => collectionRecord == null ? Promise.resolve(null) : gamesApi.getById(collectionRecord.gameId), [collectionRecord]);
 
     const [saveError, setSaveError] = useState<string | null>(null);
-    const [newNote, setNewNote] = useState(collectionRecord?.note ?? "");
-
-    useEffect(() => {
-        if (collectionRecord) {
-            setNewNote(collectionRecord.note ?? "");
-        }
-    }, [collectionRecord]);
+    // null = nog niet bewerkt: dan geldt de notitie uit het record.
+    const [editedNote, setEditedNote] = useState<string | null>(null);
+    const newNote = editedNote ?? collectionRecord?.note ?? "";
 
     const navigate = useNavigate();
 
@@ -98,7 +94,7 @@ export default function CollectionRecordPage() {
                     <form className={styles.form} onSubmit={handleSubmit}>
                         <label>
                             Notitie
-                            <input type="text" value={newNote} onChange={(event) => setNewNote(event.target.value)} />
+                            <input type="text" value={newNote} onChange={(event) => setEditedNote(event.target.value)} />
                         </label>
 
                         <button className={styles.primaryButton} type="submit">Notitie aanpassen</button>

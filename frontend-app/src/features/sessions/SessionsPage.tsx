@@ -10,7 +10,6 @@ import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
 import type { CreateSessionData } from "../../api/sessions";
 import { errorMessage } from "../../api/http";
-import { useAuth } from "../../auth/useAuth";
 import Tabs from "../../components/Tabs";
 
 const sessionFields: AddGameFormField[] = [
@@ -31,7 +30,6 @@ const CATEGORIES = [
 type Category = (typeof CATEGORIES)[number];
 
 function SessionsPage() {
-    const { user } = useAuth();
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState<Category>("Actieve sessies");
 
