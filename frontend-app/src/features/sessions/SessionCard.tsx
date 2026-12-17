@@ -52,7 +52,7 @@ export default function SessionCard({ session }: SessionCardProps) {
             }
             : minimumPlayers != null && signUpCount < minimumPlayers
             ? {
-                text: `Nog ${minimumPlayers - session.signUps.length} speler nodig`,
+                text: `Nog ${minimumPlayers - session.signUps.length} speler(s) nodig`,
                 color: "warning"
             }
             : {
