@@ -11,14 +11,18 @@ public class OfferService : IOfferService
     private readonly IRepository<Wish> _wishes;
     private readonly IRepository<User> _users;
     private readonly IRepository<Game> _games;
+    private readonly ClubRules _clubRules;
+    private readonly IClock _clock;
 
     public OfferService(IRepository<Offer> offers, IRepository<Wish> wishes,
-        IRepository<User> users, IRepository<Game> games)
+        IRepository<User> users, IRepository<Game> games, ClubRules clubRules, IClock clock)
     {
         _offers = offers;
         _wishes = wishes;
         _users = users;
         _games = games;
+        _clubRules = clubRules;
+        _clock = clock;
     }
 
     public async Task<OfferDto> CreateAsync(int wishId, CreateOfferDto dto)
@@ -40,10 +44,41 @@ public class OfferService : IOfferService
             WishId = wishId,
             MakerId = dto.MakerId,
             RequestedGameId = dto.RequestedGameId,
-            OfferedOn = DateOnly.FromDateTime(DateTime.Today),
+            OfferedOn = _clock.Today,
             Status = OfferStatus.Open
         };
         _offers.Add(offer);
+        await _offers.SaveChangesAsync();
+
+        return new OfferDto
+        {
+            Id = offer.Id,
+            WishId = offer.WishId,
+            MakerId = offer.MakerId,
+            RequestedGameId = offer.RequestedGameId,
+            OfferedOn = offer.OfferedOn,
+            Status = offer.Status
+        };
+    }
+
+    public async Task<OfferDto?> AcceptAsync(int wishId, int offerId, int currentUserId)
+    {
+        var offer = await _offers.GetByIdAsync(offerId);
+        if (offer is null || offer.WishId != wishId) return null;
+
+        var wish = await _wishes.GetByIdAsync(wishId);
+        if (wish is null) return null;
+        if (wish.UserId != currentUserId)
+            throw new ForbiddenException("Alleen de eigenaar van de wens kan een aanbod accepteren.");
+        if (offer.Status != OfferStatus.Open || !wish.IsOpen)
+            throw new ValidationFailedException(nameof(offerId), "Dit aanbod kan niet meer worden geaccepteerd.");
+
+        // Controleer de geldigheid op het moment van accepteren, voordat iets wordt opgeslagen.
+        if (!_clubRules.IsOfferValid(offer.OfferedOn, _clock.Today))
+            throw new ValidationFailedException(nameof(offerId), "Dit aanbod is verlopen.");
+
+        offer.Status = OfferStatus.Accepted;
+        wish.IsOpen = false;
         await _offers.SaveChangesAsync();
 
         return new OfferDto
