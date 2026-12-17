@@ -39,6 +39,17 @@ a {
     background-color: var(--bg-color);
 }
 
+/* Mobiel: navigatie boven de inhoud in plaats van ernaast (zie Navbar.css). */
+@media (max-width: 768px) {
+    #root {
+        flex-direction: column;
+    }
+
+    .body-container {
+        padding: 16px;
+    }
+}
+
 .button.button-lg {
     background-color: var(--primary-color);
     border-radius: 5px;

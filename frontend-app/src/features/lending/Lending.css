@@ -175,6 +175,11 @@ header.title-header {
 }
 
 @media (max-width: 768px) {
+    header.title-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
     .lending-item {
         flex-direction: column;
         align-items: flex-start;
@@ -186,11 +191,6 @@ header.title-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
-    }
-
-    .lending-item-main {
-        flex-direction: column;
-        align-items: flex-start;
     }
 
     .lending-item-status {
