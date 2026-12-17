@@ -41,38 +41,62 @@ export default function SessionParticipants({ session, signUps }: SessionPartici
             </CardHeader>
             <CardContent>
                 <div className={styles["participants"]}>
-                    {confirmed.map((s) => {
-                        const name = getName(s.memberId);
-                        const game = getGame(s.gameId);
-                        return (
-                            <>
-                                <p className={styles["participant"]} key={s.id}>
-                                    <i className={`${styles["session-icon"]} fa-solid fa-circle-user fa-xl`}></i>
-                                    <span className={styles["participant-info"]}>
-                                        <span>{name}</span>
-                                        {s.memberId == session.hostId && (
-                                            <Badge text="Organisator" color="warning" />
-                                        )}
-                                    </span>
+                {confirmed.map((s) => {
+                    const name = getName(s.memberId);
+                    const game = getGame(s.gameId);
+                    return (
+                        <div key={s.id} className={styles["participant-container"]}>
+                            <p className={styles["participant"]}>
+                                <i className={`${styles["session-icon"]} fa-solid fa-circle-user fa-xl`}></i>
+
+                                <span className={styles["participant-info"]}>
+                                    <span>{name}</span>
+                                    {s.memberId === session.hostId && (
+                                        <Badge text="Organisator" color="warning" />
+                                    )}
+                                </span>
+                            </p>
+
+                            {game && (
+                                <p className={styles["participant-game"]}>
+                                    Spel: {game.title} (max. {game.maxPlayers} spelers)
                                 </p>
-                                {game && (
-                                    <p>Spel: {game?.title} (max {game?.maxPlayers} spelers)</p>
-                                )}
-                            </>
-                        );
-                    })}
+                            )}
+                        </div>
+                    );
+                })}
                 </div>
 
-                {waiting.length > 0 && (
-                    <>
-                        <h4>Wachtlijst ({waiting.length})</h4>
-                        {waiting.map((s) => (
-                            <p className={styles["participant"]} key={s.id}>
-                                {getName(s.memberId)}: {getGame(s.gameId)?.title}(max {getGame(s.gameId)?.maxPlayers} spelers)
-                            </p>
-                        ))}
-                    </>
-                )}
+               {waiting.length > 0 && (
+                <>
+                    <h4>Wachtlijst ({waiting.length})</h4>
+
+                    <div className={styles["participants"]}>
+                        {waiting.map((s) => {
+                            const name = getName(s.memberId);
+                            const game = getGame(s.gameId);
+
+                            return (
+                                <div key={s.id} className={styles["participant-container"]}>
+                                    <p className={styles["participant"]}>
+                                        <i className={`${styles["session-icon"]} fa-solid fa-circle-user fa-xl`}></i>
+
+                                        <span className={styles["participant-info"]}>
+                                            <span>{name}</span>
+                                        </span>
+                                    </p>
+
+                                    {game && (
+                                        <p className={styles["participant-game"]}>
+                                            Spel: {game.title} (max. {game.maxPlayers} spelers)
+                                        </p>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </>
+            )}
             </CardContent>
         </Card>
     );

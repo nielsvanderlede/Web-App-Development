@@ -32,7 +32,6 @@ export type CreateSessionData = {
 };
 
 export type UpdateSessionData = {
-    id: number;
     title: string;
     date: string;
     time: string;
@@ -44,7 +43,6 @@ export type UpdateSessionData = {
 
 function toRequestBody(data: SessionData) {
     return {
-        id: data.id,
         title: data.title,
         date: data.date,
         time: data.time,
@@ -107,7 +105,7 @@ export async function create(session: CreateSessionData): Promise<Session> {
     return toSession(raw);
 }
 
-export async function update(id: number, data: SessionData): Promise<Session> {
+export async function update(id: number, data: UpdateSessionData): Promise<Session> {
     const response = await apiFetch(`/api/sessions/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },

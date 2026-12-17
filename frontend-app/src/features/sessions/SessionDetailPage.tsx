@@ -10,29 +10,31 @@ import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
 import * as usersApi from "../../api/users";
 import type { User } from "../../types/User";
-// import AddGameForm, { type AddGameFormField } from "../../components/AddGameForm";
-// Update komt in latere User Story
-// const sessionFields: AddGameFormField[] = [
-//     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
-//     { name: "date", label: "Datum", inputType: "date" },
-//     { name: "time", label: "Tijd", inputType: "time" },
-//     { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club" },
-//     { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
-//     { name: "minPlayers", label: "Min. spelers", inputType: "number", min: 1, placeholder: "min aantal spelers" },
-//     { name: "maxPlayers", label: "Max. spelers", inputType: "number", min: 1, placeholder: "Max aantal spelers" },
-//     { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
+import AddGameForm, { type AddGameFormField, type AddGameFormValues } from "../../components/AddGameForm";
+import { useState } from "react";
+import type { UpdateSessionData } from "../../api/sessions";
 
+const updateSessionFields: AddGameFormField[] = [
+    { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
+    { name: "date", label: "Datum", inputType: "date" },
+    { name: "time", label: "Tijd", inputType: "time" },
+    { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club" },
+    { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
+    { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
 
 export default function SessionDetailPage() {
     const { id } = useParams();
     const sessionId = Number(id);
     const [updateSessionIsOpen, setUpdateSessionIsOpen] = useState(false);
+    const [updatedSession, setUpdatedSession] = useState<Session | null>(null);
 
     const {
         data: session,
         loading,
         error,
     } = useFetch<Session>(() => sessionsApi.getById(sessionId), [sessionId]);
+
+    const currentSession = updatedSession ?? session;
 
     // Lokaal bijgewerkt na in- of uitschrijven, zonder de hele pagina opnieuw te laden.
     const { data: fetchedSignUps, setData: setSignUps } = useFetch<SignUp[]>(
@@ -42,7 +44,7 @@ export default function SessionDetailPage() {
     const signUps = fetchedSignUps ?? [];
     const { data: members } = useFetch<User[]>(() => usersApi.getAll(), []);
 
-    const organizer = members?.find(m => m.id == session?.hostId)?.name;
+    const organizer = members?.find(m => m.id == currentSession?.hostId)?.name;
     function handleSignedUp(created: SignUp) {
         setSignUps((prev) => [...(prev ?? []), created]);
     }
@@ -50,6 +52,31 @@ export default function SessionDetailPage() {
     async function handleCancelledSignUp() {
         const updated = await signUpsApi.getBySessionId(sessionId);
         setSignUps(updated);
+    }
+
+    async function handleUpdateSession(values: AddGameFormValues) {
+        if(!currentSession) return;
+
+        const data: UpdateSessionData = {
+            title: values.title,
+            date: values.date,
+            time: values.time,
+            location: values.location,
+            room: values.room,
+            imageUrl: values.imageUrl ?? "",
+            status: currentSession.status
+        };
+
+        try {
+            const updated = await sessionsApi.update(
+                Number(currentSession.id),
+                data
+            );
+
+            setUpdatedSession(updated);
+        } catch (error) {
+            console.error("Sessie aanpassen mislukt:", error);
+        }
     }
 
     return (
@@ -60,37 +87,36 @@ export default function SessionDetailPage() {
                     Terug naar sessies
                 </Link>
             </header>
-            {/* {updateSessionIsOpen && session && (
+            {updateSessionIsOpen && currentSession && (
                 <AddGameForm
-                    fields={sessionFields}
+                    fields={updateSessionFields}
                     initialValues={{
-                        title: session.title,
-                        date: session.date,
-                        time: session.time.slice(0, 5),
-                        location: session.location,
-                        room: session.room,
-                        capacity: session.capacity,
-                        imageUrl: session.imageUrl ?? "",
-                        hostId: session.hostId
+                        title: currentSession.title,
+                        date: currentSession.date,
+                        time: currentSession.time.slice(0, 5),
+                        location: currentSession.location,
+                        room: currentSession.room,
+                        imageUrl: currentSession.imageUrl ?? "",
+                        hostId: currentSession.hostId
                     }}
                     isOpen={updateSessionIsOpen}
                     buttonLabel="Sessie organiseren"
                     submitLabel="Sessie aanpassen"
-                    onAdd={() => undefined}
+                    onAdd={handleUpdateSession}
                 />
-            )} */}
+            )}
             {loading && <p>Laden...</p>}
             {error && <p>{error}</p>}
 
-            {session && (
+            {currentSession && (
                 <div className={styles["session-info-container"]}>
                     <div className={styles["session-col-1"]}>
-                        <SessionInfo session={session} organizer={organizer}/>
-                        <SessionParticipants session={session} signUps={signUps} />
+                        <SessionInfo session={currentSession} organizer={organizer}/>
+                        <SessionParticipants session={currentSession} signUps={signUps} />
                     </div>
                     <div className={styles["session-col-2"]}>
                         <SessionActions
-                            session={session}
+                            session={currentSession}
                             signUps={signUps}
                             onSignedUp={handleSignedUp}
                             onCancelledSignUp={handleCancelledSignUp}

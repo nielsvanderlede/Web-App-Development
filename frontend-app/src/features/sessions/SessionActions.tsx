@@ -124,8 +124,17 @@ async function handleSignUp(values: AddGameFormValues) {
         setSubmitting(true);
         setError(null);
         try {
-            await sessionsApi.update(Number(session.id), { ...session, status: "ARCHIVED" });
-            navigate("/sessions");
+        await sessionsApi.update(Number(session.id), {
+            title: session.title,
+            date: session.date,
+            time: session.time,
+            location: session.location,
+            room: session.room,
+            imageUrl: session.imageUrl,
+            status: "ARCHIVED"
+        });
+
+        navigate("/sessions");
         } catch (err) {
             setError(errorMessage(err, "Sessie annuleren is niet gelukt"));
             setSubmitting(false);
@@ -148,12 +157,12 @@ async function handleSignUp(values: AddGameFormValues) {
                                     onClick={cancelSession}
                                     disabled={submitting}
                                 />
-                                {/* <Button
+                                <Button
                                     text={submitting ? "Bezig..." : "Sessie aanpassen"}
                                     size="lg"
                                     onClick={onToggleUpdate}
                                     disabled={submitting}
-                                /> */}
+                                />
                             </>
                         ) : isRegistered ? (
                             <Button

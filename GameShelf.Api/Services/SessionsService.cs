@@ -135,8 +135,16 @@ public class SessionService : ISessionService
         var session = await _sessions.GetByIdAsync(id);
         if (session is null) return null;
 
+        session.Title = dto.Title;
+        session.Date = dto.Date;
+        session.Time = dto.Time;
+        session.Location = dto.Location;
+        session.Room = dto.Room;
+        session.ImageUrl = dto.ImageUrl;
         session.Status = dto.Status;
+
         await _sessions.SaveChangesAsync();
+
         return ToDto(session);
     }
 }
