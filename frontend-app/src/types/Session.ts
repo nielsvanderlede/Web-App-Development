@@ -12,6 +12,7 @@ export type Session = {
     imageUrl: string;
     capacity: number;
     hostId: number;
+    gameId: number;
     status: SessionStatus;
     signUps: SignUp[];
 };

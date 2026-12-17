@@ -29,6 +29,7 @@ function SessionsPage() {
     const { user } = useAuth();
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState<Category>("Actieve sessies");
+    const [error, setError] = useState("");
     const {
         data: collectionRecords,
         loading: recordsLoading,
@@ -69,8 +70,8 @@ function SessionsPage() {
 
     const {
     data: sessions,
-        loading,
-        error,
+        loading: sessionsLoading,
+        error: sessionsError,
         setData: setSessions,
     } = useFetch<Session[]>(
         async () => {
@@ -95,6 +96,14 @@ function SessionsPage() {
 
     async function addSession(values: AddGameFormValues) {
         // Organisator en eerste deelnemer vult de API in met de ingelogde gebruiker.
+        const record = collectionRecords?.find((r) => String(r.id) === values.game);
+        const game = games?.find((g) => g.id === record?.gameId);
+
+        if (!game) {
+            setError("Kies een geldig spel");
+            return;
+        }
+
         const session: CreateSessionData = {
             title: values.title,
             imageUrl: values.imageUrl,
@@ -102,9 +111,9 @@ function SessionsPage() {
             time: values.time,
             location: values.location,
             room: values.room,
-            minPlayers: values.minPlayers,
-            maxPlayers: values.maxPlayers,
-            status: "ACTIVE"
+            capacity: game.maxPlayers,
+            gameId: game.id,
+            status: "ACTIVE",
         };
         try {
             const sessionCreated = await sessionsApi.create(session);
@@ -147,8 +156,8 @@ function SessionsPage() {
             </div>
             {saveError && <p>{saveError}</p>}
 
-            {loading && <p className="subtitle">Laden...</p>}
-            {error && <p className="subtitle">{error}</p>}
+            {sessionsLoading && <p className="subtitle">Laden...</p>}
+            {sessionsError && <p className="subtitle">{sessionsError}</p>}
 
             {sessions && (
                 <>
