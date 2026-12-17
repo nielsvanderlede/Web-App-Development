@@ -10,11 +10,16 @@ public class CollectionRecordService : ICollectionRecordService
 {
     private readonly IRepository<CollectionRecord> _collectionRecords;
     private readonly IRepository<Shelf> _shelves;
+    private readonly IRepository<Game> _games;
+    private readonly IRepository<User> _users;
 
-    public CollectionRecordService(IRepository<CollectionRecord> collectionRecords, IRepository<Shelf> shelves)
+    public CollectionRecordService(IRepository<CollectionRecord> collectionRecords, IRepository<Shelf> shelves,
+        IRepository<Game> games, IRepository<User> users)
     {
         _collectionRecords = collectionRecords;
         _shelves = shelves;
+        _games = games;
+        _users = users;
     }
 
     public async Task<List<CollectionRecordDto>> GetAllAsync()
@@ -85,6 +90,63 @@ public class CollectionRecordService : ICollectionRecordService
 
         return true;
     }
+
+    // De uitleenlijst (#114): alle collection records die niet gearchiveerd zijn, van alle leden, op titel.
+    public async Task<List<LendingBoxDto>> GetLendingListAsync()
+    {
+        var collectionRecords = await _collectionRecords.FindAsync(collectionRecord => !collectionRecord.IsArchived);
+        var games = (await _games.GetAllAsync()).ToDictionary(game => game.Id);
+        var users = (await _users.GetAllAsync()).ToDictionary(user => user.Id);
+        return collectionRecords
+            // GameId is geen foreign key: sla een doos over waarvan het spel verwijderd is, in plaats van een 500.
+            .Where(collectionRecord => games.ContainsKey(collectionRecord.GameId))
+            .Select(collectionRecord => ToLendingBoxDto(collectionRecord, games[collectionRecord.GameId], users[collectionRecord.UserId]))
+            .OrderBy(box => box.Game.Title)
+            .ThenBy(box => box.Id)
+            .ToList();
+    }
+
+    // Een doos aanbieden: een nieuw collection record op een eigen plank. De eigenaar komt uit het token.
+    public async Task<LendingBoxDto> CreateLendingBoxAsync(int ownerId, CreateLendingBoxDto dto)
+    {
+        // Het token kan nog geldig zijn terwijl het account inmiddels verwijderd is.
+        var owner = await _users.GetByIdAsync(ownerId)
+            ?? throw new UnauthorizedException("Je account bestaat niet meer. Log opnieuw in.");
+
+        var game = await _games.GetByIdAsync(dto.GameId)
+            ?? throw new ValidationFailedException(nameof(CreateLendingBoxDto.GameId), "Dit spel bestaat niet.");
+
+        var shelf = await _shelves.GetByIdAsync(dto.ShelfId);
+        if (shelf is null || shelf.UserId != ownerId)
+            throw new ValidationFailedException(nameof(CreateLendingBoxDto.ShelfId), "Kies een van je eigen planken.");
+
+        var collectionRecord = new CollectionRecord
+        {
+            UserId = ownerId,
+            GameId = game.Id,
+            ShelfId = shelf.Id,
+            Condition = dto.Condition!.Value,
+            Status = Status.NOT_PLAYED,
+            NumberOfPlays = 0,
+            // Note is verplicht in de database; geen notitie = lege tekst.
+            Note = dto.Note?.Trim() ?? string.Empty,
+            IsArchived = false
+        };
+        _collectionRecords.Add(collectionRecord);
+        await _collectionRecords.SaveChangesAsync();
+
+        return ToLendingBoxDto(collectionRecord, game, owner);
+    }
+
+    // Van de eigenaar alleen id en naam (geen e-mail).
+    private static LendingBoxDto ToLendingBoxDto(CollectionRecord collectionRecord, Game game, User owner) => new()
+    {
+        Id = collectionRecord.Id,
+        Game = new LendingGameDto { Id = game.Id, Title = game.Title, ImageUrl = game.ImageUrl },
+        Owner = new BoxOwnerDto { Id = owner.Id, Name = owner.Name },
+        Condition = collectionRecord.Condition,
+        Note = collectionRecord.Note
+    };
 
     private static CollectionRecordDto ToDto(CollectionRecord collectionRecord) => new()
     {

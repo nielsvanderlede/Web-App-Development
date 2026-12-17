@@ -1,5 +1,4 @@
 import { useParams, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
 import styles from "./SessionDetail.module.css";
 import { useFetch } from "../../hooks/useFetch";
 import SessionInfo from "./SessionInfo";
@@ -35,21 +34,17 @@ export default function SessionDetailPage() {
         error,
     } = useFetch<Session>(() => sessionsApi.getById(sessionId), [sessionId]);
 
-    const { data: fetchedSignUps } = useFetch<SignUp[]>(
+    // Lokaal bijgewerkt na in- of uitschrijven, zonder de hele pagina opnieuw te laden.
+    const { data: fetchedSignUps, setData: setSignUps } = useFetch<SignUp[]>(
         () => signUpsApi.getBySessionId(sessionId),
         [sessionId]
     );
-
-    const [signUps, setSignUps] = useState<SignUp[]>([]);
+    const signUps = fetchedSignUps ?? [];
     const { data: members } = useFetch<User[]>(() => usersApi.getAll(), []);
 
-    // Opgehaalde lijst overnemen in lokale state
-    useEffect(() => {
-        if (fetchedSignUps) setSignUps(fetchedSignUps);
-    }, [fetchedSignUps]);
     const organizer = members?.find(m => m.id == session?.hostId)?.name;
     function handleSignedUp(created: SignUp) {
-        setSignUps((prev) => [...prev, created]);
+        setSignUps((prev) => [...(prev ?? []), created]);
     }
 
     async function handleCancelledSignUp() {

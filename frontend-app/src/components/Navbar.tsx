@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import { useAuth } from "../auth/useAuth";
@@ -5,6 +6,8 @@ import { useAuth } from "../auth/useAuth";
 export default function Navbar() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
+    // Alleen op mobiel: het menu klapt uit onder de balk bovenaan.
+    const [menuOpen, setMenuOpen] = useState(false);
 
     function handleLogout() {
         logout(); // wist het token
@@ -15,11 +18,25 @@ export default function Navbar() {
         <div className="nav-container">
             <nav>
                 <header className="nav-header">
-                    <h2 className="nav-title">GameShelf</h2>
-                    <p className="nav-p">Spelclub Eindhoven</p>
+                    <div>
+                        <h2 className="nav-title">GameShelf</h2>
+                        <p className="nav-p">Spelclub Eindhoven</p>
+                    </div>
+                    <button
+                        type="button"
+                        className="nav-toggle"
+                        aria-expanded={menuOpen}
+                        aria-controls="nav-menu"
+                        aria-label={menuOpen ? "Menu sluiten" : "Menu openen"}
+                        onClick={() => setMenuOpen((open) => !open)}
+                    >
+                        <i className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"}`}></i>
+                    </button>
                 </header>
+                <div id="nav-menu" className={menuOpen ? "nav-menu nav-menu-open" : "nav-menu"}>
                 <div className="nav-divider"></div>
-                <ul className="nav-ul">
+                {/* Na het kiezen van een pagina het menu weer dichtklappen. */}
+                <ul className="nav-ul" onClick={() => setMenuOpen(false)}>
                     <li className="nav-li">
                         <i className="fa-solid fa-border-all"></i>
                         <NavLink className="nav-link" to="/dashboard"> Dashboard</NavLink>
@@ -63,6 +80,7 @@ export default function Navbar() {
                         <i className="fa-solid fa-right-from-bracket"></i> Uitloggen
                     </button>
                 </footer>
+                </div>
             </nav>
         </div>
     );

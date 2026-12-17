@@ -12,7 +12,6 @@ import * as recordsApi from "../../api/collectionRecords";
 import * as gamesApi from "../../api/games";
 import type { CreateSessionData } from "../../api/sessions";
 import { errorMessage } from "../../api/http";
-import { useAuth } from "../../auth/useAuth";
 import Tabs from "../../components/Tabs";
 import type { CollectionRecord } from "../../types/CollectionRecord";
 import type { Game } from "../../types/Game";
@@ -26,7 +25,6 @@ const CATEGORIES = [
 type Category = (typeof CATEGORIES)[number];
 
 function SessionsPage() {
-    const { user } = useAuth();
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState<Category>("Actieve sessies");
     const [error, setError] = useState("");

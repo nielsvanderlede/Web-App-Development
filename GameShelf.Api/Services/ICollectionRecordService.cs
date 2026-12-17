@@ -10,4 +10,6 @@ public interface ICollectionRecordService
     Task<CollectionRecordDto> CreateAsync(CreateCollectionRecordDto dto);
     Task<CollectionRecordDto?> UpdateAsync(int id, UpdateCollectionRecordDto dto);
     Task<bool> DeleteAsync(int id);
+    Task<List<LendingBoxDto>> GetLendingListAsync();
+    Task<LendingBoxDto> CreateLendingBoxAsync(int ownerId, CreateLendingBoxDto dto);
 }
