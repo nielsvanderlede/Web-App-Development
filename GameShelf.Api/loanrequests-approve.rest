@@ -1,0 +1,140 @@
+### Leenaanvraag goedkeuren of afwijzen (#115) testen (VS Code REST Client of JetBrains HTTP Client)
+# Achter elke request staat de verwachte statuscode.
+#
+# Draai van boven naar beneden op een VERSE database (de verwachte codes gaan uit van de seed):
+#   gebruiker (id 1) heeft alle dozen (1 t/m 6); de andere leden hebben geen dozen; er zijn nog geen aanvragen.
+# Bij een tweede keer draaien op dezelfde database kloppen de lijsten in stap 6, 11 en 14 niet meer
+# (dan staan de aanvragen van de eerste keer er ook in).
+
+@baseUrl = http://localhost:5001
+
+### 1. Zonder token: binnenkomende aanvragen -> 401
+GET {{baseUrl}}/api/loanrequests/incoming
+
+### 2. Zonder token: goedkeuren -> 401
+POST {{baseUrl}}/api/loanrequests/1/approve
+
+### 3. Zonder token: afwijzen -> 401
+POST {{baseUrl}}/api/loanrequests/1/reject
+
+### 4a. Inloggen als gebruiker (id 1, eigenaar van de dozen)
+# @name owner
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "gebruiker@gmail.com", "password": "wachtwoord" }
+
+### 4b. Inloggen als beheerder (id 2, hier gewoon een ander lid)
+# @name beheerder
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "beheerder@gmail.com", "password": "wachtwoord" }
+
+### 4c. Inloggen als Jan (id 3)
+# @name jan
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "jan@gmail.com", "password": "wachtwoord" }
+
+### 4d. Inloggen als Kees (id 4)
+# @name kees
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "kees@gmail.com", "password": "wachtwoord" }
+
+### 5a. Drie aanvragen op doos 1: beheerder -> 201
+# @name a
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{beheerder.response.body.$.token}}
+
+### 5b. Jan -> doos 1 -> 201
+# @name b
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 5c. Kees -> doos 1 -> 201
+# @name c
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{kees.response.body.$.token}}
+
+### 5d. Aanvraag op een ándere doos: beheerder -> doos 2 -> 201
+# @name d
+POST {{baseUrl}}/api/boxes/2/requests
+Authorization: Bearer {{beheerder.response.body.$.token}}
+
+### 5e. Nog een andere doos: Jan -> doos 3 -> 201 (om af te wijzen)
+# @name e
+POST {{baseUrl}}/api/boxes/3/requests
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 6. Binnenkomende aanvragen van de eigenaar -> 200: alle vijf, nieuwste eerst, allemaal Pending;
+#    aanvrager met id en naam (geen e-mail)
+GET {{baseUrl}}/api/loanrequests/incoming
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 7. Binnenkomende aanvragen van de beheerder -> 200 [] (geen eigen dozen; zijn eigen aanvragen staan er niet in)
+GET {{baseUrl}}/api/loanrequests/incoming
+Authorization: Bearer {{beheerder.response.body.$.token}}
+
+### 8a. Een ander (Jan) keurt aanvraag a goed -> 403
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/approve
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 8b. De aanvrager zelf (beheerder) keurt zijn aanvraag goed -> 403
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/approve
+Authorization: Bearer {{beheerder.response.body.$.token}}
+
+### 8c. Een ander (Kees) wijst aanvraag a af -> 403
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/reject
+Authorization: Bearer {{kees.response.body.$.token}}
+
+### 9a. Onbekende aanvraag goedkeuren -> 404
+POST {{baseUrl}}/api/loanrequests/9999/approve
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 9b. Onbekende aanvraag afwijzen -> 404
+POST {{baseUrl}}/api/loanrequests/9999/reject
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 10. Eigenaar keurt aanvraag b (Jan, doos 1) goed -> 200, status Approved
+POST {{baseUrl}}/api/loanrequests/{{b.response.body.$.id}}/approve
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 11. Binnenkomende aanvragen -> 200: b Approved; a en c (zelfde doos) Rejected; d (doos 2) en e (doos 3) nog Pending
+GET {{baseUrl}}/api/loanrequests/incoming
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 12a. Afgewezen aanvraag a goedkeuren -> 400 "Alleen een openstaande aanvraag kan worden goedgekeurd of afgewezen."
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/approve
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 12b. Goedgekeurde aanvraag b afwijzen -> 400
+POST {{baseUrl}}/api/loanrequests/{{b.response.body.$.id}}/reject
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 12c. Goedgekeurde aanvraag b nog een keer goedkeuren -> 400
+POST {{baseUrl}}/api/loanrequests/{{b.response.body.$.id}}/approve
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 12d. Een ander op een aanvraag die niet meer Pending is -> 403 (niet 400: een ander hoort de status niet te weten)
+POST {{baseUrl}}/api/loanrequests/{{c.response.body.$.id}}/approve
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 13. Eigenaar wijst aanvraag e (Jan, doos 3) af -> 200, status Rejected
+POST {{baseUrl}}/api/loanrequests/{{e.response.body.$.id}}/reject
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 14. Binnenkomende aanvragen -> 200: alleen e is erbij Rejected; d (doos 2) is nog Pending
+GET {{baseUrl}}/api/loanrequests/incoming
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 15. Afgewezen aanvraag e nog een keer afwijzen -> 400
+POST {{baseUrl}}/api/loanrequests/{{e.response.body.$.id}}/reject
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 16. Jan ziet bij zijn eigen aanvragen (#113): doos 1 Approved, doos 3 Rejected -> 200
+GET {{baseUrl}}/api/loanrequests/user/{{jan.response.body.$.user.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
