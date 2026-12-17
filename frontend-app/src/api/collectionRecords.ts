@@ -1,7 +1,7 @@
 import type { Condition, Status } from "../features/collection/collectionRecordEnums";
 import type { CollectionRecord } from "../types/CollectionRecord";
 import type { Shelf } from "../types/Shelf";
-import { baseUrl, errorFromResponse } from "./http";
+import { apiFetch, baseUrl, errorFromResponse } from "./http";
 
 // A collectionRecord the way the server sends it.
 export type CollectionRecordResponse = {
@@ -67,6 +67,13 @@ export async function getById(id: number): Promise<CollectionRecord> {
     }
     const raw: CollectionRecordResponse = await response.json();
     return toCollectionRecord(raw);
+}
+
+// The CollectionRecods of the logged-in user.
+export async function getMine(): Promise<CollectionRecord[]> {
+    const response = await apiFetch(`/api/collectionrecords/me`);
+    if (!response.ok) throw await errorFromResponse(response);
+    return await response.json() as CollectionRecord[];
 }
 
 export async function create(collectionRecord: CreateCollectionRecordData): Promise<CollectionRecord> {

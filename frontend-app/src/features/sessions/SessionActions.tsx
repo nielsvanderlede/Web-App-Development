@@ -7,8 +7,13 @@ import type { SignUp } from "../../types/SignUp";
 import { useAuth } from "../../auth/useAuth";
 import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
+import * as recordsApi from "../../api/collectionRecords";
 import { errorMessage } from "../../api/http";
 import { useNavigate } from "react-router-dom";
+import type { CollectionRecord } from "../../types/CollectionRecord";
+import { useFetch } from "../../hooks/useFetch";
+import AddGameForm from "../../components/AddGameForm";
+import type { AddGameFormField } from "../../components/AddGameForm";
 
 interface SessionActionsProps {
     session: Session;
@@ -16,6 +21,8 @@ interface SessionActionsProps {
     onSignedUp: (signUp: SignUp) => void;
     onCancelledSignUp: (signUpId: number) => void;
 }
+
+
 
 export default function SessionActions({
     session,
@@ -27,16 +34,21 @@ export default function SessionActions({
     const navigate = useNavigate();
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const {
+        data: collectionRecords,
+        loading: recordsLoading,
+        error: recordsError,
+    } = useFetch<CollectionRecord[]>(recordsApi.getMine,[]);
 
     const startsAt = new Date(`${session.date}T${session.time}`);
     const isExpired = startsAt < new Date();
 
     const mySignUp = signUps.find((s) => s.memberId === user?.id) ?? null;
     const isRegistered = mySignUp !== null;
-    const isOrganisor = user?.id === session.organizerId;
+    const isOrganisor = user?.id === session.hostId;
 
     const confirmedCount = signUps.filter((s) => s.status === "Confirmed").length;
-    const isFull = confirmedCount >= session.maxPlayers;
+    const isFull = confirmedCount >= session.capacity;
 
     const headerText = isExpired
         ? "Sessie verlopen"
@@ -49,6 +61,18 @@ export default function SessionActions({
                 : isFull
                     ? "Sessie is vol"
                     : "Schrijf je in!";
+
+
+    const wishlistFields: AddGameFormField[] = [
+    {
+            name: "gameId",
+            label: "Spel",
+            options: [
+                { value: "", label: "Kies een spel uit" },
+                ...(collectionRecords ?? []).map((record) => ({ value: String(record.id), label: record.shelf.title })),
+            ],
+        },
+    ];
 
     async function handleSignUp() {
         setSubmitting(true);
@@ -127,6 +151,7 @@ export default function SessionActions({
                         )}
                     </>
                 )}
+                <AddGameForm fields={wishlistFields} isOpen={true} onAdd={() => undefined}/>
                 {error && <p>{error}</p>}
             </CardContent>
         </Card>
