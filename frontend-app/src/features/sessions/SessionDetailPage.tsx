@@ -41,6 +41,7 @@ export default function SessionDetailPage() {
         setSignUps((prev) => [...(prev ?? []), created]);
     }
     const hostOptions = (signUps ?? [])
+    .filter(s => s.status === "Confirmed")
     .map(signUp => {
         const member = members?.find(m => m.id === signUp.memberId);
         return member
