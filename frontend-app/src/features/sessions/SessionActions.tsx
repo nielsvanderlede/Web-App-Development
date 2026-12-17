@@ -58,8 +58,12 @@ export default function SessionActions({
     const isOrganisor = user?.id === session.hostId;
 
     const confirmedCount = signUps.filter((s) => s.status === "Confirmed").length;
-    const isFull = false // TODO: aanpassen naar spel maxspelers van totale signups
-    // const isFull = confirmedCount >= session.capacity;
+
+    const getGame = (gameId: number | string) =>
+        games?.find((g) => String(g.id) === String(gameId));
+        const capacity = signUps?.map((s) => getGame(s.gameId)?.maxPlayers ?? 0)
+            .reduce((sum, max) => sum + max, 0);
+    const isFull = confirmedCount >= capacity;
 
     const headerText = isExpired
         ? "Sessie verlopen"
@@ -82,6 +86,7 @@ export default function SessionActions({
                 { value: "", label: "Kies een spel uit" },
                 ...(collectionRecords ?? []).map((record) => ({ value: String(record.id), label: String(games?.find(g => g.id === record.gameId)?.title) })),
             ],
+            required:false
         },
     ];
 

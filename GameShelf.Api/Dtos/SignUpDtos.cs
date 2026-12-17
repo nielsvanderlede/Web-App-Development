@@ -13,11 +13,14 @@ public record SignUpDto
     public DateTime SignedUpAt { get; init; }
     public DateTime? ConfirmedAt { get; init; }
 }
+public record CreateSignUpDto
+{
+    public int? GameId { get; init; }
+}
 
 public record UpdateSignUpDto
 {
     [Required]
     public SignUpStatusType Status { get; init; }
-    [Required]
     public int? GameId { get; init; }
 }

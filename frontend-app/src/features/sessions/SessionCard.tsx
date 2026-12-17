@@ -4,6 +4,12 @@ import "./Sessions.css";
 import placeholder from "../../assets/images/placeholder.png";
 import Card, { CardContent, CardImage } from "../../components/card";
 import type { Session } from "../../types/Session";
+import * as signUpsApi from "../../api/signUp";
+import * as gamesApi from "../../api/games";
+import { useFetch } from "../../hooks/useFetch";
+import type { SignUp } from "../../types/SignUp";
+import type { Game } from "../../types/Game";
+
 interface SessionCardProps {
     session: Session;
 }
@@ -20,6 +26,16 @@ function formatTime(time: string) {
 }
 
 export default function SessionCard({ session }: SessionCardProps) {
+    const { data: signUps } = useFetch<SignUp[]>(
+            () => signUpsApi.getBySessionId(Number(session.id)),
+            []
+        );
+    const { data: games } = useFetch<Game[]>(() => gamesApi.getAll(), []);
+
+    const getGame = (gameId: number | string) =>
+    games?.find((g) => String(g.id) === String(gameId));
+    const capacity = signUps?.map((s) => getGame(s.gameId)?.maxPlayers ?? 0)
+        .reduce((sum, max) => sum + max, 0);
     return (
         <Link to={`/session/${session.id}`}>
             <Card hoverable={true} className="session-container">
@@ -55,7 +71,7 @@ export default function SessionCard({ session }: SessionCardProps) {
                         </div>
                         <div className="session-player-size">
                             <p>
-                                {session.signUps.length}/{session.capacity} spelers
+                                {session.signUps.length}/{capacity} spelers
                             </p>
                         </div>
                     </CardContent>

@@ -37,10 +37,10 @@ public class SignUpsController : ControllerBase
 
     // POST /api/sessions/1/signups
     [HttpPost]
-    public async Task<ActionResult<SignUpDto>> Create(int sessionId, int gameId)
+    public async Task<ActionResult<SignUpDto>> Create(int sessionId, CreateSignUpDto dto)
     {
         var memberId = User.GetUserId();
-        var created = await _signUps.CreateAsync(sessionId, memberId, gameId);
+        var created = await _signUps.CreateAsync(sessionId, memberId, dto.GameId);
 
         if (created is null)
             return NotFound();

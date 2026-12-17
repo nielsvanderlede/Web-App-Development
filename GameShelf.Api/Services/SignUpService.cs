@@ -17,13 +17,13 @@ public class SignUpService : ISignUpService
 
     public async Task<List<SignUpDto>> GetAllAsync()
     {
-        var signUps = await _signUps.GetAllAsync();
+        var signUps = await _signUps.GetAllAsync(s => s.Game!);
         return [.. signUps.Select(ToDto)];
     }
 
     public async Task<SignUpDto?> GetByIdAsync(int id)
     {
-        var signUp = await _signUps.GetByIdAsync(id);
+        var signUp = await _signUps.GetByIdAsync(id, s => s.Game!);
         return signUp is null ? null : ToDto(signUp);
     }
 
@@ -33,23 +33,26 @@ public class SignUpService : ISignUpService
         return signUps.Select(ToDto).Where(signUp => signUp.SessionId == sessionId).ToList();
     }
 
-    public async Task<SignUpDto?> CreateAsync(int sessionId, int memberId, int gameId)
+    public async Task<SignUpDto?> CreateAsync(int sessionId, int memberId, int? gameId)
     {
         var session = await _sessions.GetByIdAsync(sessionId);
         if (session is null)
             return null;
 
-        var signUps = await _signUps.GetAllAsync();
-        var sessionSignUps = signUps.Where(s => s.SessionId == sessionId).ToList();
+        // Alleen de signups van deze sessie, met Game meegeladen
+        var sessionSignUps = await _signUps.FindAsync(s => s.SessionId == sessionId, s => s.Game!);
 
         // Voorkom dubbele inschrijving
         if (sessionSignUps.Any(s => s.MemberId == memberId))
             return null; // of gooi een exception / geef een Conflict terug
 
         int confirmedCount = sessionSignUps.Count(s => s.Status == SignUpStatusType.Confirmed);
-        // TODO: correct berekenen
-        // bool hasSpot = confirmedCount < session.Capacity;
-        bool hasSpot = true;
+
+        // Capaciteit komt van het spel van de host, met fallback op de sessie zelf
+        var hostSignUp = sessionSignUps.FirstOrDefault(s => s.MemberId == session.HostId);
+        int capacity = hostSignUp?.Game?.MaxPlayers ?? 0;
+
+        bool hasSpot = confirmedCount < capacity;
         var now = DateTime.UtcNow;
 
         SignUp signUp = new()
@@ -65,7 +68,9 @@ public class SignUpService : ISignUpService
         _signUps.Add(signUp);
         await _signUps.SaveChangesAsync();
 
-        return ToDto(signUp);
+        // Game is na Add nog niet geladen, dus opnieuw ophalen voor ToDto
+        var saved = await _signUps.GetByIdAsync(signUp.Id, s => s.Game!);
+        return ToDto(saved ?? signUp);
     }
 
     public async Task<SignUpDto?> UpdateAsync(int id, UpdateSignUpDto dto)
