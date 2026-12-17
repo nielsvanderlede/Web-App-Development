@@ -19,3 +19,21 @@ public record BoxOwnerDto
     public int Id { get; init; }
     public string Name { get; init; } = string.Empty;
 }
+
+// Een binnenkomende aanvraag: op een doos van de ingelogde gebruiker, met de aanvrager in plaats van de eigenaar.
+public record IncomingLoanRequestDto
+{
+    public int Id { get; init; }
+    public CollectionRecordDto CollectionRecord { get; init; } = null!;
+    public GameDto Game { get; init; } = null!;
+    public LoanRequesterDto Requester { get; init; } = null!;
+    public LoanRequestStatus Status { get; init; }
+    public DateTime CreatedAt { get; init; }
+}
+
+// Bewust geen e-mailadres van de aanvrager.
+public record LoanRequesterDto
+{
+    public int Id { get; init; }
+    public string Name { get; init; } = string.Empty;
+}
