@@ -24,8 +24,9 @@ export default function SessionParticipants({ session, signUps }: SessionPartici
     const getGame = (gameId: number | string) =>
     games?.find((g) => String(g.id) === String(gameId));
     const capacity = signUps
-        .map((s) => getGame(s.gameId)?.maxPlayers ?? 0)
-        .reduce((sum, max) => sum + max, 0);
+    .filter(s => s.status === "Confirmed")
+    .map(s => getGame(s.gameId)?.maxPlayers ?? 0)
+    .reduce((sum, max) => sum + max, 0);
     const confirmed = signUps.filter((s) => s.status === "Confirmed");
     const waiting = signUps
         .filter((s) => s.status === "Waiting")
@@ -67,7 +68,7 @@ export default function SessionParticipants({ session, signUps }: SessionPartici
                         <h4>Wachtlijst ({waiting.length})</h4>
                         {waiting.map((s) => (
                             <p className={styles["participant"]} key={s.id}>
-                                {getName(s.memberId)}
+                                {getName(s.memberId)}: {getGame(s.gameId)?.title}(max {getGame(s.gameId)?.maxPlayers} spelers)
                             </p>
                         ))}
                     </>

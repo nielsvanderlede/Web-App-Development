@@ -48,9 +48,9 @@ public class SignUpService : ISignUpService
 
         int confirmedCount = sessionSignUps.Count(s => s.Status == SignUpStatusType.Confirmed);
 
-        // Capaciteit komt van het spel van de host, met fallback op de sessie zelf
-        var hostSignUp = sessionSignUps.FirstOrDefault(s => s.MemberId == session.HostId);
-        int capacity = hostSignUp?.Game?.MaxPlayers ?? 0;
+        int capacity = sessionSignUps
+            .Where(s => s.Status == SignUpStatusType.Confirmed && s.GameId != null)
+            .Sum(s => s.Game.MaxPlayers);
 
         bool hasSpot = confirmedCount < capacity;
         var now = DateTime.UtcNow;

@@ -34,8 +34,9 @@ export default function SessionCard({ session }: SessionCardProps) {
 
     const getGame = (gameId: number | string) =>
     games?.find((g) => String(g.id) === String(gameId));
-    const capacity = signUps?.map((s) => getGame(s.gameId)?.maxPlayers ?? 0)
-        .reduce((sum, max) => sum + max, 0);
+    const capacity = signUps?.filter(s => s.status === "Confirmed")
+    .map(s => getGame(s.gameId)?.maxPlayers ?? 0)
+    .reduce((sum, max) => sum + max, 0);
     return (
         <Link to={`/session/${session.id}`}>
             <Card hoverable={true} className="session-container">
