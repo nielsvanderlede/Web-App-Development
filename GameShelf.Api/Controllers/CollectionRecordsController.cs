@@ -1,4 +1,5 @@
 using GameShelf.Api.Dtos;
+using GameShelf.Api.Extensions;
 using GameShelf.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -25,6 +26,10 @@ public class CollectionRecordsController : ControllerBase
         var collectionRecord = await _collectionRecords.GetByIdAsync(id);
         return collectionRecord is null ? NotFound() : Ok(collectionRecord);
     }
+
+    [HttpGet("me")]
+    public async Task<ActionResult<List<CollectionRecordDto>>> GetMine()
+        => Ok(await _collectionRecords.GetMine(User.GetUserId()));
 
     [HttpPost]
     public async Task<ActionResult<CollectionRecordDto>> Create(CreateCollectionRecordDto dto)

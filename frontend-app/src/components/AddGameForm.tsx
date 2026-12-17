@@ -16,26 +16,31 @@ export type AddGameFormField = {
 
 type AddGameFormProps = {
     fields: AddGameFormField[];
+    initialValues?: Record<string, string | number>;
     isOpen: boolean,
     onAdd: (values: AddGameFormValues) => void;
     buttonLabel?: string;
     submitLabel?: string;
 };
 
-function getInitialValues(fields: AddGameFormField[]) {
+function getInitialValues(
+    fields: AddGameFormField[],
+    initialValues?: Record<string, string | number>
+) {
     return fields.reduce<AddGameFormValues>((values, field) => {
-        values[field.name] = "";
+        values[field.name] = String(initialValues?.[field.name] ?? "");
         return values;
     }, {});
 }
 
 function AddGameForm({
     fields,
+    initialValues,
     isOpen,
     onAdd,
     submitLabel = "Toevoegen",
 }: AddGameFormProps) {
-    const [values, setValues] = useState(() => getInitialValues(fields));
+    const [values, setValues] = useState(() => getInitialValues(fields, initialValues));
 
     function handleSubmit(event: ChangeEvent) {
         event.preventDefault();
@@ -45,7 +50,7 @@ function AddGameForm({
         }
 
         onAdd(values);
-        setValues(getInitialValues(fields));
+        setValues(getInitialValues(fields, initialValues));
     }
 
     return (

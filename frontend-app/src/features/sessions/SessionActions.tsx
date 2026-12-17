@@ -8,18 +8,21 @@ import { useAuth } from "../../auth/useAuth";
 import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
 import * as recordsApi from "../../api/collectionRecords";
+import * as gamesApi from "../../api/games";
 import { errorMessage } from "../../api/http";
 import { useNavigate } from "react-router-dom";
 import type { CollectionRecord } from "../../types/CollectionRecord";
 import { useFetch } from "../../hooks/useFetch";
 import AddGameForm from "../../components/AddGameForm";
 import type { AddGameFormField } from "../../components/AddGameForm";
+import type { Game } from "../../types/Game";
 
 interface SessionActionsProps {
     session: Session;
     signUps: SignUp[];
     onSignedUp: (signUp: SignUp) => void;
     onCancelledSignUp: (signUpId: number) => void;
+    onToggleUpdate: () => void;
 }
 
 
@@ -29,17 +32,24 @@ export default function SessionActions({
     signUps,
     onSignedUp,
     onCancelledSignUp,
+    onToggleUpdate,
+
 }: SessionActionsProps) {
     const { user } = useAuth();
     const navigate = useNavigate();
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
     const {
         data: collectionRecords,
         loading: recordsLoading,
         error: recordsError,
     } = useFetch<CollectionRecord[]>(recordsApi.getMine,[]);
-
+    const {
+        data: games,
+        loading: gamesLoading,
+        error: gamesError,
+    } = useFetch<Game[]>(gamesApi.getAll,[]);
     const startsAt = new Date(`${session.date}T${session.time}`);
     const isExpired = startsAt < new Date();
 
@@ -63,13 +73,13 @@ export default function SessionActions({
                     : "Schrijf je in!";
 
 
-    const wishlistFields: AddGameFormField[] = [
+    const collectionRecordsFields: AddGameFormField[] = [
     {
             name: "gameId",
             label: "Spel",
             options: [
                 { value: "", label: "Kies een spel uit" },
-                ...(collectionRecords ?? []).map((record) => ({ value: String(record.id), label: record.shelf.title })),
+                ...(collectionRecords ?? []).map((record) => ({ value: String(record.id), label: String(games?.find(g => g.id === record.gameId)?.title) })),
             ],
         },
     ];
@@ -122,12 +132,20 @@ export default function SessionActions({
                 {!isExpired && (
                     <>
                         {isOrganisor ? (
-                            <Button
-                                text={submitting ? "Bezig..." : "Sessie annuleren"}
-                                size="lg"
-                                onClick={cancelSession}
-                                disabled={submitting}
-                            />
+                            <>
+                                <Button
+                                    text={submitting ? "Bezig..." : "Sessie annuleren"}
+                                    size="lg"
+                                    onClick={cancelSession}
+                                    disabled={submitting}
+                                />
+                                {/* <Button
+                                    text={submitting ? "Bezig..." : "Sessie aanpassen"}
+                                    size="lg"
+                                    onClick={onToggleUpdate}
+                                    disabled={submitting}
+                                /> */}
+                            </>
                         ) : isRegistered ? (
                             <Button
                                 text={submitting ? "Bezig..." : "Annuleren"}
@@ -151,7 +169,9 @@ export default function SessionActions({
                         )}
                     </>
                 )}
-                <AddGameForm fields={wishlistFields} isOpen={true} onAdd={() => undefined}/>
+                {!isOrganisor && (
+                    <AddGameForm fields={collectionRecordsFields} isOpen={true} onAdd={() => undefined}/>
+                )}
                 {error && <p>{error}</p>}
             </CardContent>
         </Card>

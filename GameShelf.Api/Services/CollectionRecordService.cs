@@ -29,6 +29,12 @@ public class CollectionRecordService : ICollectionRecordService
         return collectionRecord is null ? null : ToDto(collectionRecord[0]);
     }
 
+    public async Task<List<CollectionRecordDto>> GetMine(int userId)
+    {
+        var collectionRecords = await _collectionRecords.FindAsync(collectionRecord => collectionRecord.UserId == userId, collectionRecord => collectionRecord.Shelf);
+        return collectionRecords.Select(ToDto).ToList();
+    }
+
     public async Task<CollectionRecordDto?> CreateAsync(CreateCollectionRecordDto dto)
     {
         var shelf = await _shelves.FindAsync(shelf => shelf.Id == dto.ShelfId);
