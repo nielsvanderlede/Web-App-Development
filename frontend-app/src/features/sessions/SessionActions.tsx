@@ -33,10 +33,10 @@ export default function SessionActions({
 
     const mySignUp = signUps.find((s) => s.memberId === user?.id) ?? null;
     const isRegistered = mySignUp !== null;
-    const isOrganisor = user?.id === session.organizerId;
+    const isOrganisor = user?.id === session.hostId;
 
     const confirmedCount = signUps.filter((s) => s.status === "Confirmed").length;
-    const isFull = confirmedCount >= session.maxPlayers;
+    const isFull = confirmedCount >= session.capacity;
 
     const headerText = isExpired
         ? "Sessie verlopen"

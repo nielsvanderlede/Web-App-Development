@@ -1,5 +1,4 @@
 // ProfielCard.tsx
-import { Link } from "react-router-dom";
 import placeholder from "../../assets/images/placeholder.png";
 import Card, { CardContent, CardImage } from "../../components/card";
 import type { User } from "../../types/User";

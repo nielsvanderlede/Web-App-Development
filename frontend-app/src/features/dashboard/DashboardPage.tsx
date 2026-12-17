@@ -1,4 +1,3 @@
-import placeholder from "../../assets/images/placeholder.png";
 import TitleHeader from "../../components/TitleHeader";
 import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
@@ -23,7 +22,6 @@ import { useFetch } from "../../hooks/useFetch";
 import type { Game } from "../../types/Game";
 
 import { useAuth } from "../../auth/useAuth";
-import type { Offer } from "../../api/offers";
 import type { Wish } from "../../types/Wish";
 import { useEffect, useState } from "react";
 
@@ -49,7 +47,6 @@ function DashboardPage() {
         data: sessions,
         loading: sessionsLoading,
         error: sessionsError,
-        setData: setSessions,
     } = useFetch<Session[]>( sessionsApi.getAll, []);
 
     const {
@@ -67,8 +64,6 @@ function DashboardPage() {
 
     const {
         data: wishes,
-        loading: wishesLoading,
-        error: wishesError,
     } = useFetch<Wish[]>(wishesApi.getMine,[]);
 
     useEffect(() => {
@@ -100,22 +95,6 @@ function DashboardPage() {
         return () => { cancelled = true; };
     }, [sessions]);
 
-    async function getUpcomingSessions() {
-        const now = new Date();
-        const start = (s: Session) => new Date(`${s.date}T${s.time}`);
-
-        const upcoming = (sessions ?? [])
-            .filter((s) => s.status === "ACTIVE" && start(s) >= now)
-            .sort((a, b) => start(a).getTime() - start(b).getTime())
-            .slice(0, 3);
-
-        return Promise.all(
-            upcoming.map(async (session) => ({
-                ...session,
-                signUps: await signUpsApi.getBySessionId(Number(session.id)),
-            }))
-        );
-    }
 
 
     const counts: SummaryCounts = {
