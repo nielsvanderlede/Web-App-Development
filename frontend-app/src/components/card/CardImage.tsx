@@ -2,7 +2,7 @@ import type React from "react";
 import styles from "./Card.module.css";
 import Badge from '../Badge';
 
-type BadgeColor =
+export type BadgeColor =
     | 'primary'
     | 'secondary'
     | 'success'
@@ -73,7 +73,11 @@ export function CardImage({
             <img src={src} alt={alt} className={imageClasses} />
             {badge && (
                 <div className={badgeClasses}>
-                    {typeof badge === "string" ? <Badge text={badge} color={badgeColor} /> : badge}
+                    {typeof badge === "string" ? (
+                        <Badge text={badge} color={badgeColor} />
+                    ) : (
+                        badge
+                    )}
                 </div>
             )}
         </div>

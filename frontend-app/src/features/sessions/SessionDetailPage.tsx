@@ -10,6 +10,7 @@ import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
 import * as usersApi from "../../api/users";
 import type { User } from "../../types/User";
+import { useState } from "react";
 // import AddGameForm, { type AddGameFormField } from "../../components/AddGameForm";
 // Update komt in latere User Story
 // const sessionFields: AddGameFormField[] = [

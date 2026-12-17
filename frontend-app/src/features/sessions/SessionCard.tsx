@@ -9,6 +9,7 @@ import * as gamesApi from "../../api/games";
 import { useFetch } from "../../hooks/useFetch";
 import type { SignUp } from "../../types/SignUp";
 import type { Game } from "../../types/Game";
+import type { BadgeColor } from "../../components/card/CardImage";
 
 interface SessionCardProps {
     session: Session;
@@ -34,9 +35,30 @@ export default function SessionCard({ session }: SessionCardProps) {
 
     const getGame = (gameId: number | string) =>
     games?.find((g) => String(g.id) === String(gameId));
-    const capacity = signUps?.filter(s => s.status === "Confirmed")
+    const minimumPlayers = signUps?.filter(s => s.status === "Confirmed")
+    .map(s => getGame(s.gameId)?.minPlayers ?? 0)
+    .reduce((sum, max) => sum + max, 0);
+    const maximumPlayers = signUps?.filter(s => s.status === "Confirmed")
     .map(s => getGame(s.gameId)?.maxPlayers ?? 0)
     .reduce((sum, max) => sum + max, 0);
+
+    const signUpCount = session.signUps.length;
+
+    const badge: { text: string; color: BadgeColor } =
+        maximumPlayers != null && signUpCount > maximumPlayers
+            ? {
+                text: `${session.signUps.length - maximumPlayers} speler(s) op wachtlijst`,
+                color: "danger"
+            }
+            : minimumPlayers != null && signUpCount < minimumPlayers
+            ? {
+                text: `Nog ${minimumPlayers - session.signUps.length} speler nodig`,
+                color: "warning"
+            }
+            : {
+                text: "Genoeg spelers",
+                color: "success"
+            };
     return (
         <Link to={`/session/${session.id}`}>
             <Card hoverable={true} className="session-container">
@@ -45,6 +67,8 @@ export default function SessionCard({ session }: SessionCardProps) {
                         height="150px"
                         src={session.imageUrl || placeholder}
                         alt={`Afbeelding van ${session.title}`}
+                        badge={badge.text}
+                        badgeColor={badge.color || "success"}
                     />
                     <CardContent className="session-content">
                         <h3>{session.title}</h3>
@@ -72,8 +96,11 @@ export default function SessionCard({ session }: SessionCardProps) {
                         </div>
                         <div className="session-player-size">
                             <p>
-                                {session.signUps.length}/{capacity} spelers
+                                {minimumPlayers} tot {maximumPlayers} spelers
                             </p>
+                            <h4>
+                                {session.signUps.length} deelneemers
+                            </h4>
                         </div>
                     </CardContent>
                 </div>
