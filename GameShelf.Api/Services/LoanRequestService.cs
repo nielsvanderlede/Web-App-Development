@@ -84,6 +84,103 @@ public class LoanRequestService : ILoanRequestService
         return ToDto(loanRequest, collectionRecord, game!, owner!);
     }
 
+    // Binnenkomende aanvragen: alle aanvragen op dozen van de ingelogde gebruiker, nieuwste eerst.
+    public async Task<List<IncomingLoanRequestDto>> GetIncomingAsync(int ownerId)
+    {
+        var collectionRecords = (await _collectionRecords.FindAsync(collectionRecord => collectionRecord.UserId == ownerId))
+            .ToDictionary(collectionRecord => collectionRecord.Id);
+        var collectionRecordIds = collectionRecords.Keys.ToList();
+        var requests = await _requests.FindAsync(request => collectionRecordIds.Contains(request.CollectionRecordId));
+        var games = (await _games.GetAllAsync()).ToDictionary(game => game.Id);
+        var users = (await _users.GetAllAsync()).ToDictionary(user => user.Id);
+        return requests
+            // GameId is geen foreign key: sla een doos over waarvan het spel verwijderd is, in plaats van een 500.
+            .Where(request => games.ContainsKey(collectionRecords[request.CollectionRecordId].GameId))
+            .OrderByDescending(request => request.CreatedAt)
+            .ThenByDescending(request => request.Id)
+            .Select(request =>
+            {
+                var collectionRecord = collectionRecords[request.CollectionRecordId];
+                return ToIncomingDto(request, collectionRecord, games[collectionRecord.GameId], users[request.UserId]);
+            })
+            .ToList();
+    }
+
+    // Goedkeuren wijst alle andere openstaande aanvragen op dezelfde doos af.
+    // Een lening starten hoort bij #116; goedkeuren maakt nog geen lening aan.
+    // null = onbekende aanvraag (404).
+    public async Task<IncomingLoanRequestDto?> ApproveAsync(int requestId, int currentUserId)
+    {
+        var found = await FindRequestToDecideAsync(requestId, currentUserId);
+        if (found is null) return null;
+        var (request, collectionRecord, game) = found.Value;
+
+        request.Status = LoanRequestStatus.Approved;
+        var otherPendingRequests = await _requests.FindAsync(other =>
+            other.CollectionRecordId == request.CollectionRecordId && other.Id != request.Id && other.Status == LoanRequestStatus.Pending);
+        foreach (var other in otherPendingRequests)
+            other.Status = LoanRequestStatus.Rejected;
+
+        // Eén SaveChangesAsync: EF Core voert alle wijzigingen uit in één transactie,
+        // dus goedkeuren en de andere aanvragen afwijzen gebeurt samen of helemaal niet.
+        await _requests.SaveChangesAsync();
+        return await ToIncomingDtoAsync(request, collectionRecord, game);
+    }
+
+    // Afwijzen raakt alleen deze ene aanvraag. null = onbekende aanvraag (404).
+    public async Task<IncomingLoanRequestDto?> RejectAsync(int requestId, int currentUserId)
+    {
+        var found = await FindRequestToDecideAsync(requestId, currentUserId);
+        if (found is null) return null;
+        var (request, collectionRecord, game) = found.Value;
+
+        request.Status = LoanRequestStatus.Rejected;
+        await _requests.SaveChangesAsync();
+        return await ToIncomingDtoAsync(request, collectionRecord, game);
+    }
+
+    // null = onbekende aanvraag, of het spel van de doos is verwijderd (staat dan ook niet in incoming).
+    // Alleen de eigenaar van de doos beslist (anders 403), en alleen over een openstaande aanvraag (anders 400).
+    // Eerst de eigenaar controleren, zodat een ander niets te weten komt over de status van de aanvraag.
+    // Alles wordt gecontroleerd vóór het opslaan, zodat er niets half wordt gewijzigd.
+    private async Task<(LoanRequest Request, CollectionRecord CollectionRecord, Game Game)?> FindRequestToDecideAsync(int requestId, int currentUserId)
+    {
+        var request = await _requests.GetByIdAsync(requestId);
+        if (request is null) return null;
+
+        // Bestaat altijd: CollectionRecordId is een verplichte foreign key (cascade delete).
+        var collectionRecord = (await _collectionRecords.GetByIdAsync(request.CollectionRecordId))!;
+        // GameId is geen foreign key: het spel kan verwijderd zijn.
+        var game = await _games.GetByIdAsync(collectionRecord.GameId);
+        if (game is null) return null;
+
+        if (collectionRecord.UserId != currentUserId)
+            throw new ForbiddenException("Alleen de eigenaar van de doos kan een aanvraag goedkeuren of afwijzen.");
+
+        if (request.Status != LoanRequestStatus.Pending)
+            throw new ValidationFailedException(nameof(LoanRequest.Status), "Alleen een openstaande aanvraag kan worden goedgekeurd of afgewezen.");
+
+        return (request, collectionRecord, game);
+    }
+
+    private async Task<IncomingLoanRequestDto> ToIncomingDtoAsync(LoanRequest request, CollectionRecord collectionRecord, Game game)
+    {
+        // Bestaat altijd: UserId is een verplichte foreign key (cascade delete).
+        var requester = await _users.GetByIdAsync(request.UserId);
+        return ToIncomingDto(request, collectionRecord, game, requester!);
+    }
+
+    // Van de aanvrager alleen id en naam (geen e-mail).
+    private static IncomingLoanRequestDto ToIncomingDto(LoanRequest request, CollectionRecord collectionRecord, Game game, User requester) => new()
+    {
+        Id = request.Id,
+        CollectionRecord = new CollectionRecordDto { Id = collectionRecord.Id, Condition = collectionRecord.Condition, IsArchived = collectionRecord.IsArchived },
+        Game = new GameDto { Id = game.Id, Title = game.Title, ImageUrl = game.ImageUrl },
+        Requester = new LoanRequesterDto { Id = requester.Id, Name = requester.Name },
+        Status = request.Status,
+        CreatedAt = DateTime.SpecifyKind(request.CreatedAt, DateTimeKind.Utc)
+    };
+
     // Van de eigenaar alleen id en naam (geen e-mail).
     private static LoanRequestDto ToDto(LoanRequest request, CollectionRecord collectionRecord, Game game, User owner) => new()
     {
