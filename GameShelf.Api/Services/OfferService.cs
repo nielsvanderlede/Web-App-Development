@@ -57,7 +57,8 @@ public class OfferService : IOfferService
             MakerId = offer.MakerId,
             RequestedGameId = offer.RequestedGameId,
             OfferedOn = offer.OfferedOn,
-            Status = offer.Status
+            Status = offer.Status,
+            IsValid = _clubRules.IsOfferValid(offer.OfferedOn, _clock.Today)
         };
     }
 
@@ -88,7 +89,8 @@ public class OfferService : IOfferService
             MakerId = offer.MakerId,
             RequestedGameId = offer.RequestedGameId,
             OfferedOn = offer.OfferedOn,
-            Status = offer.Status
+            Status = offer.Status,
+            IsValid = _clubRules.IsOfferValid(offer.OfferedOn, _clock.Today)
         };
     }
 }
