@@ -25,6 +25,14 @@ public class OfferService : IOfferService
         _clock = clock;
     }
 
+    public async Task<List<OfferListDto>> GetIncomingAsync(int userId)
+    {
+        var offers = await _offers.FindAsync(offer => offer.Wish.UserId == userId,
+            offer => offer.Wish.Game, offer => offer.Maker, offer => offer.RequestedGame);
+
+        return offers.Select(ToListDto).ToList();
+    }
+
     public async Task<OfferDto> CreateAsync(int wishId, CreateOfferDto dto)
     {
         var wish = await _wishes.GetByIdAsync(wishId);
@@ -93,4 +101,24 @@ public class OfferService : IOfferService
             IsValid = _clubRules.IsOfferValid(offer.OfferedOn, _clock.Today)
         };
     }
+
+    private OfferListDto ToListDto(Offer offer) => new()
+    {
+        Id = offer.Id,
+        WishId = offer.WishId,
+        OtherParty = new OfferPartyDto { Id = offer.Maker.Id, Name = offer.Maker.Name },
+        // Het aangeboden spel is het spel op de wens.
+        OfferedGame = ToGameDto(offer.Wish.Game),
+        RequestedGame = ToGameDto(offer.RequestedGame),
+        OfferedOn = offer.OfferedOn,
+        Status = offer.Status,
+        IsValid = _clubRules.IsOfferValid(offer.OfferedOn, _clock.Today)
+    };
+
+    private static OfferGameDto ToGameDto(Game game) => new()
+    {
+        Id = game.Id,
+        Title = game.Title,
+        ImageUrl = game.ImageUrl
+    };
 }

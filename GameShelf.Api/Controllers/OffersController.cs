@@ -14,6 +14,11 @@ public class OffersController : ControllerBase
 
     public OffersController(IOfferService offers) => _offers = offers;
 
+    [Authorize]
+    [HttpGet("/api/offers/incoming")]
+    public async Task<ActionResult<List<OfferListDto>>> GetIncoming()
+        => Ok(await _offers.GetIncomingAsync(User.GetUserId()));
+
     [HttpPost]
     public async Task<ActionResult<OfferDto>> Create(int id, CreateOfferDto dto)
         => StatusCode(StatusCodes.Status201Created, await _offers.CreateAsync(id, dto));
