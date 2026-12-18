@@ -30,7 +30,15 @@ public class OfferService : IOfferService
         var offers = await _offers.FindAsync(offer => offer.Wish.UserId == userId,
             offer => offer.Wish.Game, offer => offer.Maker, offer => offer.RequestedGame);
 
-        return offers.Select(ToListDto).ToList();
+        return offers.Select(offer => ToListDto(offer, offer.Maker)).ToList();
+    }
+
+    public async Task<List<OfferListDto>> GetOutgoingAsync(int userId)
+    {
+        var offers = await _offers.FindAsync(offer => offer.MakerId == userId,
+            offer => offer.Wish.Game, offer => offer.Wish.User, offer => offer.RequestedGame);
+
+        return offers.Select(offer => ToListDto(offer, offer.Wish.User)).ToList();
     }
 
     public async Task<OfferDto> CreateAsync(int wishId, CreateOfferDto dto)
@@ -102,11 +110,12 @@ public class OfferService : IOfferService
         };
     }
 
-    private OfferListDto ToListDto(Offer offer) => new()
+    // Andere partij: maker bij inkomend, eigenaar van de wens bij uitgaand.
+    private OfferListDto ToListDto(Offer offer, User otherParty) => new()
     {
         Id = offer.Id,
         WishId = offer.WishId,
-        OtherParty = new OfferPartyDto { Id = offer.Maker.Id, Name = offer.Maker.Name },
+        OtherParty = new OfferPartyDto { Id = otherParty.Id, Name = otherParty.Name },
         // Het aangeboden spel is het spel op de wens.
         OfferedGame = ToGameDto(offer.Wish.Game),
         RequestedGame = ToGameDto(offer.RequestedGame),

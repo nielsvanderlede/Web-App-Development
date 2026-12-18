@@ -19,6 +19,11 @@ public class OffersController : ControllerBase
     public async Task<ActionResult<List<OfferListDto>>> GetIncoming()
         => Ok(await _offers.GetIncomingAsync(User.GetUserId()));
 
+    [Authorize]
+    [HttpGet("/api/offers/outgoing")]
+    public async Task<ActionResult<List<OfferListDto>>> GetOutgoing()
+        => Ok(await _offers.GetOutgoingAsync(User.GetUserId()));
+
     [HttpPost]
     public async Task<ActionResult<OfferDto>> Create(int id, CreateOfferDto dto)
         => StatusCode(StatusCodes.Status201Created, await _offers.CreateAsync(id, dto));
