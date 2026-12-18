@@ -56,7 +56,6 @@ public class SessionService : ISessionService
         Location = session.Location,
         Room = session.Room,
         ImageUrl = session.ImageUrl,
-        Capacity = session.Capacity,
         HostId = session.HostId,
         Status = session.Status,
     };
@@ -75,7 +74,6 @@ public class SessionService : ISessionService
             Room = dto.Room,
             ImageUrl = dto.ImageUrl,
             HostId = hostId,
-            Capacity = dto.Capacity,
             Status = dto.Status
         };
 

@@ -10,7 +10,6 @@ export type Session = {
     location: string;
     room: string;
     imageUrl: string;
-    capacity: number;
     hostId: number;
     status: SessionStatus;
     signUps: SignUp[];

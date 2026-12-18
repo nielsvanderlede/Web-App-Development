@@ -13,8 +13,8 @@ type SessionResponse = {
     location: string;
     room: string;
     imageUrl: string;
-    capacity: number;
     hostId: number;
+    gameId: number;
     status: SessionStatus;
     confirmedCount: number;
     signUps: SignUp[];
@@ -27,8 +27,7 @@ export type CreateSessionData = {
     location: string;
     room: string;
     imageUrl: string;
-    minPlayers: string;
-    maxPlayers: string;
+    capacity: number;
     status: SessionStatus;
 };
 
@@ -40,7 +39,6 @@ export type UpdateSessionData = {
     location: string;
     room: string;
     imageUrl: string;
-    capacity: string;
     status: SessionStatus;
 };
 
@@ -53,7 +51,6 @@ function toRequestBody(data: SessionData) {
         location: data.location,
         room: data.room,
         imageUrl: data.imageUrl,
-        capacity: data.capacity,
         status: data.status,
     };
 }
@@ -67,7 +64,6 @@ function toSession(raw: SessionResponse): Session {
         location: raw.location,
         room: raw.room,
         imageUrl: raw.imageUrl,
-        capacity: raw.capacity,
         hostId: raw.hostId,
         status: raw.status,
         signUps: raw.signUps ?? []

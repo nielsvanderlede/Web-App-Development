@@ -8,19 +8,14 @@ import styles from "../../components/AddGameForm.module.css";
 import { useState } from "react";
 import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
+import * as recordsApi from "../../api/collectionRecords";
+import * as gamesApi from "../../api/games";
 import type { CreateSessionData } from "../../api/sessions";
 import { errorMessage } from "../../api/http";
 import Tabs from "../../components/Tabs";
+import type { CollectionRecord } from "../../types/CollectionRecord";
+import type { Game } from "../../types/Game";
 
-const sessionFields: AddGameFormField[] = [
-    { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
-    { name: "date", label: "Datum", inputType: "date" },
-    { name: "time", label: "Tijd", inputType: "time" },
-    { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club" },
-    { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
-    { name: "minPlayers", label: "Min. spelers", inputType: "number", min: 1, placeholder: "min aantal spelers" },
-    { name: "maxPlayers", label: "Max. spelers", inputType: "number", min: 1, placeholder: "Max aantal spelers" },
-    { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
 
 const CATEGORIES = [
     "Actieve sessies",
@@ -32,11 +27,49 @@ type Category = (typeof CATEGORIES)[number];
 function SessionsPage() {
     const [addSessionIsOpen, setAddSessionIsOpen] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState<Category>("Actieve sessies");
+    const [error, setError] = useState("");
+    const {
+        data: collectionRecords,
+        loading: recordsLoading,
+        error: recordsError,
+    } = useFetch<CollectionRecord[]>(recordsApi.getMine,[]);
+
+    const {
+        data: games,
+        loading: gamesLoading,
+        error: gamesError,
+    } = useFetch<Game[]>(gamesApi.getAll,[]);
+
+    const sessionFields: AddGameFormField[] = [
+        { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
+        { name: "date", label: "Datum", inputType: "date" },
+        { name: "time", label: "Tijd", inputType: "time" },
+        { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club" },
+        { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
+        {
+            name: "game",
+            label: "Spel",
+            options: [
+                { value: "", label: "Kies een spel" },
+                ...(collectionRecords ?? []).map((record) => {
+                    const game = games?.find((g) => g.id === record.gameId);
+                    return {
+                        value: String(record.id),
+                        label: game
+                            ? `${game.title} (${game.minPlayers}-${game.maxPlayers} spelers)`
+                            : "Onbekend spel",
+                    };
+                }),
+            ],
+            required: true,
+        },
+        { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },
+    ];
 
     const {
     data: sessions,
-        loading,
-        error,
+        loading: sessionsLoading,
+        error: sessionsError,
         setData: setSessions,
     } = useFetch<Session[]>(
         async () => {
@@ -61,6 +94,14 @@ function SessionsPage() {
 
     async function addSession(values: AddGameFormValues) {
         // Organisator en eerste deelnemer vult de API in met de ingelogde gebruiker.
+        const record = collectionRecords?.find((r) => String(r.id) === values.game);
+        const game = games?.find((g) => g.id === record?.gameId);
+
+        if (!game) {
+            setError("Kies een geldig spel");
+            return;
+        }
+
         const session: CreateSessionData = {
             title: values.title,
             imageUrl: values.imageUrl,
@@ -68,13 +109,12 @@ function SessionsPage() {
             time: values.time,
             location: values.location,
             room: values.room,
-            minPlayers: values.minPlayers,
-            maxPlayers: values.maxPlayers,
-            status: "ACTIVE"
+            capacity: game.maxPlayers,
+            status: "ACTIVE",
         };
         try {
             const sessionCreated = await sessionsApi.create(session);
-            const signUpCreated = await signUpsApi.create(Number(sessionCreated.id));
+            const signUpCreated = await signUpsApi.create(Number(sessionCreated.id), Number(game.id));
             setSessions([
                 ...(sessions ?? []),
                 {
@@ -113,8 +153,8 @@ function SessionsPage() {
             </div>
             {saveError && <p>{saveError}</p>}
 
-            {loading && <p className="subtitle">Laden...</p>}
-            {error && <p className="subtitle">{error}</p>}
+            {sessionsLoading && <p className="subtitle">Laden...</p>}
+            {sessionsError && <p className="subtitle">{sessionsError}</p>}
 
             {sessions && (
                 <>

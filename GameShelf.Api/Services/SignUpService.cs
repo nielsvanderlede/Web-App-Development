@@ -17,13 +17,13 @@ public class SignUpService : ISignUpService
 
     public async Task<List<SignUpDto>> GetAllAsync()
     {
-        var signUps = await _signUps.GetAllAsync();
+        var signUps = await _signUps.GetAllAsync(s => s.Game!);
         return [.. signUps.Select(ToDto)];
     }
 
     public async Task<SignUpDto?> GetByIdAsync(int id)
     {
-        var signUp = await _signUps.GetByIdAsync(id);
+        var signUp = await _signUps.GetByIdAsync(id, s => s.Game!);
         return signUp is null ? null : ToDto(signUp);
     }
 
@@ -33,27 +33,33 @@ public class SignUpService : ISignUpService
         return signUps.Select(ToDto).Where(signUp => signUp.SessionId == sessionId).ToList();
     }
 
-    public async Task<SignUpDto?> CreateAsync(int sessionId, int memberId)
+    public async Task<SignUpDto?> CreateAsync(int sessionId, int memberId, int? gameId)
     {
         var session = await _sessions.GetByIdAsync(sessionId);
         if (session is null)
             return null;
 
-        var signUps = await _signUps.GetAllAsync();
-        var sessionSignUps = signUps.Where(s => s.SessionId == sessionId).ToList();
+        // Alleen de signups van deze sessie, met Game meegeladen
+        var sessionSignUps = await _signUps.FindAsync(s => s.SessionId == sessionId, s => s.Game!);
 
         // Voorkom dubbele inschrijving
         if (sessionSignUps.Any(s => s.MemberId == memberId))
             return null; // of gooi een exception / geef een Conflict terug
 
         int confirmedCount = sessionSignUps.Count(s => s.Status == SignUpStatusType.Confirmed);
-        bool hasSpot = confirmedCount < session.Capacity;
+
+        int capacity = sessionSignUps
+            .Where(s => s.Status == SignUpStatusType.Confirmed && s.GameId != null)
+            .Sum(s => s.Game.MaxPlayers);
+
+        bool hasSpot = confirmedCount < capacity;
         var now = DateTime.UtcNow;
 
         SignUp signUp = new()
         {
             SessionId = sessionId,
             MemberId = memberId,
+            GameId = gameId,
             SignedUpAt = now,
             Status = hasSpot ? SignUpStatusType.Confirmed : SignUpStatusType.Waiting,
             ConfirmedAt = hasSpot ? now : null
@@ -62,7 +68,9 @@ public class SignUpService : ISignUpService
         _signUps.Add(signUp);
         await _signUps.SaveChangesAsync();
 
-        return ToDto(signUp);
+        // Game is na Add nog niet geladen, dus opnieuw ophalen voor ToDto
+        var saved = await _signUps.GetByIdAsync(signUp.Id, s => s.Game!);
+        return ToDto(saved ?? signUp);
     }
 
     public async Task<SignUpDto?> UpdateAsync(int id, UpdateSignUpDto dto)
@@ -106,12 +114,27 @@ public class SignUpService : ISignUpService
         await _signUps.SaveChangesAsync();
         return true;
     }
+    // Een spel past als er minstens MinPlayers bevestigde inschrijvingen voor dat spel zijn.
+    public async Task<bool> GameFitsAsync(int sessionId, int gameId)
+    {
+        var signUps = await _signUps.FindAsync(
+            s => s.SessionId == sessionId && s.GameId == gameId, s => s.Game!);
+
+        var confirmed = signUps
+            .Where(s => s.Status == SignUpStatusType.Confirmed)
+            .ToList();
+
+        if (confirmed.Count == 0) return false;
+
+        return confirmed.Count >= confirmed[0].Game.MinPlayers;
+    }
 
     private static SignUpDto ToDto(SignUp signUp) => new()
     {
         Id = signUp.Id,
         SessionId = signUp.SessionId,
         MemberId = signUp.MemberId,
+        GameId = signUp.GameId,
         Status = signUp.Status,
         SignedUpAt = signUp.SignedUpAt,
         ConfirmedAt = signUp.ConfirmedAt

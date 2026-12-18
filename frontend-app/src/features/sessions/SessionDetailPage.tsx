@@ -10,10 +10,24 @@ import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
 import * as usersApi from "../../api/users";
 import type { User } from "../../types/User";
+import { useState } from "react";
+// import AddGameForm, { type AddGameFormField } from "../../components/AddGameForm";
+// Update komt in latere User Story
+// const sessionFields: AddGameFormField[] = [
+//     { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
+//     { name: "date", label: "Datum", inputType: "date" },
+//     { name: "time", label: "Tijd", inputType: "time" },
+//     { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club" },
+//     { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
+//     { name: "minPlayers", label: "Min. spelers", inputType: "number", min: 1, placeholder: "min aantal spelers" },
+//     { name: "maxPlayers", label: "Max. spelers", inputType: "number", min: 1, placeholder: "Max aantal spelers" },
+//     { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },];
+
 
 export default function SessionDetailPage() {
     const { id } = useParams();
     const sessionId = Number(id);
+    const [updateSessionIsOpen, setUpdateSessionIsOpen] = useState(false);
 
     const {
         data: session,
@@ -30,7 +44,6 @@ export default function SessionDetailPage() {
     const { data: members } = useFetch<User[]>(() => usersApi.getAll(), []);
 
     const organizer = members?.find(m => m.id == session?.hostId)?.name;
-    console.log(organizer)
     function handleSignedUp(created: SignUp) {
         setSignUps((prev) => [...(prev ?? []), created]);
     }
@@ -48,7 +61,25 @@ export default function SessionDetailPage() {
                     Terug naar sessies
                 </Link>
             </header>
-
+            {/* {updateSessionIsOpen && session && (
+                <AddGameForm
+                    fields={sessionFields}
+                    initialValues={{
+                        title: session.title,
+                        date: session.date,
+                        time: session.time.slice(0, 5),
+                        location: session.location,
+                        room: session.room,
+                        capacity: session.capacity,
+                        imageUrl: session.imageUrl ?? "",
+                        hostId: session.hostId
+                    }}
+                    isOpen={updateSessionIsOpen}
+                    buttonLabel="Sessie organiseren"
+                    submitLabel="Sessie aanpassen"
+                    onAdd={() => undefined}
+                />
+            )} */}
             {loading && <p>Laden...</p>}
             {error && <p>{error}</p>}
 
@@ -64,6 +95,7 @@ export default function SessionDetailPage() {
                             signUps={signUps}
                             onSignedUp={handleSignedUp}
                             onCancelledSignUp={handleCancelledSignUp}
+                            onToggleUpdate={() => setUpdateSessionIsOpen((open) => !open)}
                         />
                     </div>
                 </div>

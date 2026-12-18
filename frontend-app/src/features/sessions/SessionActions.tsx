@@ -7,27 +7,49 @@ import type { SignUp } from "../../types/SignUp";
 import { useAuth } from "../../auth/useAuth";
 import * as sessionsApi from "../../api/sessions";
 import * as signUpsApi from "../../api/signUp";
+import * as recordsApi from "../../api/collectionRecords";
+import * as gamesApi from "../../api/games";
 import { errorMessage } from "../../api/http";
 import { useNavigate } from "react-router-dom";
+import type { CollectionRecord } from "../../types/CollectionRecord";
+import { useFetch } from "../../hooks/useFetch";
+import AddGameForm from "../../components/AddGameForm";
+import type { Game } from "../../types/Game";
+import type { AddGameFormField, AddGameFormValues } from "../../components/AddGameForm";
 
 interface SessionActionsProps {
     session: Session;
     signUps: SignUp[];
     onSignedUp: (signUp: SignUp) => void;
     onCancelledSignUp: (signUpId: number) => void;
+    onToggleUpdate: () => void;
 }
+
+
 
 export default function SessionActions({
     session,
     signUps,
     onSignedUp,
     onCancelledSignUp,
+    onToggleUpdate,
+
 }: SessionActionsProps) {
     const { user } = useAuth();
     const navigate = useNavigate();
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+    const {
+        data: collectionRecords,
+        loading: recordsLoading,
+        error: recordsError,
+    } = useFetch<CollectionRecord[]>(recordsApi.getMine,[]);
+    const {
+        data: games,
+        loading: gamesLoading,
+        error: gamesError,
+    } = useFetch<Game[]>(gamesApi.getAll,[]);
     const startsAt = new Date(`${session.date}T${session.time}`);
     const isExpired = startsAt < new Date();
 
@@ -36,7 +58,12 @@ export default function SessionActions({
     const isOrganisor = user?.id === session.hostId;
 
     const confirmedCount = signUps.filter((s) => s.status === "Confirmed").length;
-    const isFull = confirmedCount >= session.capacity;
+
+    const getGame = (gameId: number | string) =>
+        games?.find((g) => String(g.id) === String(gameId));
+        const capacity = signUps?.map((s) => getGame(s.gameId)?.maxPlayers ?? 0)
+            .reduce((sum, max) => sum + max, 0);
+    const isFull = confirmedCount >= capacity;
 
     const headerText = isExpired
         ? "Sessie verlopen"
@@ -50,18 +77,34 @@ export default function SessionActions({
                     ? "Sessie is vol"
                     : "Schrijf je in!";
 
-    async function handleSignUp() {
-        setSubmitting(true);
-        setError(null);
-        try {
-            const created = await signUpsApi.create(Number(session.id));
-            onSignedUp(created);
-        } catch (err) {
-            setError(errorMessage(err, "Inschrijven is niet gelukt"));
-        } finally {
-            setSubmitting(false);
-        }
+
+    const collectionRecordsFields: AddGameFormField[] = [
+    {
+            name: "gameId",
+            label: "Spel",
+            options: [
+                { value: "", label: "Kies een spel uit" },
+                ...(collectionRecords ?? []).map((record) => ({ value: String(record.id), label: String(games?.find(g => g.id === record.gameId)?.title) })),
+            ],
+            required:false
+        },
+    ];
+
+async function handleSignUp(values: AddGameFormValues) {
+    const record = collectionRecords?.find((r) => String(r.id) === values.gameId);
+    const gameId = record?.gameId;
+
+    setSubmitting(true);
+    setError(null);
+    try {
+        const created = await signUpsApi.create(Number(session.id), Number(gameId));
+        onSignedUp(created);
+    } catch (err) {
+        setError(errorMessage(err, "Inschrijven is niet gelukt"));
+    } finally {
+        setSubmitting(false);
     }
+}
 
     async function handleCancelSignUp() {
         if (!mySignUp) return;
@@ -98,12 +141,20 @@ export default function SessionActions({
                 {!isExpired && (
                     <>
                         {isOrganisor ? (
-                            <Button
-                                text={submitting ? "Bezig..." : "Sessie annuleren"}
-                                size="lg"
-                                onClick={cancelSession}
-                                disabled={submitting}
-                            />
+                            <>
+                                <Button
+                                    text={submitting ? "Bezig..." : "Sessie annuleren"}
+                                    size="lg"
+                                    onClick={cancelSession}
+                                    disabled={submitting}
+                                />
+                                {/* <Button
+                                    text={submitting ? "Bezig..." : "Sessie aanpassen"}
+                                    size="lg"
+                                    onClick={onToggleUpdate}
+                                    disabled={submitting}
+                                /> */}
+                            </>
                         ) : isRegistered ? (
                             <Button
                                 text={submitting ? "Bezig..." : "Annuleren"}
@@ -112,17 +163,11 @@ export default function SessionActions({
                                 disabled={submitting}
                             />
                         ) : (
-                            <Button
-                                text={
-                                    submitting
-                                        ? "Bezig..."
-                                        : isFull
-                                            ? "Zet me op wachtlijst"
-                                            : "Deelnemen"
-                                }
-                                size="lg"
-                                onClick={handleSignUp}
-                                disabled={submitting}
+                            <AddGameForm
+                                fields={collectionRecordsFields}
+                                submitLabel={submitting ? "Bezig..." : isFull ? "Zet me op wachtlijst" : "Deelnemen"}
+                                isOpen={true}
+                                onAdd={handleSignUp}
                             />
                         )}
                     </>

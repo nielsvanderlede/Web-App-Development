@@ -28,6 +28,10 @@ public class CollectionRecordsController : ControllerBase
         return collectionRecord is null ? NotFound() : Ok(collectionRecord);
     }
 
+    [HttpGet("me")]
+    public async Task<ActionResult<List<CollectionRecordDto>>> GetMine()
+        => Ok(await _collectionRecords.GetMine(User.GetUserId()));
+
     [HttpPost]
     public async Task<ActionResult<CollectionRecordDto>> Create(CreateCollectionRecordDto dto)
     {

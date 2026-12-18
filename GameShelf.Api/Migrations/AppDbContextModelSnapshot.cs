@@ -171,9 +171,6 @@ namespace GameShelf.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Capacity")
-                        .HasColumnType("INTEGER");
-
                     b.Property<DateOnly>("Date")
                         .HasColumnType("TEXT");
 
@@ -242,6 +239,9 @@ namespace GameShelf.Api.Migrations
                     b.Property<DateTime?>("ConfirmedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("GameId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("MemberId")
                         .HasColumnType("INTEGER");
 
@@ -255,6 +255,8 @@ namespace GameShelf.Api.Migrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("GameId");
 
                     b.HasIndex("MemberId");
 
@@ -418,6 +420,10 @@ namespace GameShelf.Api.Migrations
 
             modelBuilder.Entity("GameShelf.Api.Models.SignUp", b =>
                 {
+                    b.HasOne("GameShelf.Api.Models.Game", "Game")
+                        .WithMany()
+                        .HasForeignKey("GameId");
+
                     b.HasOne("GameShelf.Api.Models.User", "Member")
                         .WithMany()
                         .HasForeignKey("MemberId")
@@ -429,6 +435,8 @@ namespace GameShelf.Api.Migrations
                         .HasForeignKey("SessionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Game");
 
                     b.Navigation("Member");
 
