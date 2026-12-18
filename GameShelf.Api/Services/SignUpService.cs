@@ -79,6 +79,7 @@ public class SignUpService : ISignUpService
         if (signUp is null) return null;
 
         signUp.Status = dto.Status;
+        signUp.GameId = dto.GameId;
         await _signUps.SaveChangesAsync();
         return ToDto(signUp);
     }

@@ -31,6 +31,7 @@ function toSignUp(raw: SignUpResponse): SignUp {
 function toUpdateRequestBody(data: UpdateSignUpData) {
     return {
         status: data.status,
+        gameId: data.gameId,
     };
 }
 
