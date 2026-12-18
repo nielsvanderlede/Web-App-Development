@@ -42,11 +42,11 @@ export default function SessionDetailPage() {
         error: gamesError,
     } = useFetch<Game[]>(gamesApi.getAll, []);
 
-    const {
-        data: collectionRecords,
-        loading: recordsLoading,
-        error: recordsError,
-    } = useFetch<CollectionRecord[]>(recordsApi.getMine,[]);
+    // const {
+    //     data: collectionRecords,
+    //     loading: recordsLoading,
+    //     error: recordsError,
+    // } = useFetch<CollectionRecord[]>(recordsApi.getMine,[]);
     const currentSession = updatedSession ?? session;
 
     // Lokaal bijgewerkt na in- of uitschrijven, zonder de hele pagina opnieuw te laden.
@@ -88,22 +88,23 @@ export default function SessionDetailPage() {
             ...hostOptions,
         ],
     },
-    {
-        name: "gameId",
-        label: "Spel",
-        options: [
-            { value: "", label: "Kies een spel" },
-            ...(collectionRecords ?? []).map((record) => {
-                const game = games?.find((g) => g.id === record.gameId);
-                return {
-                    value: String(record.gameId),
-                    label: game
-                        ? `${game.title} (${game.minPlayers}-${game.maxPlayers} spelers)`
-                        : "Onbekend spel",
-                };
-            }),
-        ],
-    },
+    // TODO:Andere User story,komt in Sessiepagina's aan API koppelen(Je kunt je uitschrijven en je meegebrachte spel kiezen of wijzigen.)
+    // {
+    //     name: "gameId",
+    //     label: "Spel",
+    //     options: [
+    //         { value: "", label: "Kies een spel" },
+    //         ...(collectionRecords ?? []).map((record) => {
+    //             const game = games?.find((g) => g.id === record.gameId);
+    //             return {
+    //                 value: String(record.gameId),
+    //                 label: game
+    //                     ? `${game.title} (${game.minPlayers}-${game.maxPlayers} spelers)`
+    //                     : "Onbekend spel",
+    //             };
+    //         }),
+    //     ],
+    // },
 ];
 
     async function handleCancelledSignUp() {
@@ -116,12 +117,12 @@ export default function SessionDetailPage() {
         setLoading(true);
         try {
             await handleUpdateSession(values);
-
-            const signUp = signUps.find(s => s.memberId === user?.id);
-            const newGameId = values.gameId ? Number(values.gameId) : null;
-            if (signUp && newGameId !== signUp.gameId) {
-                await handleUpdateSignUpGame(Number(currentSession.id), { ...signUp, gameId: Number(newGameId) });
-            }
+            // TODO: voor andere US
+            // const signUp = signUps.find(s => s.memberId === user?.id);
+            // const newGameId = values.gameId ? Number(values.gameId) : null;
+            // if (signUp && newGameId !== signUp.gameId) {
+            //     await handleUpdateSignUpGame(Number(currentSession.id), { ...signUp, gameId: Number(newGameId) });
+            // }
             setUpdateSessionIsOpen(false);
         } finally {
             setLoading(false);
@@ -155,24 +156,24 @@ export default function SessionDetailPage() {
             setError("Sessie aanpassen mislukt");
         }
     }
-
-    async function handleUpdateSignUpGame(sessionId: number, signUp: SignUp) {
-        const data: UpdateSignUpData = {
-            gameId: signUp.gameId,
-            status: signUp.status
-        }
-        console.log("sper");
-        try {
-            const updated = await signUpsApi.update(
-                sessionId,
-                Number(signUp.id),
-                data
-            );
-            setUpdatedSignUp(updated);
-        } catch (error) {
-            setError("Deelnemer aanpassen mislukt");
-        }
-    }
+    // TODO: voor andere US
+    // async function handleUpdateSignUpGame(sessionId: number, signUp: SignUp) {
+    //     const data: UpdateSignUpData = {
+    //         gameId: signUp.gameId,
+    //         status: signUp.status
+    //     }
+    //     console.log("sper");
+    //     try {
+    //         const updated = await signUpsApi.update(
+    //             sessionId,
+    //             Number(signUp.id),
+    //             data
+    //         );
+    //         setUpdatedSignUp(updated);
+    //     } catch (error) {
+    //         setError("Deelnemer aanpassen mislukt");
+    //     }
+    // }
 
     return (
         <>
@@ -193,7 +194,7 @@ export default function SessionDetailPage() {
                         room: currentSession.room,
                         imageUrl: currentSession.imageUrl ?? "",
                         hostId: currentSession.hostId,
-                        gameId: String(signUps.find(s => s.memberId === user?.id)?.gameId ?? "")
+                        // gameId: String(signUps.find(s => s.memberId === user?.id)?.gameId ?? "") TODO: implementeren in andere US
                     }}
                     isOpen={updateSessionIsOpen}
                     buttonLabel="Sessie organiseren"

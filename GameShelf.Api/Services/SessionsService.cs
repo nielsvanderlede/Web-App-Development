@@ -8,10 +8,12 @@ namespace GameShelf.Api.Services;
 public class SessionService : ISessionService
 {
     private readonly IRepository<Session> _sessions;
+    private readonly IRepository<SignUp> _signUps;
 
-    public SessionService(IRepository<Session> sessions)
+    public SessionService(IRepository<Session> sessions, IRepository<SignUp> signups)
     {
         _sessions = sessions;
+        _signUps = signups;
     }
 
     public async Task<List<SessionDto>> GetAllAsync()
@@ -134,18 +136,31 @@ public class SessionService : ISessionService
     {
         var session = await _sessions.GetByIdAsync(id);
         if (session is null) return null;
-        Console.WriteLine("Host id: " + dto.HostId);
-        session.Title = dto.Title;
+
+        // De nieuwe organisator moet een bevestigde deelnemer van deze sessie zijn.
+        var hostIsConfirmed = (await _signUps.FindAsync(s =>
+                s.SessionId == id &&
+                s.MemberId == dto.HostId &&
+                s.Status == SignUpStatusType.Confirmed))
+            .Any();
+
+        if (!hostIsConfirmed)
+        {
+            throw new ValidationFailedException(
+                nameof(UpdateSessionDto.HostId),
+                "De organisator moet een bevestigde deelnemer van deze sessie zijn.");
+        }
+
+        session.Title = dto.Title.Trim();
         session.Date = dto.Date;
         session.Time = dto.Time;
         session.Location = dto.Location;
         session.Room = dto.Room;
-        session.HostId = dto.HostId;
         session.ImageUrl = dto.ImageUrl;
+        session.HostId = dto.HostId;
         session.Status = dto.Status;
 
         await _sessions.SaveChangesAsync();
-
         return ToDto(session);
     }
 }
