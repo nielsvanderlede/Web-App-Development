@@ -14,7 +14,6 @@ type SessionResponse = {
     room: string;
     imageUrl: string;
     hostId: number;
-    gameId: number;
     status: SessionStatus;
     confirmedCount: number;
     signUps: SignUp[];
