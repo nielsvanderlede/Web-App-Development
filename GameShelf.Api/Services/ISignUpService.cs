@@ -8,7 +8,7 @@ public interface ISignUpService
     Task<SignUpDto?> GetByIdAsync(int id);
     Task<List<SignUpDto>?> GetBySessionIdAsync(int sessionId);
     Task<SignUpDto> CreateAsync(int sessionId, int memberId, int? gameId);
-    Task<SignUpDto?> UpdateAsync(int id, UpdateSignUpDto dto);
+    Task<SignUpDto?> UpdateAsync(int id, int loggedUserId, UpdateSignUpDto dto);
     Task<bool> DeleteAsync(int id);
     Task<bool> GameFitsAsync(int sessionId, int gameId);
 }

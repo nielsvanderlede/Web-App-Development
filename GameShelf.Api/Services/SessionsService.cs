@@ -132,23 +132,32 @@ public class SessionService : ISessionService
         }
     }
 
-    public async Task<SessionDto?> UpdateAsync(int id, UpdateSessionDto dto)
+   public async Task<SessionDto?> UpdateAsync(int id, UpdateSessionDto dto)
     {
         var session = await _sessions.GetByIdAsync(id);
         if (session is null) return null;
 
-        // De nieuwe organisator moet een bevestigde deelnemer van deze sessie zijn.
-        var hostIsConfirmed = (await _signUps.FindAsync(s =>
-                s.SessionId == id &&
-                s.MemberId == dto.HostId &&
-                s.Status == SignUpStatusType.Confirmed))
-            .Any();
-
-        if (!hostIsConfirmed)
+        if (dto.HostId != session.HostId)
         {
-            throw new ValidationFailedException(
-                nameof(UpdateSessionDto.HostId),
-                "De organisator moet een bevestigde deelnemer van deze sessie zijn.");
+            var newHostSignUp = (await _signUps.FindAsync(s =>
+                    s.SessionId == id &&
+                    s.MemberId == dto.HostId &&
+                    s.Status == SignUpStatusType.Confirmed))
+                .FirstOrDefault();
+
+            if (newHostSignUp is null)
+            {
+                throw new ValidationFailedException(
+                    nameof(UpdateSessionDto.HostId),
+                    "De organisator moet een bevestigde deelnemer van deze sessie zijn.");
+            }
+
+            if (newHostSignUp.GameId is null)
+            {
+                throw new ValidationFailedException(
+                    nameof(UpdateSessionDto.HostId),
+                    "De nieuwe organisator moet een spel meebrengen.");
+            }
         }
 
         session.Title = dto.Title.Trim();

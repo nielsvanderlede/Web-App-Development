@@ -19,6 +19,7 @@ import type { Game } from "../../types/Game";
 import type { CollectionRecord } from "../../types/CollectionRecord";
 import { useAuth } from "../../auth/useAuth";
 import type { UpdateSignUpData } from "../../api/signUp";
+import { errorMessage } from "../../api/http";
 
 export default function SessionDetailPage() {
     const { user } = useAuth();
@@ -42,11 +43,11 @@ export default function SessionDetailPage() {
         error: gamesError,
     } = useFetch<Game[]>(gamesApi.getAll, []);
 
-    // const {
-    //     data: collectionRecords,
-    //     loading: recordsLoading,
-    //     error: recordsError,
-    // } = useFetch<CollectionRecord[]>(recordsApi.getMine,[]);
+    const {
+        data: collectionRecords,
+        loading: recordsLoading,
+        error: recordsError,
+    } = useFetch<CollectionRecord[]>(recordsApi.getMine,[]);
     const currentSession = updatedSession ?? session;
 
     // Lokaal bijgewerkt na in- of uitschrijven, zonder de hele pagina opnieuw te laden.
@@ -65,47 +66,67 @@ export default function SessionDetailPage() {
     const hostOptions = (signUps ?? [])
     .filter(s => s.status === "Confirmed")
     .map(signUp => {
-        const member = members?.find(m => m.id === signUp.memberId);
+        const member = members?.find(m => m.id === signUp.memberId && signUp.gameId != null);
+        const game = games?.find(g => g.id === signUp.gameId);
         return member
-            ? { value: String(member.id), label: member.name }
+            ? { value: String(member.id),
+                label: `${member.name} - ${game?.title} (${game?.minPlayers}-${game?.maxPlayers} spelers) `}
             : null;
     })
 
     .filter((o): o is { value: string; label: string } => o !== null);
 
-    const updateSessionFields: AddGameFormField[] = [
-    { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
-    { name: "date", label: "Datum", inputType: "date" },
-    { name: "time", label: "Tijd", inputType: "time" },
-    { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club" },
-    { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
-    { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },
-    {
-        name: "hostId",
-        label: "Beheerder",
-        options: [
-            { value: "", label: "Selecteer deelnemer" },
-            ...hostOptions,
-        ],
-    },
-    // TODO:Andere User story,komt in Sessiepagina's aan API koppelen(Je kunt je uitschrijven en je meegebrachte spel kiezen of wijzigen.)
-    // {
-    //     name: "gameId",
-    //     label: "Spel",
-    //     options: [
-    //         { value: "", label: "Kies een spel" },
-    //         ...(collectionRecords ?? []).map((record) => {
-    //             const game = games?.find((g) => g.id === record.gameId);
-    //             return {
-    //                 value: String(record.gameId),
-    //                 label: game
-    //                     ? `${game.title} (${game.minPlayers}-${game.maxPlayers} spelers)`
-    //                     : "Onbekend spel",
-    //             };
-    //         }),
-    //     ],
-    // },
-];
+    const updateSessionHostFields: AddGameFormField[] = [
+        { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
+        { name: "date", label: "Datum", inputType: "date" },
+        { name: "time", label: "Tijd", inputType: "time" },
+        { name: "location", label: "Plaats", inputType: "text", placeholder: "Naam club" },
+        { name: "room", label: "Kamer", inputType: "text", placeholder: "Kamer" },
+        { name: "imageUrl", label: "Afbeelding URL (optioneel)", inputType: "text", placeholder: "Bijv. /assets/images/games/catan.jpg", required: false },
+        {
+            name: "hostId",
+            label: "Beheerder (spel vereist)",
+            options: [
+                { value: "", label: "Selecteer deelnemer" },
+                ...hostOptions,
+            ],
+        },
+        {
+            name: "gameId",
+            label: "Spel",
+            options: [
+                { value: "", label: "Selecteer een spel"},
+                ...(collectionRecords ?? []).map((record) => {
+                    const game = games?.find((g) => g.id === record.gameId);
+                    return {
+                        value: String(record.gameId),
+                        label: game
+                            ? `${game.title} (${game.minPlayers}-${game.maxPlayers} spelers)`
+                            : "Onbekend spel",
+                    };
+                }),
+            ],
+        },
+    ];
+    const updateSessionMemberFields: AddGameFormField[] = [
+        {
+            name: "gameId",
+            label: "Spel",
+            required: false,
+            options: [
+                { value: "", label: "Geen spel"},
+                ...(collectionRecords ?? []).map((record) => {
+                    const game = games?.find((g) => g.id === record.gameId);
+                    return {
+                        value: String(record.gameId),
+                        label: game
+                            ? `${game.title} (${game.minPlayers}-${game.maxPlayers} spelers)`
+                            : "Onbekend spel",
+                    };
+                }),
+            ],
+        },
+    ]
 
     async function handleCancelledSignUp() {
         const updated = await signUpsApi.getBySessionId(sessionId);
@@ -115,15 +136,15 @@ export default function SessionDetailPage() {
     async function handleUpdate(values: AddGameFormValues) {
         if (!currentSession) return;
         setLoading(true);
+        var success = false;
         try {
-            await handleUpdateSession(values);
-            // TODO: voor andere US
-            // const signUp = signUps.find(s => s.memberId === user?.id);
-            // const newGameId = values.gameId ? Number(values.gameId) : null;
-            // if (signUp && newGameId !== signUp.gameId) {
-            //     await handleUpdateSignUpGame(Number(currentSession.id), { ...signUp, gameId: Number(newGameId) });
-            // }
-            setUpdateSessionIsOpen(false);
+            success = await handleUpdateSession(values) ?? false;
+            const signUp = signUps.find(s => s.memberId === user?.id);
+            const newGameId = values.gameId ? Number(values.gameId) : null;
+            if (signUp && newGameId !== signUp.gameId) {
+                success = await handleUpdateSignUpGame(Number(currentSession.id), { ...signUp, gameId: Number(newGameId) }) ?? false;
+            }
+            if(success) setUpdateSessionIsOpen(false);
         } finally {
             setLoading(false);
         }
@@ -152,28 +173,31 @@ export default function SessionDetailPage() {
             );
 
             setUpdatedSession(updated);
+            return true;
         } catch (error) {
-            setError("Sessie aanpassen mislukt");
+            setError(errorMessage(error, "Sessie aanpassen is mislukt."));
+            return false;
         }
     }
-    // TODO: voor andere US
-    // async function handleUpdateSignUpGame(sessionId: number, signUp: SignUp) {
-    //     const data: UpdateSignUpData = {
-    //         gameId: signUp.gameId,
-    //         status: signUp.status
-    //     }
-    //     console.log("sper");
-    //     try {
-    //         const updated = await signUpsApi.update(
-    //             sessionId,
-    //             Number(signUp.id),
-    //             data
-    //         );
-    //         setUpdatedSignUp(updated);
-    //     } catch (error) {
-    //         setError("Deelnemer aanpassen mislukt");
-    //     }
-    // }
+    async function handleUpdateSignUpGame(sessionId: number, signUp: SignUp) {
+        const data: UpdateSignUpData = {
+            gameId: signUp.gameId,
+            status: signUp.status
+        }
+        console.log("sper");
+        try {
+            const updated = await signUpsApi.update(
+                sessionId,
+                Number(signUp.id),
+                data
+            );
+            setUpdatedSignUp(updated);
+            return true;
+        } catch (error) {
+            setError("Deelnemer aanpassen mislukt");
+            return false;
+        }
+    }
 
     return (
         <>
@@ -185,7 +209,7 @@ export default function SessionDetailPage() {
             </header>
             {updateSessionIsOpen && currentSession && (
                 <AddGameForm
-                    fields={updateSessionFields}
+                    fields={user?.id == organizer?.id ? updateSessionHostFields : updateSessionMemberFields}
                     initialValues={{
                         title: currentSession.title,
                         date: currentSession.date,
@@ -194,7 +218,7 @@ export default function SessionDetailPage() {
                         room: currentSession.room,
                         imageUrl: currentSession.imageUrl ?? "",
                         hostId: currentSession.hostId,
-                        // gameId: String(signUps.find(s => s.memberId === user?.id)?.gameId ?? "") TODO: implementeren in andere US
+                        gameId: String(signUps.find(s => s.memberId === user?.id)?.gameId ?? "")
                     }}
                     isOpen={updateSessionIsOpen}
                     buttonLabel="Sessie organiseren"

@@ -52,7 +52,8 @@ public class SignUpsController : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<ActionResult<SignUpDto>> Update(int sessionId, int id, UpdateSignUpDto dto)
     {
-        var updated = await _signUps.UpdateAsync(id, dto);
+
+        var updated = await _signUps.UpdateAsync(id, User.GetUserId(), dto);
         return updated is null || updated.SessionId != sessionId ? NotFound() : Ok(updated);
     }
 

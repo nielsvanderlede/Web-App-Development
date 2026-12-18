@@ -1,4 +1,5 @@
 using GameShelf.Api.Dtos;
+using GameShelf.Api.Exceptions;
 using GameShelf.Api.Models;
 using GameShelf.Api.Repositories;
 
@@ -8,11 +9,13 @@ public class SignUpService : ISignUpService
 {
     private readonly IRepository<SignUp> _signUps;
     private readonly IRepository<Session> _sessions;
+    private readonly IRepository<User> _users;
 
-    public SignUpService(IRepository<SignUp> signUps, IRepository<Session> sessions)
+    public SignUpService(IRepository<SignUp> signUps, IRepository<Session> sessions, IRepository<User> users)
     {
         _signUps = signUps;
         _sessions = sessions;
+        _users = users;
     }
 
     public async Task<List<SignUpDto>> GetAllAsync()
@@ -73,13 +76,30 @@ public class SignUpService : ISignUpService
         return ToDto(saved ?? signUp);
     }
 
-    public async Task<SignUpDto?> UpdateAsync(int id, UpdateSignUpDto dto)
+    public async Task<SignUpDto?> UpdateAsync(int id, int loggedUserId, UpdateSignUpDto dto)
     {
+
         var signUp = await _signUps.GetByIdAsync(id);
         if (signUp is null) return null;
 
+        var session = await _sessions.GetByIdAsync(signUp.SessionId);
+        if (session is null) return null;
+
+        var newGameId = dto.GameId is > 0 ? dto.GameId : null;
+
+        if (signUp.MemberId == session.HostId && newGameId is null)
+        {
+            throw new ValidationFailedException(
+                nameof(UpdateSignUpDto.GameId),
+                "De organisator moet een spel meebrengen.");
+        }
+        if (signUp.MemberId != loggedUserId && session.HostId != loggedUserId)
+        {
+            throw new ForbiddenException("Je mag deze inschrijving niet aanpassen.");
+        }
+
         signUp.Status = dto.Status;
-        signUp.GameId = dto.GameId;
+        signUp.GameId = newGameId;
         await _signUps.SaveChangesAsync();
         return ToDto(signUp);
     }
