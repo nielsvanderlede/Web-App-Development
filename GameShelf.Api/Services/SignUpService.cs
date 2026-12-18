@@ -114,6 +114,20 @@ public class SignUpService : ISignUpService
         await _signUps.SaveChangesAsync();
         return true;
     }
+    // Een spel past als er minstens MinPlayers bevestigde inschrijvingen voor dat spel zijn.
+    public async Task<bool> GameFitsAsync(int sessionId, int gameId)
+    {
+        var signUps = await _signUps.FindAsync(
+            s => s.SessionId == sessionId && s.GameId == gameId, s => s.Game!);
+
+        var confirmed = signUps
+            .Where(s => s.Status == SignUpStatusType.Confirmed)
+            .ToList();
+
+        if (confirmed.Count == 0) return false;
+
+        return confirmed.Count >= confirmed[0].Game.MinPlayers;
+    }
 
     private static SignUpDto ToDto(SignUp signUp) => new()
     {
