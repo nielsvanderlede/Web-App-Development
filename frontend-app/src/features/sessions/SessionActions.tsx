@@ -23,6 +23,8 @@ interface SessionActionsProps {
     onSignedUp: (signUp: SignUp) => void;
     onCancelledSignUp: (signUpId: number) => void;
     onToggleUpdateSession: () => void;
+    onChangeGame: (gameId: number | null) => Promise<void>;
+
 }
 
 
@@ -33,6 +35,7 @@ export default function SessionActions({
     onSignedUp,
     onCancelledSignUp,
     onToggleUpdateSession,
+    onChangeGame
 
 }: SessionActionsProps) {
     const { user } = useAuth();
@@ -58,7 +61,9 @@ export default function SessionActions({
     const isOrganisor = user?.id === session.hostId;
 
     const confirmedCount = signUps.filter((s) => s.status === "Confirmed").length;
-
+    const currentRecord = collectionRecords?.find(
+        r => r.gameId === Number(mySignUp?.gameId)
+    );
     const getGame = (gameId: number | string) =>
         games?.find((g) => String(g.id) === String(gameId));
         const capacity = signUps?.map((s) => getGame(s.gameId)?.maxPlayers ?? 0)
@@ -81,12 +86,26 @@ export default function SessionActions({
     const collectionRecordsFields: AddGameFormField[] = [
     {
             name: "gameId",
-            label: "Spel",
+            label: "Spel meenemen",
             options: [
-                { value: "", label: "Kies een spel uit" },
-                ...(collectionRecords ?? []).map((record) => ({ value: String(record.id), label: String(games?.find(g => g.id === record.gameId)?.title) })),
+                { value: "", label: "Geen spel" },
+                ...(collectionRecords ?? []).filter(r => r.gameId !== Number(mySignUp?.gameId)).map((record) => ({ value: String(record.id), label: String(games?.find(g => g.id === record.gameId)?.title) })),
             ],
             required:false
+        },
+    ];
+    const updateRecordsFields: AddGameFormField[] = [
+        {
+            name: "gameId",
+            label: "Ander spel meenemen",
+            options: [
+                { value: "", label: "Geen spel" },
+                ...(collectionRecords ?? []).map((record) => ({
+                    value: String(record.id),
+                    label: games?.find(g => g.id === record.gameId)?.title ?? "Onbekend",
+                })),
+            ],
+            required: false,
         },
     ];
 
@@ -97,14 +116,14 @@ async function handleSignUp(values: AddGameFormValues) {
     setSubmitting(true);
     setError(null);
     try {
-        const created = await signUpsApi.create(Number(session.id), Number(gameId));
-        onSignedUp(created);
-    } catch (err) {
-        setError(errorMessage(err, "Inschrijven is niet gelukt"));
-    } finally {
-        setSubmitting(false);
+            const created = await signUpsApi.create(Number(session.id), Number(gameId));
+            onSignedUp(created);
+        } catch (err) {
+            setError(errorMessage(err, "Inschrijven is niet gelukt"));
+        } finally {
+            setSubmitting(false);
+        }
     }
-}
 
     async function handleCancelSignUp() {
         if (!mySignUp) return;
@@ -142,6 +161,19 @@ async function handleSignUp(values: AddGameFormValues) {
         }
     }
 
+    async function handleChangeGame(values: AddGameFormValues) {
+        // de select bevat record.id, dus eerst het record opzoeken
+        const record = collectionRecords?.find((r) => String(r.id) === values.gameId);
+
+        setSubmitting(true);
+        setError(null);
+        try {
+            await onChangeGame(record?.gameId ?? null);
+        } finally {
+            setSubmitting(false);
+        }
+    }
+
     return (
         <Card className={styles["content-box"]}>
             <CardHeader>
@@ -166,12 +198,22 @@ async function handleSignUp(values: AddGameFormValues) {
                                 />
                             </>
                         ) : isRegistered ? (
-                            <Button
-                                text={submitting ? "Bezig..." : "Annuleren"}
-                                size="lg"
-                                onClick={handleCancelSignUp}
-                                disabled={submitting}
-                            />
+                            <>
+                                <AddGameForm
+                                    key={currentRecord?.id ?? "none"}
+                                    fields={updateRecordsFields}
+                                    submitLabel={submitting ? "Bezig..." : isFull ? "Zet me op wachtlijst" : "Aanpassen"}
+                                    isOpen={true}
+                                    onAdd={handleChangeGame}
+                                    initialValues={{ gameId: currentRecord ? String(currentRecord.id) : "" }}
+                                />
+                                <Button
+                                    text={submitting ? "Bezig..." : "Annuleren"}
+                                    size="lg"
+                                    onClick={handleCancelSignUp}
+                                    disabled={submitting}
+                                />
+                            </>
                         ) : (
                             <AddGameForm
                                 fields={collectionRecordsFields}
@@ -182,7 +224,8 @@ async function handleSignUp(values: AddGameFormValues) {
                         )}
                     </>
                 )}
-                {error && <p>{error}</p>}
+                {gamesLoading || recordsLoading && <p>Laden...</p>}
+                {error || gamesError || recordsError && <p>{error} {gamesError} {recordsError} </p>}
             </CardContent>
         </Card>
     );

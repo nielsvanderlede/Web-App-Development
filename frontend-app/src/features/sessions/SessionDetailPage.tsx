@@ -76,7 +76,7 @@ export default function SessionDetailPage() {
 
     .filter((o): o is { value: string; label: string } => o !== null);
 
-    const updateSessionHostFields: AddGameFormField[] = [
+    const updateSessionFields: AddGameFormField[] = [
         { name: "title", label: "Titel", inputType: "text", placeholder: "Naam van de sessie" },
         { name: "date", label: "Datum", inputType: "date" },
         { name: "time", label: "Tijd", inputType: "time" },
@@ -108,25 +108,6 @@ export default function SessionDetailPage() {
             ],
         },
     ];
-    const updateSessionMemberFields: AddGameFormField[] = [
-        {
-            name: "gameId",
-            label: "Spel",
-            required: false,
-            options: [
-                { value: "", label: "Geen spel"},
-                ...(collectionRecords ?? []).map((record) => {
-                    const game = games?.find((g) => g.id === record.gameId);
-                    return {
-                        value: String(record.gameId),
-                        label: game
-                            ? `${game.title} (${game.minPlayers}-${game.maxPlayers} spelers)`
-                            : "Onbekend spel",
-                    };
-                }),
-            ],
-        },
-    ]
 
     async function handleCancelledSignUp() {
         const updated = await signUpsApi.getBySessionId(sessionId);
@@ -171,7 +152,6 @@ export default function SessionDetailPage() {
                 Number(currentSession.id),
                 session
             );
-
             setUpdatedSession(updated);
             return true;
         } catch (error) {
@@ -184,7 +164,6 @@ export default function SessionDetailPage() {
             gameId: signUp.gameId,
             status: signUp.status
         }
-        console.log("sper");
         try {
             const updated = await signUpsApi.update(
                 sessionId,
@@ -199,6 +178,14 @@ export default function SessionDetailPage() {
         }
     }
 
+    async function handleChangeGame(newGameId: number | null) {
+        if (!currentSession) return;
+        const mySignUp = signUps.find(s => s.memberId === user?.id);
+        if (!mySignUp) return;
+
+        await handleUpdateSignUpGame(Number(currentSession.id), { ...mySignUp, gameId: Number(newGameId) });
+    }
+
     return (
         <>
             <header>
@@ -209,7 +196,7 @@ export default function SessionDetailPage() {
             </header>
             {updateSessionIsOpen && currentSession && (
                 <AddGameForm
-                    fields={user?.id == organizer?.id ? updateSessionHostFields : updateSessionMemberFields}
+                    fields={updateSessionFields}
                     initialValues={{
                         title: currentSession.title,
                         date: currentSession.date,
@@ -242,6 +229,7 @@ export default function SessionDetailPage() {
                             onSignedUp={handleSignedUp}
                             onCancelledSignUp={handleCancelledSignUp}
                             onToggleUpdateSession={() => setUpdateSessionIsOpen((open) => !open)}
+                            onChangeGame={handleChangeGame}
                         />
                     </div>
                 </div>
