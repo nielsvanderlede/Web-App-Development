@@ -20,4 +20,6 @@ public record OfferDto
     public int RequestedGameId { get; init; }
     public DateOnly OfferedOn { get; init; }
     public OfferStatus Status { get; init; }
+    // Wordt voor elke response opnieuw berekend en staat niet in de database.
+    public bool IsValid { get; init; }
 }
