@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Layout from "./components/Layout";
+import NotFoundPage from "./components/NotFoundPage";
 import DashboardPage from "./features/dashboard/DashboardPage";
 import LendingPage from "./features/lending/LendingPage";
 import WishlistPage from "./features/wishlist/WishlistPage";
@@ -34,19 +35,16 @@ function App() {
                             <Route path="/wishlist" element={<WishlistPage />} />
                             <Route path="/users/:id/wishlist" element={<MemberWishlistPage />} />
                             <Route path="/trading" element={<TradingPage />} />
-
-                            <Route path="/" element={<DashboardPage />} />
                             <Route path="/collection" element={<CollectionPage />} />
                             <Route path="/shelf/:id" element={<ShelfPage />} />
                             <Route path="/collectionrecord/:id" element={<CollectionRecordPage />} />
                             <Route path="/catalogue" element={<CataloguePage />} />
-                            <Route path="/lending" element={<LendingPage />} />
                             <Route path="/loans" element={<LoansPage />} />
-                            <Route path="/loan" element={<LoansPage />} />
                             <Route path="/game/:id" element={<GameDetailPage />} />
                             <Route path="/sessions" element={<SessionsPage />} />
                             <Route path="/session/:id" element={<SessionDetailPage />} />
                             <Route path="/profile/:id" element={<ProfilePage />} />
+                            <Route path="*" element={<NotFoundPage />} />
                         </Route>
                     </Route>
                 </Routes>

@@ -1,14 +1,13 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import "./Auth.css";
 import { Input } from "../components/Input/Input";
 import { useAuth } from "./useAuth";
 import { errorMessage } from "../api/http";
 
 export default function LoginPage() {
-    const navigate = useNavigate();
-    const { login } = useAuth();
+    const { user, login } = useAuth();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -22,12 +21,16 @@ export default function LoginPage() {
         try {
             setSubmitting(true);
             await login({ email, password });
-            navigate("/dashboard");
         } catch (err) {
             setError(errorMessage(err, "Inloggen is mislukt."));
         } finally {
             setSubmitting(false);
         }
+    }
+
+    // Al ingelogd, of zojuist ingelogd: door naar het dashboard.
+    if (user) {
+        return <Navigate to="/dashboard" replace />;
     }
 
     return (
