@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using GameShelf.Api.Models;
 
 namespace GameShelf.Api.Extensions;
 
@@ -15,4 +16,9 @@ public static class ClaimsPrincipalExtensions
 
     public static string GetUserEmail(this ClaimsPrincipal user)
         => user.FindFirstValue(ClaimTypes.Email) ?? string.Empty;
+
+    // Voor regels als "de host of een commissielid". Is een actie alleen voor de commissie,
+    // gebruik dan [Authorize(Roles = Roles.Committee)].
+    public static bool IsCommittee(this ClaimsPrincipal user)
+        => user.IsInRole(Roles.Committee);
 }

@@ -41,7 +41,15 @@ public class SessionsController : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<ActionResult<SessionDto>> Update(int id, UpdateSessionDto dto)
     {
-        var updated = await _sessions.UpdateAsync(id, dto);
+        var updated = await _sessions.UpdateAsync(id, dto, User.GetUserId());
         return updated is null ? NotFound() : Ok(updated);
+    }
+
+    // Alleen de host of een commissielid (anders 403).
+    [HttpPost("{id:int}/cancel")]
+    public async Task<ActionResult<SessionDto>> Cancel(int id)
+    {
+        var cancelled = await _sessions.CancelAsync(id, User.GetUserId(), User.IsCommittee());
+        return cancelled is null ? NotFound() : Ok(cancelled);
     }
 }

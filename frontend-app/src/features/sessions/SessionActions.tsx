@@ -56,6 +56,8 @@ export default function SessionActions({
     const mySignUp = signUps.find((s) => s.memberId === user?.id) ?? null;
     const isRegistered = mySignUp !== null;
     const isOrganisor = user?.id === session.hostId;
+    // Verbergen is geen beveiliging: de API geeft een gewoon lid 403 op annuleren.
+    const isCommittee = user?.isCommittee === true;
 
     const confirmedCount = signUps.filter((s) => s.status === "Confirmed").length;
 
@@ -124,16 +126,7 @@ async function handleSignUp(values: AddGameFormValues) {
         setSubmitting(true);
         setError(null);
         try {
-        await sessionsApi.update(Number(session.id), {
-            title: session.title,
-            date: session.date,
-            time: session.time,
-            location: session.location,
-            room: session.room,
-            hostId: session.hostId,
-            imageUrl: session.imageUrl,
-            status: "ARCHIVED"
-        });
+        await sessionsApi.cancel(Number(session.id));
 
         navigate("/sessions");
         } catch (err) {
@@ -178,6 +171,14 @@ async function handleSignUp(values: AddGameFormValues) {
                                 submitLabel={submitting ? "Bezig..." : isFull ? "Zet me op wachtlijst" : "Deelnemen"}
                                 isOpen={true}
                                 onAdd={handleSignUp}
+                            />
+                        )}
+                        {isCommittee && !isOrganisor && (
+                            <Button
+                                text={submitting ? "Bezig..." : "Sessie annuleren"}
+                                size="lg"
+                                onClick={cancelSession}
+                                disabled={submitting}
                             />
                         )}
                     </>

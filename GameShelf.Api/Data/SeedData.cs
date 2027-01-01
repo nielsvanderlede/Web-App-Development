@@ -18,6 +18,7 @@ public static class SeedData
         await AddUserAsync(context, "Pieter", "pieter@gmail.com", "wachtwoord", Roles.Member); // 5
         await AddUserAsync(context, "Herman", "herman@gmail.com", "wachtwoord", Roles.Member); // 6
         await AddUserAsync(context, "Ron", "ron@gmail.com", "wachtwoord", Roles.Member); // 7
+        await AddUserAsync(context, "commissie", "commissie@gmail.com", "wachtwoord", Roles.Member, isCommittee: true); // 8
 
         await context.SaveChangesAsync();
 
@@ -53,8 +54,8 @@ public static class SeedData
         await context.SaveChangesAsync();
     }
 
-    // Per e-mailadres, zodat een bestaande database er ook de manager bij krijgt.
-    private static async Task AddUserAsync(AppDbContext context, string name, string email, string password, string role)
+    // Per e-mailadres, zodat een bestaande database er ook de manager en het commissielid bij krijgt.
+    private static async Task AddUserAsync(AppDbContext context, string name, string email, string password, string role, bool isCommittee = false)
     {
         if (await context.Users.AnyAsync(u => u.Email == email)) return;
 
@@ -63,7 +64,8 @@ public static class SeedData
             Name = name,
             Email = email,
             Password = BCrypt.Net.BCrypt.HashPassword(password),
-            Role = role
+            Role = role,
+            IsCommittee = isCommittee
         });
 
         await context.SaveChangesAsync();

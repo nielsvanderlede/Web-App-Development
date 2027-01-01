@@ -34,6 +34,10 @@ public class TokenService : ITokenService
             new("role", user.Role),
         };
 
+        // Een tweede rol naast member/manager, zodat [Authorize(Roles = Roles.Committee)] werkt.
+        if (user.IsCommittee)
+            claims.Add(new Claim("role", Roles.Committee));
+
         var credentials = new SigningCredentials(
             new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_key)),
             SecurityAlgorithms.HmacSha256);

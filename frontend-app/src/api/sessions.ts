@@ -118,3 +118,13 @@ export async function update(id: number, data: UpdateSessionData): Promise<Sessi
     const raw: SessionResponse = await response.json();
     return toSession(raw);
 }
+
+// Alleen de host of een commissielid; de API geeft anderen 403.
+export async function cancel(id: number): Promise<Session> {
+    const response = await apiFetch(`/api/sessions/${id}/cancel`, { method: "POST" });
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+    const raw: SessionResponse = await response.json();
+    return toSession(raw);
+}

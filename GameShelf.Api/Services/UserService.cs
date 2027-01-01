@@ -137,7 +137,8 @@ public class UserService : IUserService
         Id = user.Id,
         Name = user.Name,
         Email = user.Email,
-        Role = user.Role
+        Role = user.Role,
+        IsCommittee = user.IsCommittee
     };
     private static bool IsUniqueViolation(DbUpdateException ex) =>
         ex.InnerException is Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 19 };

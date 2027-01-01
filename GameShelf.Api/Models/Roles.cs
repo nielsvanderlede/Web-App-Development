@@ -6,4 +6,7 @@ public static class Roles
 {
     public const string Member = "member";
     public const string Manager = "manager";
+
+    // Staat niet in User.Role: TokenService voegt deze rol toe als User.IsCommittee waar is.
+    public const string Committee = "committee";
 }

@@ -1,5 +1,5 @@
 ### Auth-regels testen (VS Code REST Client of JetBrains HTTP Client)
-### Seed-gebruikers: gebruiker@gmail.com (member) en beheerder@gmail.com (manager), wachtwoord "wachtwoord".
+### Seed-gebruikers: gebruiker@gmail.com (member), beheerder@gmail.com (manager) en commissie@gmail.com (commissielid), wachtwoord "wachtwoord".
 
 @baseUrl = http://localhost:5001
 
@@ -63,3 +63,21 @@ Authorization: Bearer {{member.response.body.$.token}}
 Content-Type: application/json
 
 { "userId": 999, "gameId": 1, "priority": "High", "condition": "New", "edition": "Dutch" }
+
+### Inloggen als commissielid: "isCommittee": true
+# @name committee
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "commissie@gmail.com", "password": "wachtwoord" }
+
+### Sessie 3 annuleren zonder token: 401
+POST {{baseUrl}}/api/sessions/3/cancel
+
+### Gewoon lid (niet de host) mag niet annuleren: 403
+POST {{baseUrl}}/api/sessions/3/cancel
+Authorization: Bearer {{member.response.body.$.token}}
+
+### Commissielid mag elke sessie annuleren: 200
+POST {{baseUrl}}/api/sessions/3/cancel
+Authorization: Bearer {{committee.response.body.$.token}}
