@@ -1,4 +1,5 @@
 import Card, { CardImage, CardHeader, CardTitle, CardDescription, CardContent } from "../../components/card";
+import GameRating from "../../components/GameRating";
 import type { Game } from "../../types/Game";
 
 interface GameCardProps {
@@ -29,9 +30,7 @@ export default function GameCard({ game, handleRedirect }: GameCardProps) {
                         {game.playingTime}
                     </span>
                     <div className="game-catalogue-stars-container">
-                        {[...Array(game.rating)].map((_, i) => (
-                            <i key={i} className="fa-solid fa-star"></i>
-                        ))}
+                        <GameRating average={game.averageRating} />
                     </div>
                 </div>
             </CardContent>

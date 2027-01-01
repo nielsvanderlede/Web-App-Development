@@ -1,4 +1,4 @@
-import type { Game } from "../types/Game";
+import type { Game, GameInput } from "../types/Game";
 import { apiFetch, errorFromResponse } from "./http";
 
 // A game the way the server sends it (for now: public/games.json).
@@ -13,7 +13,7 @@ export type GameResponse = {
     minPlayers: number;
     maxPlayers: number;
     playingTime: string;
-    rating: number;
+    averageRating: number | null;
 };
 
 // The one place where the server's shape is translated into ours.
@@ -30,7 +30,7 @@ function toGame(raw: GameResponse): Game {
         minPlayers: raw.minPlayers,
         maxPlayers: raw.maxPlayers,
         playingTime: raw.playingTime,
-        rating: raw.rating,
+        averageRating: raw.averageRating,
     };
 }
 
@@ -53,7 +53,7 @@ export async function getById(id: number): Promise<Game> {
     return toGame(raw);
 }
 
-export async function create(game: GameResponse): Promise<Game> {
+export async function create(game: GameInput): Promise<Game> {
     const response = await apiFetch(`/api/games`, {
         method: "POST",
         headers: {
@@ -69,7 +69,7 @@ export async function create(game: GameResponse): Promise<Game> {
 }
 
 // The API answers 204 No Content on success, so there is no body to read.
-export async function update(game: GameResponse): Promise<void> {
+export async function update(game: GameInput): Promise<void> {
     const response = await apiFetch(`/api/games/${game.id}`, {
         method: "PUT",
         headers: {

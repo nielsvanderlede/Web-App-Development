@@ -10,22 +10,31 @@ public class GameService : IGameService
     private const int MinYear = 1900;
 
     private readonly IRepository<Game> _games;
+    private readonly IRepository<CollectionRecord> _collectionRecords;
 
-    public GameService(IRepository<Game> games)
+    public GameService(IRepository<Game> games, IRepository<CollectionRecord> collectionRecords)
     {
         _games = games;
+        _collectionRecords = collectionRecords;
     }
 
     public async Task<List<GameDto>> GetAllAsync()
     {
         var games = await _games.GetAllAsync();
-        return games.Select(ToDto).ToList();
+        var averages = (await _collectionRecords.FindAsync(record => record.Rating != null && !record.IsArchived))
+            .GroupBy(record => record.GameId)
+            .ToDictionary(records => records.Key, AverageRating);
+        return games.Select(game => ToDto(game, averages.GetValueOrDefault(game.Id))).ToList();
     }
 
     public async Task<GameDto?> GetByIdAsync(int id)
     {
         var game = await _games.GetByIdAsync(id);
-        return game is null ? null : ToDto(game);
+        if (game is null) return null;
+
+        var rated = await _collectionRecords.FindAsync(record =>
+            record.GameId == id && record.Rating != null && !record.IsArchived);
+        return ToDto(game, AverageRating(rated));
     }
 
     public async Task<GameDto> CreateAsync(CreateGameDto dto)
@@ -42,13 +51,13 @@ public class GameService : IGameService
             ImageUrl = dto.ImageUrl,
             MinPlayers = dto.MinPlayers,
             MaxPlayers = dto.MaxPlayers,
-            PlayingTime = dto.PlayingTime,
-            Rating = dto.Rating
+            PlayingTime = dto.PlayingTime
         };
 
         _games.Add(game);
         await _games.SaveChangesAsync();
-        return ToDto(game);
+        // Een nieuw spel zit nog in geen enkele collectie en heeft dus geen beoordeling.
+        return ToDto(game, averageRating: null);
     }
 
     public async Task<bool> DeleteAsync(int id)
@@ -77,7 +86,6 @@ public class GameService : IGameService
         game.MinPlayers = dto.MinPlayers;
         game.MaxPlayers = dto.MaxPlayers;
         game.PlayingTime = dto.PlayingTime;
-        game.Rating = dto.Rating;
 
         _games.Update(game);
         await _games.SaveChangesAsync();
@@ -118,7 +126,12 @@ public class GameService : IGameService
         }
     }
 
-    public static GameDto ToDto(Game game) => new()
+    // Berekend en nergens opgeslagen, dus altijd gelijk aan de records van dit moment.
+    // Average over int? geeft null als er geen beoordelingen zijn (geen 0).
+    private static double? AverageRating(IEnumerable<CollectionRecord> records) =>
+        records.Average(record => record.Rating);
+
+    private static GameDto ToDto(Game game, double? averageRating) => new()
     {
         Id = game.Id,
         Title = game.Title,
@@ -130,6 +143,6 @@ public class GameService : IGameService
         MinPlayers = game.MinPlayers,
         MaxPlayers = game.MaxPlayers,
         PlayingTime = game.PlayingTime,
-        Rating = game.Rating
+        AverageRating = averageRating
     };
 }

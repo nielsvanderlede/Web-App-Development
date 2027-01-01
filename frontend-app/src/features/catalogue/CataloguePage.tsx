@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { Game } from "../../types/Game";
+import type { Game, GameInput } from "../../types/Game";
 import TitleHeader from "../../components/TitleHeader";
 import Button from "../../components/Button";
 import SearchBar from "./SearchBar";
@@ -56,7 +56,7 @@ export default function CataloguePage() {
     }
 
     // Errors are rethrown on purpose: AddGameModal shows them next to the fields.
-    async function handleAddGame(newGame: Game) {
+    async function handleAddGame(newGame: GameInput) {
         const created = await gamesApi.create(newGame);
         setData((prev) => [...(prev ?? []), created]);
         return created;

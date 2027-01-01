@@ -56,7 +56,8 @@ function DashboardPage() {
     } = useFetch<Game[]>(
         async () => {
             const allGames = await gamesApi.getAll();
-            const topGames = allGames.sort((a, b) => b.rating - a.rating).slice(0, 3);
+            // Spellen zonder beoordeling komen achteraan.
+            const topGames = allGames.sort((a, b) => (b.averageRating ?? 0) - (a.averageRating ?? 0)).slice(0, 3);
             return topGames
         },
         []
