@@ -3,6 +3,7 @@ using GameShelf.Api.Dtos;
 using GameShelf.Api.Exceptions;
 using GameShelf.Api.Models;
 using GameShelf.Api.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameShelf.Api.Services;
 
@@ -22,73 +23,97 @@ public class CollectionRecordService : ICollectionRecordService
         _users = users;
     }
 
-    public async Task<List<CollectionRecordDto>> GetAllAsync()
-    {
-        var collectionRecords = await _collectionRecords.GetAllAsync();
-        return collectionRecords.Select(ToDto).ToList();
-    }
-
     public async Task<CollectionRecordDto?> GetByIdAsync(int id)
     {
-        var collectionRecord = await _collectionRecords.FindAsync(collectionRecord => collectionRecord.Id == id, collectionRecord => collectionRecord.Shelf);
-        return collectionRecord is null ? null : ToDto(collectionRecord[0]);
+        var collectionRecord = await _collectionRecords.GetByIdAsync(id, collectionRecord => collectionRecord.Shelf!);
+        return collectionRecord is null ? null : ToDto(collectionRecord);
     }
 
     public async Task<List<CollectionRecordDto>> GetMine(int userId)
     {
-        var collectionRecords = await _collectionRecords.FindAsync(collectionRecord => collectionRecord.UserId == userId, collectionRecord => collectionRecord.Shelf);
+        var collectionRecords = await _collectionRecords.FindAsync(collectionRecord => collectionRecord.UserId == userId, collectionRecord => collectionRecord.Shelf!);
         return collectionRecords.Select(ToDto).ToList();
     }
 
-    public async Task<CollectionRecordDto?> CreateAsync(CreateCollectionRecordDto dto)
+    public async Task<CollectionRecordDto> CreateAsync(int userId, CreateCollectionRecordDto dto)
     {
-        var shelf = await _shelves.FindAsync(shelf => shelf.Id == dto.ShelfId);
+        // Het token kan nog geldig zijn terwijl het account inmiddels verwijderd is.
+        if (await _users.GetByIdAsync(userId) is null)
+            throw new UnauthorizedException("Je account bestaat niet meer. Log opnieuw in.");
+
+        if (await _games.GetByIdAsync(dto.GameId) is null)
+            throw new ValidationFailedException(nameof(dto.GameId), "Dit spel bestaat niet.");
+
+        Shelf? shelf = null;
+        if (dto.ShelfId is not null)
+        {
+            shelf = await _shelves.GetByIdAsync(dto.ShelfId.Value);
+            if (shelf is null || shelf.UserId != userId)
+                throw new ValidationFailedException(nameof(dto.ShelfId), "Kies een van je eigen planken.");
+        }
 
         var collectionRecord = new CollectionRecord
         {
-            UserId = dto.UserId,
+            UserId = userId,
             GameId = dto.GameId,
-            ShelfId = dto.ShelfId,
-            Shelf = shelf[0],
-            Condition = (Condition)dto.Condition,
-            Status = (Status)dto.Status,
-            NumberOfPlays = dto.NumberOfPlays,
-            Note = dto.Note,
-            IsArchived = false
+            Shelf = shelf,
+            Condition = dto.Condition ?? Condition.NEW,
+            Status = Status.NotPlayed,
+            NumberOfPlays = 0,
+            // Note is verplicht in de database; geen notitie = lege tekst.
+            Note = dto.Note?.Trim() ?? string.Empty
         };
-
-        _collectionRecords.Add(collectionRecord);
-        await _collectionRecords.SaveChangesAsync();
+        await AddUniqueAsync(collectionRecord, "Dit spel zit al in je collectie.");
         return ToDto(collectionRecord);
     }
 
-    public async Task<CollectionRecordDto?> UpdateAsync(int id, UpdateCollectionRecordDto dto)
+    // null = onbekend record (404).
+    public async Task<CollectionRecordDto?> UpdateAsync(int id, int userId, UpdateCollectionRecordDto dto)
     {
-        var collectionRecords = await _collectionRecords.FindAsync(collectionRecord => collectionRecord.Id == id, collectionRecord => collectionRecord.Shelf);
-        var collectionRecord = collectionRecords[0];
+        var collectionRecord = await _collectionRecords.GetByIdAsync(id, collectionRecord => collectionRecord.Shelf!);
         if (collectionRecord is null) return null;
+        if (collectionRecord.UserId != userId)
+            throw new ForbiddenException("Alleen de eigenaar mag dit record wijzigen.");
 
-        collectionRecord.UserId = dto.UserId;
-        collectionRecord.GameId = dto.GameId;
-        collectionRecord.ShelfId = dto.ShelfId;
-        collectionRecord.Condition = dto.Condition;
-        collectionRecord.Status = dto.Status;
-        collectionRecord.NumberOfPlays = dto.NumberOfPlays;
-        collectionRecord.Note = dto.Note;
+        collectionRecord.Status = dto.Status!.Value;
+        collectionRecord.Rating = dto.Rating;
+        collectionRecord.Note = dto.Note?.Trim() ?? string.Empty;
 
         await _collectionRecords.SaveChangesAsync();
         return ToDto(collectionRecord);
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id, int userId)
     {
         var collectionRecord = await _collectionRecords.GetByIdAsync(id);
         if (collectionRecord is null) return false;
+        if (collectionRecord.UserId != userId)
+            throw new ForbiddenException("Alleen de eigenaar mag dit record verwijderen.");
 
         _collectionRecords.Delete(collectionRecord);
         await _collectionRecords.SaveChangesAsync();
 
         return true;
+    }
+
+    // Een lid heeft een spel maar één keer in de collectie (anders 409).
+    private async Task AddUniqueAsync(CollectionRecord collectionRecord, string duplicateMessage)
+    {
+        var existing = await _collectionRecords.FindAsync(other =>
+            other.UserId == collectionRecord.UserId && other.GameId == collectionRecord.GameId);
+        if (existing.Count > 0)
+            throw new ConflictException(nameof(CollectionRecord.GameId), duplicateMessage);
+
+        _collectionRecords.Add(collectionRecord);
+        try
+        {
+            await _collectionRecords.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 19 })
+        {
+            // Twee gelijktijdige verzoeken: de unieke index houdt de tweede tegen.
+            throw new ConflictException(nameof(CollectionRecord.GameId), duplicateMessage);
+        }
     }
 
     // De uitleenlijst (#114): alle collection records die niet gearchiveerd zijn, van alle leden, op titel.
@@ -126,14 +151,14 @@ public class CollectionRecordService : ICollectionRecordService
             GameId = game.Id,
             ShelfId = shelf.Id,
             Condition = dto.Condition!.Value,
-            Status = Status.NOT_PLAYED,
+            Status = Status.NotPlayed,
             NumberOfPlays = 0,
             // Note is verplicht in de database; geen notitie = lege tekst.
             Note = dto.Note?.Trim() ?? string.Empty,
             IsArchived = false
         };
-        _collectionRecords.Add(collectionRecord);
-        await _collectionRecords.SaveChangesAsync();
+        // Elk collection record staat al op de uitleenlijst, dus een spel dat je al hebt kun je niet nog eens aanbieden.
+        await AddUniqueAsync(collectionRecord, "Dit spel zit al in je collectie en staat dus al op de uitleenlijst.");
 
         return ToLendingBoxDto(collectionRecord, game, owner);
     }
@@ -157,6 +182,7 @@ public class CollectionRecordService : ICollectionRecordService
         Condition = collectionRecord.Condition,
         Status = collectionRecord.Status,
         NumberOfPlays = collectionRecord.NumberOfPlays,
+        Rating = collectionRecord.Rating,
         Note = collectionRecord.Note
     };
 
@@ -168,6 +194,7 @@ public class CollectionRecordService : ICollectionRecordService
         Condition = collectionRecord.Condition,
         Status = collectionRecord.Status,
         NumberOfPlays = collectionRecord.NumberOfPlays,
+        Rating = collectionRecord.Rating,
         Note = collectionRecord.Note
     };
 }

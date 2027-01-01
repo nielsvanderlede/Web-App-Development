@@ -59,7 +59,14 @@ POST {{baseUrl}}/api/collectionrecords/lending
 Authorization: Bearer {{member.response.body.$.token}}
 Content-Type: application/json
 
-{ "gameId": 2, "shelfId": 1, "condition": "GOOD_AS_NEW", "note": "Kaarten in sleeves", "userId": 5 }
+{ "gameId": 7, "shelfId": 1, "condition": "GOOD_AS_NEW", "note": "Kaarten in sleeves", "userId": 5 }
+
+### 8b. Een spel dat al in je collectie zit -> 409 "Dit spel zit al in je collectie en staat dus al op de uitleenlijst."
+POST {{baseUrl}}/api/collectionrecords/lending
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 2, "shelfId": 1, "condition": "GOOD_AS_NEW" }
 
 ### 9. Jan vraagt doos 1 aan (bestaand endpoint uit #113) -> 201
 POST {{baseUrl}}/api/boxes/1/requests

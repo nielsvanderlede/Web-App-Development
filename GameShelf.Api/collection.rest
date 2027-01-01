@@ -1,0 +1,167 @@
+### Collectie (#106) testen (VS Code REST Client of JetBrains HTTP Client)
+# Achter elke request staat de verwachte statuscode.
+#
+# Draai van boven naar beneden op een VERSE database (de verwachte codes gaan uit van de seed):
+#   gebruiker (id 1) heeft collection records 1 t/m 6 (spel 1 t/m 6); Jan (id 3) heeft een lege collectie en geen plank.
+
+@baseUrl = http://localhost:5001
+
+### 1a. Zonder token: ophalen -> 401
+GET {{baseUrl}}/api/collection
+
+### 1b. Zonder token: toevoegen -> 401
+POST {{baseUrl}}/api/collection
+Content-Type: application/json
+
+{ "gameId": 7 }
+
+### 1c. Zonder token: wijzigen -> 401
+PUT {{baseUrl}}/api/collection/1
+Content-Type: application/json
+
+{ "status": "Played" }
+
+### 1d. Zonder token: verwijderen -> 401
+DELETE {{baseUrl}}/api/collection/1
+
+### 2a. Inloggen als gebruiker (id 1) -> 200
+# @name member
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "gebruiker@gmail.com", "password": "wachtwoord" }
+
+### 2b. Inloggen als Jan (id 3) -> 200
+# @name jan
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "jan@gmail.com", "password": "wachtwoord" }
+
+### 3. Collectie van gebruiker -> 200: alleen de eigen zes records
+GET {{baseUrl}}/api/collection
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 4. Collectie van Jan -> 200: []
+GET {{baseUrl}}/api/collection
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 5. Spel toevoegen -> 201: NotPlayed, 0 keer gespeeld, geen beoordeling.
+#    userId, status, numberOfPlays en rating in de body worden genegeerd.
+# @name created
+POST {{baseUrl}}/api/collection
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 1, "note": "Cadeau gekregen", "userId": 1, "status": "Played", "numberOfPlays": 9, "rating": 5 }
+
+### 6. Hetzelfde spel nog een keer -> 409 { "GameId": ["Dit spel zit al in je collectie."] }
+POST {{baseUrl}}/api/collection
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 1 }
+
+### 7a. Zonder spel -> 400 { "GameId": ["Kies een spel."] }
+POST {{baseUrl}}/api/collection
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{}
+
+### 7b. Spel dat niet in de catalogus staat -> 400 { "GameId": ["Dit spel bestaat niet."] }
+POST {{baseUrl}}/api/collection
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 9999 }
+
+### 7c. Plank van een ander lid -> 400 { "ShelfId": ["Kies een van je eigen planken."] }
+POST {{baseUrl}}/api/collection
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 2, "shelfId": 1 }
+
+### 8. Status, beoordeling en notitie wijzigen -> 200
+PUT {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Played", "rating": 5, "note": "Erg leuk" }
+
+### 9a. Beoordeling 0 -> 400 { "Rating": ["Beoordeling moet tussen 1 en 5 liggen."] }
+PUT {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Played", "rating": 0 }
+
+### 9b. Beoordeling 6 -> 400
+PUT {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Played", "rating": 6 }
+
+### 9c. Beoordeling 1 (ondergrens) -> 200
+PUT {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Played", "rating": 1, "note": "Erg leuk" }
+
+### 9d. Lege beoordeling -> 200: rating is weer null
+PUT {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "InProgress", "rating": null, "note": "Erg leuk" }
+
+### 10a. Zonder status -> 400 { "Status": ["Kies een status."] }
+PUT {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "rating": 3 }
+
+### 10b. Onbekende status -> 400
+PUT {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Finished" }
+
+### 11a. Record van een ander lid wijzigen -> 403
+PUT {{baseUrl}}/api/collection/1
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Played", "note": "Niet van mij" }
+
+### 11b. Record van een ander lid verwijderen -> 403
+DELETE {{baseUrl}}/api/collection/1
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 12a. Onbekend record wijzigen -> 404
+PUT {{baseUrl}}/api/collection/9999
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Played" }
+
+### 12b. Onbekend record verwijderen -> 404
+DELETE {{baseUrl}}/api/collection/9999
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 13a. Eigen record verwijderen -> 204
+DELETE {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 13b. Collectie van Jan -> 200: weer leeg
+GET {{baseUrl}}/api/collection
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 14. Collectie van gebruiker -> 200: nog steeds zes records, record 1 ongewijzigd
+GET {{baseUrl}}/api/collection
+Authorization: Bearer {{member.response.body.$.token}}

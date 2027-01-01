@@ -78,7 +78,7 @@ public class ShelfService : IShelfService
         CollectionRecords = shelf.CollectionRecords.Select(CollectionRecordService.ToCollectionRecordListDto).ToList()
     };
 
-    public static CollectionRecordShelfDto ToCollectionRecordShelfDto(Shelf shelf) => new()
+    public static CollectionRecordShelfDto? ToCollectionRecordShelfDto(Shelf? shelf) => shelf is null ? null : new()
     {
         Id = shelf.Id,
         Title = shelf.Title,
