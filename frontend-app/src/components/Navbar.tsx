@@ -54,6 +54,10 @@ export default function Navbar() {
                         <NavLink className="nav-link" to="/lending"> Uitlenen</NavLink>
                     </li>
                     <li className="nav-li">
+                        <i className="fa-solid fa-right-left"></i>
+                        <NavLink className="nav-link" to="/trading"> Ruilen</NavLink>
+                    </li>
+                    <li className="nav-li">
                         <i className="fa-solid fa-dice"></i>
                         <NavLink className="nav-link" to="/sessions"> Sessies</NavLink>
                     </li>
