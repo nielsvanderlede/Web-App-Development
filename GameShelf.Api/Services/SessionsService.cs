@@ -132,10 +132,14 @@ public class SessionService : ISessionService
         }
     }
 
-    public async Task<SessionDto?> UpdateAsync(int id, UpdateSessionDto dto)
+    // Alleen de host wijzigt een sessie (anders 403).
+    public async Task<SessionDto?> UpdateAsync(int id, UpdateSessionDto dto, int currentUserId)
     {
         var session = await _sessions.GetByIdAsync(id);
         if (session is null) return null;
+
+        if (session.HostId != currentUserId)
+            throw new ForbiddenException("Alleen de host kan deze sessie wijzigen.");
 
         // De nieuwe organisator moet een bevestigde deelnemer van deze sessie zijn.
         var hostIsConfirmed = (await _signUps.FindAsync(s =>
@@ -160,6 +164,20 @@ public class SessionService : ISessionService
         session.HostId = dto.HostId;
         session.Status = dto.Status;
 
+        await _sessions.SaveChangesAsync();
+        return ToDto(session);
+    }
+
+    // De host of een commissielid annuleert een sessie (anders 403). null = onbekende sessie (404).
+    public async Task<SessionDto?> CancelAsync(int id, int currentUserId, bool isCommittee)
+    {
+        var session = await _sessions.GetByIdAsync(id);
+        if (session is null) return null;
+
+        if (session.HostId != currentUserId && !isCommittee)
+            throw new ForbiddenException("Alleen de host of een commissielid kan deze sessie annuleren.");
+
+        session.Status = StatusTypes.ARCHIVED;
         await _sessions.SaveChangesAsync();
         return ToDto(session);
     }

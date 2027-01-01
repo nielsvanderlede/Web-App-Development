@@ -6,6 +6,7 @@ type UserResponse = {
     name: string;
     email: string;
     role: string;
+    isCommittee: boolean;
 };
 
 // What POST /api/users/login answers: the token plus who we are.
@@ -41,7 +42,8 @@ function toUser(raw: UserResponse): User {
         id: raw.id,
         name: raw.name,
         email: raw.email,
-        role: raw.role
+        role: raw.role,
+        isCommittee: raw.isCommittee
     };
 }
 

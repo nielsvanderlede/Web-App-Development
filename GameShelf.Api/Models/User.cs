@@ -18,4 +18,8 @@ public class User : IEntity
 
     // Nieuwe gebruikers zijn altijd lid; een manager wordt alleen via de database/seed aangemaakt.
     public string Role { get; set; } = Roles.Member;
+
+    // Commissieleden zijn gewone leden met extra rechten; dit staat los van Role.
+    // Net als manager alleen via de database/seed in te stellen, nooit via de API.
+    public bool IsCommittee { get; set; }
 }

@@ -23,6 +23,7 @@ public record UserDto
 
     // Alleen zodat de frontend knoppen kan verbergen; de server controleert de rol uit het token.
     public string Role { get; set; } = string.Empty;
+    public bool IsCommittee { get; set; }
 }
 
 public record CreateUserDto
