@@ -18,6 +18,17 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Een lid heeft een spel maar één keer in de collectie.
+        modelBuilder.Entity<CollectionRecord>()
+            .HasIndex(record => new { record.UserId, record.GameId })
+            .IsUnique();
+
+        // ShelfId is optioneel, maar een plank verwijderen haalt de records op die plank nog steeds mee weg.
+        modelBuilder.Entity<CollectionRecord>()
+            .HasOne(record => record.Shelf)
+            .WithMany(shelf => shelf.CollectionRecords)
+            .OnDelete(DeleteBehavior.Cascade);
+
         modelBuilder.Entity<Wish>()
             .HasIndex(wish => new { wish.UserId, wish.GameId })
             .IsUnique()

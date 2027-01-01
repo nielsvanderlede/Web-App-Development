@@ -39,17 +39,13 @@ export default function CollectionRecordPage() {
         event.preventDefault();
 
         const collectionRecordData: UpdateCollectionRecordData = {
-            userId: collectionRecord!.userId,
-            gameId: collectionRecord!.gameId,
-            shelfId: collectionRecord!.shelf.id,
-            condition: collectionRecord!.condition,
             status: collectionRecord!.status,
-            numberOfPlays: collectionRecord!.numberOfPlays,
+            rating: collectionRecord!.rating,
             note: newNote
         };
 
         try {
-            collectionRecordsApi.update(collectionRecord!.id, collectionRecordData)
+            await collectionRecordsApi.update(collectionRecord!.id, collectionRecordData)
             setCollectionRecord({ ...collectionRecord!, note: newNote });
             setSaveError(null);
         } catch (err) {
@@ -58,8 +54,13 @@ export default function CollectionRecordPage() {
     }
 
     async function deleteCollectionRecord() {
-        await collectionRecordsApi.deleteCollectionRecord(Number(id));
-        navigate(`/shelf/${collectionRecord?.shelf.id}`)
+        try {
+            await collectionRecordsApi.deleteCollectionRecord(Number(id));
+        } catch (err) {
+            setSaveError(errorMessage(err, "Het spel kon niet worden verwijderd"));
+            return;
+        }
+        navigate(collectionRecord?.shelf ? `/shelf/${collectionRecord.shelf.id}` : "/collection");
     }
 
     return (

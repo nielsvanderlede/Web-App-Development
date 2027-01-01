@@ -15,7 +15,7 @@ namespace GameShelf.Api.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("GameShelf.Api.Models.CollectionRecord", b =>
                 {
@@ -39,7 +39,10 @@ namespace GameShelf.Api.Migrations
                     b.Property<int>("NumberOfPlays")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("ShelfId")
+                    b.Property<int?>("Rating")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ShelfId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Status")
@@ -52,7 +55,8 @@ namespace GameShelf.Api.Migrations
 
                     b.HasIndex("ShelfId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "GameId")
+                        .IsUnique();
 
                     b.ToTable("CollectionRecords");
                 });
@@ -336,8 +340,7 @@ namespace GameShelf.Api.Migrations
                     b.HasOne("GameShelf.Api.Models.Shelf", "Shelf")
                         .WithMany("CollectionRecords")
                         .HasForeignKey("ShelfId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("GameShelf.Api.Models.User", "User")
                         .WithMany()

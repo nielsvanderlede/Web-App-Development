@@ -9,10 +9,12 @@ public record CollectionRecordDto
     public int Id { get; set; }
     public int UserId {  get; set; }
     public int GameId { get; set; }
-    public CollectionRecordShelfDto Shelf { get; set; }
+    // null = het spel staat niet op een plank.
+    public CollectionRecordShelfDto? Shelf { get; set; }
     public Condition Condition { get; set; }
     public Status Status { get; set; }
     public int NumberOfPlays { get; set; }
+    public int? Rating { get; set; }
     public string Note { get; set; }
     public bool IsArchived { get; set; }
 }
@@ -25,30 +27,34 @@ public record CollectionRecordListDto
     public Condition Condition { get; set; }
     public Status Status { get; set; }
     public int NumberOfPlays { get; set; }
+    public int? Rating { get; set; }
     public string Note { get; set; }
     public bool IsArchived { get; set; }
 }
 
+// Een spel toevoegen aan je collectie. Geen UserId, Status of NumberOfPlays:
+// de eigenaar komt uit het token en een nieuw record is altijd NotPlayed en 0 keer gespeeld.
 public record CreateCollectionRecordDto
 {
-    public int UserId { get; set; }
-    public int GameId { get; set; }
-    public int ShelfId { get; set; }
-    public int Condition { get; set; }
-    public int Status { get; set; }
-    public int NumberOfPlays { get; set; }
-    public string Note { get; set; }
+    [Range(1, int.MaxValue, ErrorMessage = "Kies een spel.")]
+    public int GameId { get; init; }
+    public int? ShelfId { get; init; }
+    [EnumDataType(typeof(Condition), ErrorMessage = "Kies een geldige staat.")]
+    public Condition? Condition { get; init; }
+    [StringLength(500, ErrorMessage = "Notitie mag maximaal 500 tekens zijn.")]
+    public string? Note { get; init; }
 }
 
+// Vervangt status, beoordeling en notitie; een weggelaten beoordeling of notitie wordt dus leeg.
 public record UpdateCollectionRecordDto
 {
-    public int UserId { get; set; }
-    public int GameId { get; set; }
-    public int ShelfId { get; set; }
-    public Condition Condition { get; set; }
-    public Status Status { get; set; }
-    public int NumberOfPlays { get; set; }
-    public string Note { get; set; }
+    // Nullable + Required: zonder status in de body een 400, in plaats van stilletjes NotPlayed (0).
+    [Required(ErrorMessage = "Kies een status."), EnumDataType(typeof(Status), ErrorMessage = "Kies een geldige status.")]
+    public Status? Status { get; init; }
+    [Range(1, 5, ErrorMessage = "Beoordeling moet tussen 1 en 5 liggen.")]
+    public int? Rating { get; init; }
+    [StringLength(500, ErrorMessage = "Notitie mag maximaal 500 tekens zijn.")]
+    public string? Note { get; init; }
 }
 
 // Een doos op de uitleenlijst (#114): een collection record met het spel en de eigenaar erbij.

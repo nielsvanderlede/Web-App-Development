@@ -342,7 +342,7 @@ public static class SeedData
                 GameId = 1,
                 ShelfId = 1,
                 Condition = Condition.NEW,
-                Status = Status.NOT_PLAYED,
+                Status = Status.NotPlayed,
                 NumberOfPlays = 0,
                 Note = "Note 1"
             },
@@ -352,7 +352,7 @@ public static class SeedData
                 GameId = 2,
                 ShelfId = 2,
                 Condition = Condition.NEW,
-                Status = Status.NOT_PLAYED,
+                Status = Status.NotPlayed,
                 NumberOfPlays = 0,
                 Note = "Note 2"
             },
@@ -362,7 +362,7 @@ public static class SeedData
                 GameId = 3,
                 ShelfId = 3,
                 Condition = Condition.GOOD_AS_NEW,
-                Status = Status.IN_PROGRESS,
+                Status = Status.InProgress,
                 NumberOfPlays = 0,
                 Note = "Note 3"
             },
@@ -372,7 +372,7 @@ public static class SeedData
                 GameId = 4,
                 ShelfId = 4,
                 Condition = Condition.GOOD_AS_NEW,
-                Status = Status.IN_PROGRESS,
+                Status = Status.InProgress,
                 NumberOfPlays = 0,
                 Note = "Note 4"
             },
@@ -382,7 +382,7 @@ public static class SeedData
                 GameId = 5,
                 ShelfId = 5,
                 Condition = Condition.BAD,
-                Status = Status.PLAYED,
+                Status = Status.Played,
                 NumberOfPlays = 0,
                 Note = "Note 5"
             },
@@ -392,7 +392,7 @@ public static class SeedData
                 GameId = 6,
                 ShelfId = 6,
                 Condition = Condition.BAD,
-                Status = Status.PLAYED,
+                Status = Status.Played,
                 NumberOfPlays = 0,
                 Note = "Note 6"
             }

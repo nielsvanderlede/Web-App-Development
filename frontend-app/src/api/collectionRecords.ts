@@ -1,17 +1,18 @@
 import type { Condition, Status } from "../features/collection/collectionRecordEnums";
 import type { CollectionRecord } from "../types/CollectionRecord";
 import type { Shelf } from "../types/Shelf";
-import { apiFetch, baseUrl, errorFromResponse } from "./http";
+import { apiFetch, errorFromResponse } from "./http";
 
 // A collectionRecord the way the server sends it.
 export type CollectionRecordResponse = {
     id: number
     userId: number
     gameId: number
-    shelf: Shelf
+    shelf: Shelf | null
     condition: Condition
     status: Status
     numberOfPlays: number
+    rating: number | null
     note: string
 };
 
@@ -25,13 +26,10 @@ export type CreateCollectionRecordData = {
     note: string
 }
 
+// The server replaces all three fields, so always send the current rating and note along.
 export type UpdateCollectionRecordData = {
-    userId: number
-    gameId: number
-    shelfId: number
-    condition: Condition
     status: Status
-    numberOfPlays: number
+    rating: number | null
     note: string
 }
 
@@ -46,22 +44,13 @@ export function toCollectionRecord(raw: CollectionRecordResponse): CollectionRec
         condition: raw.condition,
         status: raw.status,
         numberOfPlays: raw.numberOfPlays,
+        rating: raw.rating,
         note: raw.note
     };
 }
 
-export async function getAll(): Promise<CollectionRecord[]> {
-    const response = await fetch(`${baseUrl}/api/collectionrecords`);
-
-    if (!response.ok) {
-        throw await errorFromResponse(response);
-    }
-    const raw: CollectionRecordResponse[] = await response.json();
-    return raw.map(toCollectionRecord);
-}
-
 export async function getById(id: number): Promise<CollectionRecord> {
-    const response = await fetch(`${baseUrl}/api/collectionrecords/${id}`);
+    const response = await apiFetch(`/api/collectionrecords/${id}`);
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
@@ -76,8 +65,9 @@ export async function getMine(): Promise<CollectionRecord[]> {
     return await response.json() as CollectionRecord[];
 }
 
+// The owner is the logged-in user (from the token); a new record always starts as not played.
 export async function create(collectionRecord: CreateCollectionRecordData): Promise<CollectionRecord> {
-    const response = await fetch(`${baseUrl}/api/collectionrecords`, {
+    const response = await apiFetch(`/api/collection`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -92,7 +82,7 @@ export async function create(collectionRecord: CreateCollectionRecordData): Prom
 }
 
 export async function update(id:number, collectionRecord: UpdateCollectionRecordData): Promise<CollectionRecord> {
-    const response = await fetch(`${baseUrl}/api/collectionrecords/${id}`, {
+    const response = await apiFetch(`/api/collection/${id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -109,7 +99,7 @@ export async function update(id:number, collectionRecord: UpdateCollectionRecord
 
 // The API answers 204 No Content on success, so there is no body to read.
 export async function deleteCollectionRecord(id: number): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/collectionrecords/${id}`, {
+    const response = await apiFetch(`/api/collection/${id}`, {
         method: "DELETE",
     });
     if (!response.ok) {

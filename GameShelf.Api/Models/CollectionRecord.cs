@@ -12,9 +12,9 @@ public enum Condition
 
 public enum Status
 {
-    NOT_PLAYED,
-    IN_PROGRESS,
-    PLAYED
+    NotPlayed,
+    InProgress,
+    Played
 }
 
 public class CollectionRecord : IEntity
@@ -27,16 +27,18 @@ public class CollectionRecord : IEntity
     public User User { get; set; } = null!;
 
     public int GameId { get; set; }
-    [ForeignKey(nameof(GameId))]
 
-    public int ShelfId { get; set; }
+    // Optioneel: een spel kan in de collectie zitten zonder op een plank te staan.
+    public int? ShelfId { get; set; }
     [ForeignKey(nameof(ShelfId))]
     [InverseProperty(nameof(Shelf.CollectionRecords))]
-    public Shelf Shelf { get; set; }
+    public Shelf? Shelf { get; set; }
 
     public Condition Condition { get; set; }
     public Status Status { get; set; }
     public int NumberOfPlays { get; set; }
+    // Leeg = nog geen beoordeling, anders 1 t/m 5.
+    public int? Rating { get; set; }
     public string Note { get; set; }
 
     // Soft delete: een gearchiveerde doos staat niet meer op de uitleenlijst,
