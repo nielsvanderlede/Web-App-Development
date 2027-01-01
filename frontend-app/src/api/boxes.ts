@@ -15,6 +15,7 @@ type BoxResponse = {
     };
     condition: BoxCondition;
     note: string;
+    isAvailable: boolean;
 };
 
 // No owner: the server takes the owner from the token.
@@ -41,9 +42,7 @@ function toBox(raw: BoxResponse): Box {
         },
         condition: raw.condition,
         note: raw.note,
-        // TODO(#116): the API does not say yet whether a box is lent out; that comes with starting a loan (#116).
-        // Read the field from the response here then (e.g. raw.isAvailable). Until then every box is available.
-        isAvailable: true,
+        isAvailable: raw.isAvailable,
     };
 }
 

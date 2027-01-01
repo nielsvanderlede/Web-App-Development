@@ -12,14 +12,16 @@ public class CollectionRecordService : ICollectionRecordService
     private readonly IRepository<Shelf> _shelves;
     private readonly IRepository<Game> _games;
     private readonly IRepository<User> _users;
+    private readonly IRepository<Loan> _loans;
 
     public CollectionRecordService(IRepository<CollectionRecord> collectionRecords, IRepository<Shelf> shelves,
-        IRepository<Game> games, IRepository<User> users)
+        IRepository<Game> games, IRepository<User> users, IRepository<Loan> loans)
     {
         _collectionRecords = collectionRecords;
         _shelves = shelves;
         _games = games;
         _users = users;
+        _loans = loans;
     }
 
     public async Task<List<CollectionRecordDto>> GetAllAsync()
@@ -97,10 +99,11 @@ public class CollectionRecordService : ICollectionRecordService
         var collectionRecords = await _collectionRecords.FindAsync(collectionRecord => !collectionRecord.IsArchived);
         var games = (await _games.GetAllAsync()).ToDictionary(game => game.Id);
         var users = (await _users.GetAllAsync()).ToDictionary(user => user.Id);
+        var lentIds = (await _loans.FindAsync(loan => loan.ReturnedOn == null)).Select(loan => loan.CollectionRecordId).ToHashSet();
         return collectionRecords
             // GameId is geen foreign key: sla een doos over waarvan het spel verwijderd is, in plaats van een 500.
             .Where(collectionRecord => games.ContainsKey(collectionRecord.GameId))
-            .Select(collectionRecord => ToLendingBoxDto(collectionRecord, games[collectionRecord.GameId], users[collectionRecord.UserId]))
+            .Select(collectionRecord => ToLendingBoxDto(collectionRecord, games[collectionRecord.GameId], users[collectionRecord.UserId], isAvailable: !lentIds.Contains(collectionRecord.Id)))
             .OrderBy(box => box.Game.Title)
             .ThenBy(box => box.Id)
             .ToList();
@@ -135,17 +138,18 @@ public class CollectionRecordService : ICollectionRecordService
         _collectionRecords.Add(collectionRecord);
         await _collectionRecords.SaveChangesAsync();
 
-        return ToLendingBoxDto(collectionRecord, game, owner);
+        return ToLendingBoxDto(collectionRecord, game, owner, isAvailable: true);
     }
 
     // Van de eigenaar alleen id en naam (geen e-mail).
-    private static LendingBoxDto ToLendingBoxDto(CollectionRecord collectionRecord, Game game, User owner) => new()
+    private static LendingBoxDto ToLendingBoxDto(CollectionRecord collectionRecord, Game game, User owner, bool isAvailable) => new()
     {
         Id = collectionRecord.Id,
         Game = new LendingGameDto { Id = game.Id, Title = game.Title, ImageUrl = game.ImageUrl },
         Owner = new BoxOwnerDto { Id = owner.Id, Name = owner.Name },
         Condition = collectionRecord.Condition,
-        Note = collectionRecord.Note
+        Note = collectionRecord.Note,
+        IsAvailable = isAvailable
     };
 
     private static CollectionRecordDto ToDto(CollectionRecord collectionRecord) => new()

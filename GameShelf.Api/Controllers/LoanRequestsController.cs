@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GameShelf.Api.Controllers;
 
-// Leenaanvragen doen (#113) en goedkeuren/afwijzen (#115). Lening starten (#116) komt later.
+// Leenaanvragen doen (#113) en goedkeuren/afwijzen (#115). Lening starten (#116) staat in LoansController.
 [ApiController]
 [Authorize]
 [Route("api/[controller]")]

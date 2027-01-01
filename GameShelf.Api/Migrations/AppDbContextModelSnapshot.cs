@@ -15,7 +15,7 @@ namespace GameShelf.Api.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("GameShelf.Api.Models.CollectionRecord", b =>
                 {
@@ -102,6 +102,47 @@ namespace GameShelf.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Games");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.Loan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BorrowerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CollectionRecordId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsExtended")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("LoanRequestId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly?>("ReturnedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BorrowerId");
+
+                    b.HasIndex("CollectionRecordId")
+                        .IsUnique()
+                        .HasFilter("ReturnedOn IS NULL");
+
+                    b.HasIndex("LoanRequestId")
+                        .IsUnique();
+
+                    b.ToTable("Loans");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.LoanRequest", b =>
@@ -348,6 +389,33 @@ namespace GameShelf.Api.Migrations
                     b.Navigation("Shelf");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("GameShelf.Api.Models.Loan", b =>
+                {
+                    b.HasOne("GameShelf.Api.Models.User", "Borrower")
+                        .WithMany()
+                        .HasForeignKey("BorrowerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameShelf.Api.Models.CollectionRecord", "CollectionRecord")
+                        .WithMany()
+                        .HasForeignKey("CollectionRecordId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameShelf.Api.Models.LoanRequest", "LoanRequest")
+                        .WithMany()
+                        .HasForeignKey("LoanRequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Borrower");
+
+                    b.Navigation("CollectionRecord");
+
+                    b.Navigation("LoanRequest");
                 });
 
             modelBuilder.Entity("GameShelf.Api.Models.LoanRequest", b =>

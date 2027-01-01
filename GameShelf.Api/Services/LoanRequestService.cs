@@ -107,7 +107,7 @@ public class LoanRequestService : ILoanRequestService
     }
 
     // Goedkeuren wijst alle andere openstaande aanvragen op dezelfde doos af.
-    // Een lening starten hoort bij #116; goedkeuren maakt nog geen lening aan.
+    // Goedkeuren maakt nog geen lening aan; dat doet LoanService als de doos van hand wisselt (#116).
     // null = onbekende aanvraag (404).
     public async Task<IncomingLoanRequestDto?> ApproveAsync(int requestId, int currentUserId)
     {

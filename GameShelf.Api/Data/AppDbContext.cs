@@ -15,6 +15,7 @@ public class AppDbContext : DbContext
     public DbSet<CollectionRecord> CollectionRecords => Set<CollectionRecord>();
     public DbSet<SignUp> SignUps => Set<SignUp>();
     public DbSet<LoanRequest> LoanRequests => Set<LoanRequest>();
+    public DbSet<Loan> Loans => Set<Loan>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -31,5 +32,16 @@ public class AppDbContext : DbContext
             .HasIndex(request => new { request.CollectionRecordId, request.UserId })
             .IsUnique()
             .HasFilter("Status = 0");
+
+        // Maximaal één lopende lening per doos.
+        modelBuilder.Entity<Loan>()
+            .HasIndex(loan => loan.CollectionRecordId)
+            .IsUnique()
+            .HasFilter("ReturnedOn IS NULL");
+
+        // Een aanvraag levert hooguit één lening op, ook nadat de doos terug is.
+        modelBuilder.Entity<Loan>()
+            .HasIndex(loan => loan.LoanRequestId)
+            .IsUnique();
     }
 }

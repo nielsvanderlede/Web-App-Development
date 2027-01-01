@@ -1,0 +1,130 @@
+### Lening starten bij overdracht (#116) testen (VS Code REST Client)
+# Achter elke request staat de verwachte statuscode.
+#
+# Draai van boven naar beneden op een VERSE database (de verwachte codes gaan uit van de seed):
+#   gebruiker (id 1) heeft alle dozen (1 t/m 6); er zijn nog geen aanvragen of leningen.
+# De datums worden berekend vanaf vandaag; MaxLoanDays staat op 14 (appsettings.json).
+
+@baseUrl = http://localhost:5001
+@today = {{$localDatetime 'YYYY-MM-DD'}}
+@lastDay = {{$localDatetime 'YYYY-MM-DD' 14 d}}
+@dayTooLate = {{$localDatetime 'YYYY-MM-DD' 15 d}}
+
+### 1. Zonder token: lening starten -> 401
+POST {{baseUrl}}/api/loanrequests/1/loan
+Content-Type: application/json
+
+{ "dueDate": "{{lastDay}}" }
+
+### 2a. Inloggen als gebruiker (id 1, eigenaar van de dozen)
+# @name owner
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "gebruiker@gmail.com", "password": "wachtwoord" }
+
+### 2b. Inloggen als Jan (id 3)
+# @name jan
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "jan@gmail.com", "password": "wachtwoord" }
+
+### 2c. Inloggen als Kees (id 4)
+# @name kees
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "kees@gmail.com", "password": "wachtwoord" }
+
+### 3. Jan vraagt doos 1 aan -> 201
+# @name a
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 4. Nog niet goedgekeurd -> 400 "Alleen een goedgekeurde aanvraag kan een lening worden."
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/loan
+Authorization: Bearer {{owner.response.body.$.token}}
+Content-Type: application/json
+
+{ "dueDate": "{{lastDay}}" }
+
+### 5. Eigenaar keurt de aanvraag goed -> 200
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/approve
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 6a. De lener (Jan) start de lening zelf -> 403
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/loan
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "dueDate": "{{lastDay}}" }
+
+### 6b. Een ander lid (Kees) start de lening -> 403
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/loan
+Authorization: Bearer {{kees.response.body.$.token}}
+Content-Type: application/json
+
+{ "dueDate": "{{lastDay}}" }
+
+### 7. Onbekende aanvraag -> 404
+POST {{baseUrl}}/api/loanrequests/9999/loan
+Authorization: Bearer {{owner.response.body.$.token}}
+Content-Type: application/json
+
+{ "dueDate": "{{lastDay}}" }
+
+### 8a. Zonder inleverdatum -> 400 "Kies een inleverdatum."
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/loan
+Authorization: Bearer {{owner.response.body.$.token}}
+Content-Type: application/json
+
+{}
+
+### 8b. Inleverdatum op de startdatum (vandaag) -> 400
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/loan
+Authorization: Bearer {{owner.response.body.$.token}}
+Content-Type: application/json
+
+{ "dueDate": "{{today}}" }
+
+### 8c. Een dag na de grens (vandaag + 15) -> 400
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/loan
+Authorization: Bearer {{owner.response.body.$.token}}
+Content-Type: application/json
+
+{ "dueDate": "{{dayTooLate}}" }
+
+### 9. Precies op de grens (vandaag + 14) -> 201; startdatum vandaag, isExtended false, returnedOn null
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/loan
+Authorization: Bearer {{owner.response.body.$.token}}
+Content-Type: application/json
+
+{ "dueDate": "{{lastDay}}" }
+
+### 10. Dezelfde aanvraag nog een keer -> 400 "Deze doos is al uitgeleend."
+POST {{baseUrl}}/api/loanrequests/{{a.response.body.$.id}}/loan
+Authorization: Bearer {{owner.response.body.$.token}}
+Content-Type: application/json
+
+{ "dueDate": "{{lastDay}}" }
+
+### 11a. Kees vraagt de uitgeleende doos 1 aan -> 201
+# @name b
+POST {{baseUrl}}/api/boxes/1/requests
+Authorization: Bearer {{kees.response.body.$.token}}
+
+### 11b. Eigenaar keurt goed -> 200
+POST {{baseUrl}}/api/loanrequests/{{b.response.body.$.id}}/approve
+Authorization: Bearer {{owner.response.body.$.token}}
+
+### 11c. Tweede lening op de uitgeleende doos -> 400 "Deze doos is al uitgeleend."
+POST {{baseUrl}}/api/loanrequests/{{b.response.body.$.id}}/loan
+Authorization: Bearer {{owner.response.body.$.token}}
+Content-Type: application/json
+
+{ "dueDate": "{{lastDay}}" }
+
+### 12. Uitleenlijst -> 200: doos 1 heeft isAvailable false, de andere true
+GET {{baseUrl}}/api/collectionrecords/lending
+Authorization: Bearer {{owner.response.body.$.token}}

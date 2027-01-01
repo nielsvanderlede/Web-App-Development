@@ -60,6 +60,8 @@ public record LendingBoxDto
     public BoxOwnerDto Owner { get; init; } = null!;
     public Condition Condition { get; init; }
     public string Note { get; init; } = string.Empty;
+    // false = uitgeleend: er is een lening waarvan de doos nog niet terug is.
+    public bool IsAvailable { get; init; }
 }
 
 public record LendingGameDto
