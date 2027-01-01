@@ -1,0 +1,11 @@
+.rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.value {
+    margin-left: 4px;
+}

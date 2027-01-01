@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
-import type { Game } from "../../types/Game";
+import type { GameInput } from "../../types/Game";
 import { ApiError } from "../../api/http";
 import Button from "../../components/Button";
 import styles from "./AddGameModal.module.css";
@@ -8,7 +8,7 @@ import styles from "./AddGameModal.module.css";
 interface AddGameModalProps {
     isOpen: boolean;
     onClose: () => void;
-    onAddGame: (game: Game) => Promise<unknown>;
+    onAddGame: (game: GameInput) => Promise<unknown>;
     categories: readonly string[];
 }
 
@@ -28,7 +28,6 @@ export default function AddGameModal({
     const [minPlayers, setMinPlayers] = useState(2);
     const [maxPlayers, setMaxPlayers] = useState(4);
     const [playingTime, setPlayingTime] = useState("30-60 min");
-    const [rating, setRating] = useState(4);
     const [imageUrl, setImageUrl] = useState("");
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [formError, setFormError] = useState("");
@@ -57,7 +56,6 @@ export default function AddGameModal({
         if (maxPlayers < minPlayers) {
             found.maxPlayers = "Maximum aantal spelers mag niet lager zijn dan het minimum.";
         }
-        if (rating < 1 || rating > 5) found.rating = "Beoordeling moet tussen 1 en 5 liggen.";
         return found;
     }
 
@@ -69,7 +67,7 @@ export default function AddGameModal({
         setErrors(found);
         if (Object.keys(found).length > 0) return;
 
-        const newGame: Game = {
+        const newGame: GameInput = {
             id: String(Date.now()),
             title: title.trim(),
             description: description.trim(),
@@ -79,7 +77,6 @@ export default function AddGameModal({
             minPlayers: Number(minPlayers),
             maxPlayers: Number(maxPlayers),
             playingTime: playingTime || "30-60 min",
-            rating: Number(rating),
             imageUrl: imageUrl.trim() || "/assets/images/games/catan.jpg",
         };
 
@@ -227,32 +224,17 @@ export default function AddGameModal({
                         </div>
                     </div>
 
-                    <div className={styles.formRow}>
-                        <div className={styles.formGroup}>
-                            <label htmlFor="playingTime">Speelduur</label>
-                            <input
-                                id="playingTime"
+                    <div className={styles.formGroup}>
+                        <label htmlFor="playingTime">Speelduur</label>
+                        <input
+                            id="playingTime"
                             maxLength={50}
-                                type="text"
-                                placeholder="Bijv. 30-45 min"
-                                value={playingTime}
-                                onChange={(e) => setPlayingTime(e.target.value)}
-                            />
+                            type="text"
+                            placeholder="Bijv. 30-45 min"
+                            value={playingTime}
+                            onChange={(e) => setPlayingTime(e.target.value)}
+                        />
                         {errors.playingTime && <span className={styles.errorText}>{errors.playingTime}</span>}
-                        </div>
-                        <div className={styles.formGroup}>
-                            <label htmlFor="rating">Beoordeling (1-5)</label>
-                            <input
-                                id="rating"
-                                type="number"
-                                min={1}
-                                max={5}
-                                value={rating}
-                                onChange={(e) => setRating(Number(e.target.value))}
-                            />
-                        {errors.rating && <span className={styles.errorText}>{errors.rating}</span>}
-                        </div>
-
                     </div>
 
                     <div className={styles.formGroup}>

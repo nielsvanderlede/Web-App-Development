@@ -1,0 +1,109 @@
+### Gemiddelde beoordeling van een spel (#111) testen (VS Code REST Client of JetBrains HTTP Client)
+# Achter elke request staat de verwachte uitkomst.
+#
+# Draai van boven naar beneden op een VERSE database (de verwachte waarden gaan uit van de seed):
+#   gebruiker (id 1) heeft collection records 1 t/m 6 (spel 1 t/m 6); Jan (id 3) heeft een lege collectie.
+#   Alleen record 5 (5 sterren) en record 6 (4 sterren) hebben een beoordeling.
+
+@baseUrl = http://localhost:5001
+
+### 1a. Inloggen als gebruiker -> 200
+# @name member
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "gebruiker@gmail.com", "password": "wachtwoord" }
+
+### 1b. Inloggen als Jan -> 200
+# @name jan
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "jan@gmail.com", "password": "wachtwoord" }
+
+### 1c. Inloggen als beheerder -> 200
+# @name manager
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{ "email": "beheerder@gmail.com", "password": "wachtwoord" }
+
+### 2. Catalogus -> 200: averageRating is 5 bij spel 5, 4 bij spel 6 en null bij de rest
+GET {{baseUrl}}/api/games
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 3a. Gebruiker geeft Catan (spel 1) een 5 -> 200
+PUT {{baseUrl}}/api/collection/1
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Played", "rating": 5, "note": "Note 1" }
+
+### 3b. Catan -> 200: averageRating 5
+GET {{baseUrl}}/api/games/1
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 4a. Jan zet Catan in de collectie, nog zonder beoordeling -> 201
+# @name created
+POST {{baseUrl}}/api/collection
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "gameId": 1 }
+
+### 4b. Catan -> 200: averageRating nog steeds 5, een lege beoordeling telt niet mee
+GET {{baseUrl}}/api/games/1
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 5a. Jan geeft Catan een 4 -> 200
+PUT {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Played", "rating": 4 }
+
+### 5b. Catan -> 200: averageRating 4.5
+GET {{baseUrl}}/api/games/1
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 6a. Jan maakt er een 2 van -> 200
+PUT {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "Played", "rating": 2 }
+
+### 6b. Catan -> 200: averageRating 3.5
+GET {{baseUrl}}/api/games/1
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 7a. Jan verwijdert het record -> 204
+DELETE {{baseUrl}}/api/collection/{{created.response.body.$.id}}
+Authorization: Bearer {{jan.response.body.$.token}}
+
+### 7b. Catan -> 200: averageRating weer 5
+GET {{baseUrl}}/api/games/1
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 8a. Gebruiker haalt de eigen beoordeling weg -> 200
+PUT {{baseUrl}}/api/collection/1
+Authorization: Bearer {{member.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "NotPlayed", "rating": null, "note": "Note 1" }
+
+### 8b. Catan -> 200: averageRating null (geen 0)
+GET {{baseUrl}}/api/games/1
+Authorization: Bearer {{member.response.body.$.token}}
+
+### 9. Manager voegt een spel toe; rating en averageRating in de body worden genegeerd -> 201: averageRating null
+# @name game
+POST {{baseUrl}}/api/games
+Authorization: Bearer {{manager.response.body.$.token}}
+Content-Type: application/json
+
+{ "title": "Testspel beoordeling", "publisher": "Test", "year": 2024, "description": "Test", "categories": ["Familie"], "imageUrl": "", "minPlayers": 2, "maxPlayers": 4, "playingTime": "30 min", "rating": 5, "averageRating": 5 }
+
+### 10. Opruimen -> 204
+DELETE {{baseUrl}}/api/games/{{game.response.body.$.id}}
+Authorization: Bearer {{manager.response.body.$.token}}

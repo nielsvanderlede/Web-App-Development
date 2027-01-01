@@ -112,8 +112,7 @@ public static class SeedData
                 ImageUrl = "/assets/images/games/catan.jpg",
                 MinPlayers = 3,
                 MaxPlayers = 4,
-                PlayingTime = "60-90 min",
-                Rating = 4
+                PlayingTime = "60-90 min"
             },
             new Game
             {
@@ -125,8 +124,7 @@ public static class SeedData
                 ImageUrl = "/assets/images/games/ticket-to-ride.jpg",
                 MinPlayers = 2,
                 MaxPlayers = 5,
-                PlayingTime = "30-60 min",
-                Rating = 5
+                PlayingTime = "30-60 min"
             },
             new Game
             {
@@ -138,8 +136,7 @@ public static class SeedData
                 ImageUrl = "/assets/images/games/wingspan.jpg",
                 MinPlayers = 1,
                 MaxPlayers = 5,
-                PlayingTime = "40-70 min",
-                Rating = 5
+                PlayingTime = "40-70 min"
             },
             new Game
             {
@@ -151,8 +148,7 @@ public static class SeedData
                 ImageUrl = "/assets/images/games/pandemic.jpg",
                 MinPlayers = 2,
                 MaxPlayers = 4,
-                PlayingTime = "45 min",
-                Rating = 4
+                PlayingTime = "45 min"
             },
             new Game
             {
@@ -164,8 +160,7 @@ public static class SeedData
                 ImageUrl = "/assets/images/games/7-wonders.jpg",
                 MinPlayers = 3,
                 MaxPlayers = 7,
-                PlayingTime = "30 min",
-                Rating = 5
+                PlayingTime = "30 min"
             },
             new Game
             {
@@ -177,8 +172,7 @@ public static class SeedData
                 ImageUrl = "/assets/images/games/root.jpg",
                 MinPlayers = 2,
                 MaxPlayers = 4,
-                PlayingTime = "60-90 min",
-                Rating = 5
+                PlayingTime = "60-90 min"
             },
             new Game
             {
@@ -190,8 +184,7 @@ public static class SeedData
                 ImageUrl = "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=600&auto=format&fit=crop",
                 MinPlayers = 2,
                 MaxPlayers = 4,
-                PlayingTime = "30-45 min",
-                Rating = 5
+                PlayingTime = "30-45 min"
             },
             new Game
             {
@@ -203,8 +196,7 @@ public static class SeedData
                 ImageUrl = "https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600&auto=format&fit=crop",
                 MinPlayers = 1,
                 MaxPlayers = 4,
-                PlayingTime = "40-80 min",
-                Rating = 5
+                PlayingTime = "40-80 min"
             },
             new Game
             {
@@ -216,8 +208,7 @@ public static class SeedData
                 ImageUrl = "https://images.unsplash.com/photo-1611195974226-a6a9be9dd763?w=600&auto=format&fit=crop",
                 MinPlayers = 1,
                 MaxPlayers = 5,
-                PlayingTime = "90-120 min",
-                Rating = 5
+                PlayingTime = "90-120 min"
             },
             new Game
             {
@@ -229,8 +220,7 @@ public static class SeedData
                 ImageUrl = "https://images.unsplash.com/photo-1585504198199-20277593c94f?w=600&auto=format&fit=crop",
                 MinPlayers = 1,
                 MaxPlayers = 5,
-                PlayingTime = "90-115 min",
-                Rating = 5
+                PlayingTime = "90-115 min"
             },
             new Game
             {
@@ -242,8 +232,7 @@ public static class SeedData
                 ImageUrl = "https://images.unsplash.com/photo-1632501641765-e568d28b0015?w=600&auto=format&fit=crop",
                 MinPlayers = 1,
                 MaxPlayers = 4,
-                PlayingTime = "30-45 min",
-                Rating = 4
+                PlayingTime = "30-45 min"
             },
             new Game
             {
@@ -255,8 +244,7 @@ public static class SeedData
                 ImageUrl = "https://images.unsplash.com/photo-1570303345338-e1f0eddf4946?w=600&auto=format&fit=crop",
                 MinPlayers = 1,
                 MaxPlayers = 4,
-                PlayingTime = "30-120 min",
-                Rating = 4
+                PlayingTime = "30-120 min"
             },
             new Game
             {
@@ -268,8 +256,7 @@ public static class SeedData
                 ImageUrl = "https://images.unsplash.com/photo-1606503153255-59d8b8b82176?w=600&auto=format&fit=crop",
                 MinPlayers = 2,
                 MaxPlayers = 5,
-                PlayingTime = "20 min",
-                Rating = 4
+                PlayingTime = "20 min"
             },
             new Game
             {
@@ -281,8 +268,7 @@ public static class SeedData
                 ImageUrl = "/assets/images/games/catan.jpg",
                 MinPlayers = 2,
                 MaxPlayers = 5,
-                PlayingTime = "35-45 min",
-                Rating = 4
+                PlayingTime = "35-45 min"
             }
         );
 
@@ -384,6 +370,7 @@ public static class SeedData
                 Condition = Condition.BAD,
                 Status = Status.Played,
                 NumberOfPlays = 0,
+                Rating = 5,
                 Note = "Note 5"
             },
             new CollectionRecord
@@ -394,6 +381,7 @@ public static class SeedData
                 Condition = Condition.BAD,
                 Status = Status.Played,
                 NumberOfPlays = 0,
+                Rating = 4,
                 Note = "Note 6"
             }
         );

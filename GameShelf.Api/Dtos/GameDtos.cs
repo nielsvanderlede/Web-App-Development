@@ -14,7 +14,8 @@ public record GameDto
     public int MinPlayers { get; init; }
     public int MaxPlayers { get; init; }
     public string PlayingTime { get; init; } = string.Empty;
-    public int Rating { get; init; }
+    // Gemiddelde van de beoordelingen op de collectie-records; null = nog geen beoordeling.
+    public double? AverageRating { get; init; }
 }
 
 public record CreateGameDto
@@ -36,8 +37,6 @@ public record CreateGameDto
     public int MaxPlayers { get; init; }
     [StringLength(50, ErrorMessage = "Speelduur mag maximaal 50 tekens zijn.")]
     public string PlayingTime { get; init; } = string.Empty;
-    [Range(1, 5, ErrorMessage = "Beoordeling moet tussen 1 en 5 liggen.")]
-    public int Rating { get; init; }
 }
 
 public record UpdateGameDto
@@ -59,6 +58,4 @@ public record UpdateGameDto
     public int MaxPlayers { get; init; }
     [StringLength(50, ErrorMessage = "Speelduur mag maximaal 50 tekens zijn.")]
     public string PlayingTime { get; init; } = string.Empty;
-    [Range(0, 5, ErrorMessage = "Beoordeling moet tussen 0 en 5 liggen.")] // 0 = not rated yet
-    public int Rating { get; init; }
 }

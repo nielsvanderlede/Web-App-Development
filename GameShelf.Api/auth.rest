@@ -39,7 +39,7 @@ POST {{baseUrl}}/api/games
 Authorization: Bearer {{member.response.body.$.token}}
 Content-Type: application/json
 
-{ "title": "Testspel", "publisher": "Test", "year": 2024, "description": "Test", "categories": ["Familie"], "imageUrl": "", "minPlayers": 2, "maxPlayers": 4, "playingTime": "30 min", "rating": 3 }
+{ "title": "Testspel", "publisher": "Test", "year": 2024, "description": "Test", "categories": ["Familie"], "imageUrl": "", "minPlayers": 2, "maxPlayers": 4, "playingTime": "30 min" }
 
 ### Manager mag wel een spel toevoegen: 201
 # @name created
@@ -47,7 +47,7 @@ POST {{baseUrl}}/api/games
 Authorization: Bearer {{manager.response.body.$.token}}
 Content-Type: application/json
 
-{ "title": "Testspel", "publisher": "Test", "year": 2024, "description": "Test", "categories": ["Familie"], "imageUrl": "", "minPlayers": 2, "maxPlayers": 4, "playingTime": "30 min", "rating": 3 }
+{ "title": "Testspel", "publisher": "Test", "year": 2024, "description": "Test", "categories": ["Familie"], "imageUrl": "", "minPlayers": 2, "maxPlayers": 4, "playingTime": "30 min" }
 
 ### Lid mag geen spel verwijderen: 403
 DELETE {{baseUrl}}/api/games/{{created.response.body.$.id}}
